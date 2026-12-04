@@ -18,7 +18,7 @@ Se actualiza en cada cambio.
   todo el JavaScript (dentro de `<script>`). No hay dependencias externas.
 - **Imágenes**: avatares (generados con IA con la cara del usuario) de los
   ejercicios (`foto-*.jpg`, redimensionados a 760 px de alto y ~20 KB cada uno)
-  e iconos (`icono*.png`, `apple-touch-icon.png`). Los **21 ejercicios** tienen
+  e iconos (`icono*.png`, `apple-touch-icon.png`). Los **21 ejercicios** con foto tienen
   foto con la cara del usuario. La lista de qué imagen usa cada ejercicio
   está en el objeto `FOTOS` de `index.html`; si un ejercicio no está en `FOTOS`,
   se dibuja con la figura SVG.
@@ -54,10 +54,94 @@ Se actualiza en cada cambio.
 - `PLAN_DEFAULT` — plan semanal por defecto (lunes a domingo).
 - `EJ_TIEMPO` — conjunto de ejercicios que se cronometran (ver más abajo).
 - `REPS_INFO` — series y repeticiones de cada ejercicio de repeticiones.
+- `EQUIPOS`, `EQUIPO_EJ` — equipo que el usuario puede marcar en su perfil y qué ejercicios lo necesitan.
 
 ---
 
 ## Registro de cambios
+
+### 2026-12-04
+
+**15. Ejercicios con pesa rusa (kettlebell)**
+Cuatro ejercicios nuevos de fuerza, pensados para una sola pesa ligera (4–8 kg para empezar, 8 kg como
+compra más versátil). Se dejó fuera el *swing* a propósito: es técnico y carga la zona lumbar.
+- **Sentadilla goblet** (`goblet`): pesa pegada al pecho. 3 series · 10 rep. Contra: rodilla, cadera.
+- **Peso muerto con pesa rusa** (`pesomuerto`): levantarla del suelo con la espalda recta. 3 series · 10 rep.
+  Contra: espalda, osteoporosis.
+- **Paseo del granjero** (`granjero`): caminar con la pesa en una mano. Es de **tiempo** (30 s por mano, en
+  `EJ_TIEMPO` y `LADOS`), así que su marca personal son segundos de aguante. Contra: mareos/inestabilidad
+  (carga asimétrica caminando).
+- **Halo** (`halo`): rodear la cabeza con la pesa. 2 series · 8 círculos por lado. Contra: hombro.
+- **Equipo nuevo** en el perfil: «Pesa rusa (kettlebell)» (clave `kettlebell` en `EQUIPOS`, `EQUIPO_NOMBRE` y
+  `EQUIPO_EJ`). Quien no lo marque no ve estos ejercicios y las rutinas los sustituyen, igual que con la bici
+  o la banda. Los perfiles ya guardados que configuraron el equipo antes de este cambio **no** tienen la pesa
+  marcada: hay que marcarla en Perfil.
+- **Rutina nueva** «Fuerza con pesa rusa» (`kettlebell`, 🏋️): marcha, goblet, peso muerto, halo, paseo del
+  granjero, puente, talones y estiramiento de piernas (~8 min). No está en el plan semanal por defecto.
+- Sin foto por ahora: usan la **figura de palo** (`POSES`) con la pesa dibujada en gris oscuro. Cuando haya
+  fotos (`foto-goblet.jpg`, etc.) basta añadirlas al objeto `FOTOS`.
+- Mapa muscular (`MUSCULOS_EJ`): goblet → cuádriceps, glúteos, abdomen, antebrazos; peso muerto → glúteos,
+  isquiotibiales, lumbares, antebrazos; granjero → antebrazos, trapecio, oblicuos, abdomen; halo → hombros,
+  trapecio, tríceps, abdomen.
+
+**16. Figura plana animada: probada y descartada**
+Se probó una persona de perfil dibujada en SVG con articulaciones animadas por CSS (sentadilla
+goblet bajando y subiendo). Se descartó porque, aunque se mueve, **no permite apreciar la postura
+correcta** del ejercicio, que es lo fundamental de la app. Conclusión: los ejercicios necesitan
+**fotos reales o fotorrealistas** (propias o generadas), no pictogramas. Solo queda de aquella prueba
+que la flotación `.anim` de las figuras de palo respeta `prefers-reduced-motion`.
+
+**17. Vídeos en bucle generados con Google Flow (imagen a vídeo)**
+Primera prueba hecha con la sentadilla: a partir de `foto-sentadilla.jpg` se generó un clip de 8 s en
+el que el mismo hombre sube y vuelve a bajar. Resultado realista y con buena técnica; es la vía elegida
+para que los ejercicios **se vean en movimiento** sin depender de un dibujo.
+- **Cómo se hace (cuenta de Google gratuita, sin pagar):** [flow.google.com](https://flow.google.com) →
+  Nuevo proyecto → ajustes del cuadro de petición: **Vídeo**, modo **Fotogramas**, formato **9:16**,
+  modelo **Veo 3.1 Lite**, **x1** (10 puntos; el x2 por defecto gasta 20). Subir la foto del
+  ejercicio como fotograma **Inicio**, pegar el prompt y generar (1–2 min). Descargar: ⋮ → Descargar
+  contenido multimedia → **720p, tamaño original**. Guardar en la carpeta de la app como
+  `video-<id>.mp4` y añadirlo al objeto `VIDEOS` de `index.html`.
+- **Límites:** 50 puntos al día sin suscripción (5 clips de Veo 3.1 Lite), no se acumulan; de 14:00 a
+  17:00 UTC (15–18 h en España) pueden bloquear el vídeo a cuentas gratuitas. Las fotos actuales son
+  424×760 (9:16), por eso el formato vertical. La subida de la foto hay que hacerla desde un navegador
+  normal (el panel integrado de Claude no puede subir ficheros ni guardar descargas).
+- **Prompt plantilla (en inglés, que es lo que recomienda Google).** Cambiar solo lo que va entre
+  corchetes; la foto de partida fija personaje, ropa y fondo:
+  > The same man from the photo, same clothes, same plain white background. Starting from the position
+  > shown, he [describe the movement: e.g. slowly stands up straight by pushing through his heels,
+  > keeping his back straight, chest up and knees aligned over his feet, hands clasped in front of his
+  > chest; then he slowly lowers back into the same squat, hips moving back as if sitting on a chair,
+  > knees not going past his toes]. Calm, controlled, realistic movement at a slow exercise pace. Fixed
+  > camera, same framing as the photo, no camera movement, no zoom, no text, no sound effects.
+- **Lista de comprobación de postura antes de aceptar un clip:** espalda recta y pecho arriba; rodillas
+  alineadas con los pies y sin pasar la punta; pies quietos en el suelo; manos donde dice el ejercicio;
+  recorrido completo (arriba y abajo) y ritmo lento; sin "saltos" ni dedos o articulaciones raras.
+- **En la app:** objeto `VIDEOS` (id → fichero) y `visual()`: en la ficha y en el reproductor se
+  muestra `<video>` en bucle, silenciado, con la foto como `poster`; en las tarjetas de la lista se
+  sigue usando la foto (no cargar varios vídeos a la vez). Con `prefers-reduced-motion` se muestra la
+  foto. Peso real: 1,0–1,6 MB por clip de 720p y 8 s (H.264), aceptable sin comprimir.
+- **Subida de fotos y descarga sin pasar por la mano:** con la extensión «Claude in Chrome» Claude
+  puede subir las fotos al proyecto de Flow (menú + → Subir) y descargar los clips a `Descargas`; el
+  panel integrado de Claude no puede. En el cuadro de petición hay que **desactivar el «Agente de
+  Flow»** (interruptor junto a la flecha) para ver los ajustes clásicos (Imagen/Vídeo, Fotogramas…).
+- **Ajuste obligatorio: «Proporcionar vídeos silenciosos»** (⚙ Ajustes de vista, arriba a la
+  derecha). Sin él, Veo 3.1 Lite falla a menudo con «No se ha podido generar el audio» (se reembolsan
+  los puntos, pero el reembolso tarda y mientras tanto la cuenta aparece sin saldo).
+- **Resultados del 4-12-2026 (5 clips, 50 puntos):**
+  - Sentadillas y **zancadas**: aprobadas e integradas (`video-sentadilla.mp4`, `video-zancada.mp4`).
+  - Levantarse sin manos: rechazada. No llega a sentarse en la silla y apoya las manos en los
+    muslos. Próximo prompt: «sits all the way down on the chair, arms crossed over his chest the
+    whole time, then stands up without touching the chair or his legs».
+  - Puente de glúteos: rechazada. A mitad de clip levanta cabeza y hombros y acaba en «mesa
+    invertida». Próximo prompt: «head, shoulders and arms stay flat on the floor the whole time; only
+    the hips move up and down».
+  - Flexiones en pared: rechazada. Los dos últimos segundos se desdibujan (fantasma del cuerpo).
+    Próximo prompt: pedir una sola repetición lenta y «ends in the exact starting position».
+  - Los clips rechazados no se guardan en el repositorio (quedan en Descargas).
+- **Método de revisión:** una página temporal servida desde la carpeta de la app que reproduce el
+  clip y vuelca 9 fotogramas (0–8 s) en lienzos con `requestVideoFrameCallback`; buscar con
+  `currentTime` no sirve porque el fotograma no se actualiza en el lienzo.
+
 
 ### 2026-08-09
 
