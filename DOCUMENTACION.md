@@ -128,7 +128,13 @@ para que los ejercicios **se vean en movimiento** sin depender de un dibujo.
   derecha). Sin él, Veo 3.1 Lite falla a menudo con «No se ha podido generar el audio» (se reembolsan
   los puntos, pero el reembolso tarda y mientras tanto la cuenta aparece sin saldo).
 - **Resultados del 4-12-2026 (5 clips, 50 puntos):**
-  - Sentadillas y **zancadas**: aprobadas e integradas (`video-sentadilla.mp4`, `video-zancada.mp4`).
+  - Sentadillas: aprobada e integrada (`video-sentadilla.mp4`).
+  - Zancadas: se integró y se publicó, pero Carlos la rechazó al verla en la web y se retiró. En la
+    tira de fotogramas se ve por qué: no junta los pies al subir (se queda en «tijera»), vuelve a
+    bajar y luego pasa más de 4 s casi quieto en la zancada, así que el bucle parece un bote y una
+    foto. Próximo prompt: «one slow repetition: he stands fully upright and brings both feet
+    together, pauses, then steps forward with the same leg into the lunge; continuous smooth
+    movement for the whole 8 seconds, no static holds».
   - Levantarse sin manos: rechazada. No llega a sentarse en la silla y apoya las manos en los
     muslos. Próximo prompt: «sits all the way down on the chair, arms crossed over his chest the
     whole time, then stands up without touching the chair or his legs».
