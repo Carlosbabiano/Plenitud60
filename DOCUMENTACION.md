@@ -111,11 +111,15 @@ para que los ejercicios **se vean en movimiento** sin depender de un dibujo.
   > shown, he [describe the movement: e.g. slowly stands up straight by pushing through his heels,
   > keeping his back straight, chest up and knees aligned over his feet, hands clasped in front of his
   > chest; then he slowly lowers back into the same squat, hips moving back as if sitting on a chair,
-  > knees not going past his toes]. Calm, controlled, realistic movement at a slow exercise pace. Fixed
-  > camera, same framing as the photo, no camera movement, no zoom, no text, no sound effects.
+  > knees not going past his toes]. Calm, controlled, realistic movement at a slow exercise pace. His
+  > mouth stays closed, calm neutral face, he does not talk or speak. Fixed camera, same framing as the
+  > photo, no camera movement, no zoom, no text, no sound effects.
 - **Lista de comprobación de postura antes de aceptar un clip:** espalda recta y pecho arriba; rodillas
   alineadas con los pies y sin pasar la punta; pies quietos en el suelo; manos donde dice el ejercicio;
-  recorrido completo (arriba y abajo) y ritmo lento; sin "saltos" ni dedos o articulaciones raras.
+  recorrido completo (arriba y abajo) y ritmo lento; sin "saltos" ni dedos o articulaciones raras;
+  **boca cerrada** (Veo tiende a hacer que el personaje hable; revisar con recorte de la cara, un
+  fotograma cada 0,4 s). Mirar un fotograma cada 0,5 s como mínimo: con uno por segundo se pasan
+  fallos.
 - **En la app:** objeto `VIDEOS` (id → fichero) y `visual()`: en la ficha y en el reproductor se
   muestra `<video>` en bucle, silenciado, con la foto como `poster`; en las tarjetas de la lista se
   sigue usando la foto (no cargar varios vídeos a la vez). Con `prefers-reduced-motion` se muestra la
@@ -128,7 +132,9 @@ para que los ejercicios **se vean en movimiento** sin depender de un dibujo.
   derecha). Sin él, Veo 3.1 Lite falla a menudo con «No se ha podido generar el audio» (se reembolsan
   los puntos, pero el reembolso tarda y mientras tanto la cuenta aparece sin saldo).
 - **Resultados del 4-12-2026 (5 clips, 50 puntos):**
-  - Sentadillas: aprobada e integrada (`video-sentadilla.mp4`).
+  - Sentadillas: integrada (`video-sentadilla.mp4`), pero Carlos detectó que **mueve la boca como si
+    hablara** durante el ejercicio. Se generó antes de activar los vídeos silenciosos y sin pedir
+    «boca cerrada» en el prompt. Repetir con el prompt plantilla actualizado.
   - Zancadas: se integró y se publicó, pero Carlos la rechazó al verla en la web y se retiró. En la
     tira de fotogramas se ve por qué: no junta los pies al subir (se queda en «tijera»), vuelve a
     bajar y luego pasa más de 4 s casi quieto en la zancada, así que el bucle parece un bote y una
