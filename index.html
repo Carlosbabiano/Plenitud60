@@ -313,6 +313,7 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
   .anim{animation:flt 2.6s ease-in-out infinite;transform-origin:center;}
   @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @media (prefers-reduced-motion:reduce){.anim{animation:none;}}
 
   /* reproductor / temporizador */
   .player{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column;}
@@ -417,7 +418,7 @@
 
     <div class="acc"><button onclick="this.parentElement.classList.toggle('open')"><span class="ic" style="background:var(--flex-l);color:var(--flex)">🧘</span>Flexibilidad y movilidad<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="panel">Estirar y mover las articulaciones mantiene el <b>rango de movimiento</b>, reduce la rigidez, mejora la postura y hace <b>más fácil y seguro</b> tanto el resto de ejercicios como la vida diaria. Por eso cerramos con estiramientos de cuello, hombros, piernas, pantorrilla y rotación de tronco.</div></div>
 
-    <div class="acc"><button onclick="this.parentElement.classList.toggle('open')"><span class="ic" style="background:var(--primary-l);color:var(--primary-d)">✅</span>¿Por qué estos y no otros?<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="panel"><ul><li><b>Seguros y de bajo impacto</b>, pensados para 60+.</li><li>Se hacen <b>en casa</b>, con poco o ningún material (o con botellas de agua llenas o una banda elástica).</li><li>Entre todos <b>cubren los cuatro pilares</b> que recomienda la OMS.</li><li>Se <b>adaptan a ti</b>: según lo que indiques en tu perfil (molestias, condiciones y equipo), la app quita o sustituye los que no te convienen.</li><li>Tienen una <b>progresión clara</b> (series, repeticiones o tiempo) para ir a tu ritmo.</li></ul></div></div>
+    <div class="acc"><button onclick="this.parentElement.classList.toggle('open')"><span class="ic" style="background:var(--primary-l);color:var(--primary-d)">✅</span>¿Por qué estos y no otros?<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="panel"><ul><li><b>Seguros y de bajo impacto</b>, pensados para 60+.</li><li>Se hacen <b>en casa</b>, con poco o ningún material (o con botellas de agua llenas, una banda elástica o una pesa rusa ligera).</li><li>Entre todos <b>cubren los cuatro pilares</b> que recomienda la OMS.</li><li>Se <b>adaptan a ti</b>: según lo que indiques en tu perfil (molestias, condiciones y equipo), la app quita o sustituye los que no te convienen.</li><li>Tienen una <b>progresión clara</b> (series, repeticiones o tiempo) para ir a tu ritmo.</li></ul></div></div>
 
     <div class="acc"><button onclick="this.parentElement.classList.toggle('open')"><span class="ic" style="background:var(--primary-l);color:var(--primary-d)">📚</span>¿En qué nos basamos?<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="panel">En la <b>guía de actividad física de la OMS</b> para personas mayores, que aconseja combinar <b>fuerza (al menos 2 días por semana)</b>, <b>actividad aeróbica</b> repartida a lo largo de la semana y <b>trabajo de equilibrio</b> varios días. Es lo que se conoce como enfoque <b>multicomponente</b> (fuerza + equilibrio + cardio + movilidad), el más recomendado a estas edades. El plan semanal de la app está construido sobre esa base.</div></div>
 
@@ -534,8 +535,15 @@ function figura(id,animar){ return figuraHumana(id,animar); }
 /* Fotos reales de ejercicios (si existen, se usan en lugar de la figura SVG) */
 const FOTOS={sentadilla:'foto-sentadilla.jpg',pared:'foto-pared.jpg',zancada:'foto-zancada.jpg',talones:'foto-talones.jpg',puente:'foto-puente.jpg',remo:'foto-remo.jpg',curl:'foto-curl.jpg',press:'foto-press.jpg',caminar:'foto-caminar.jpg',marcha:'foto-marcha.jpg',escaleras:'foto-escaleras.jpg',bici:'foto-bici.jpg',unapierna:'foto-unapierna.jpg',tandem:'foto-tandem.jpg',silla:'foto-silla.jpg',puntillas:'foto-puntillas.jpg',cuello:'foto-cuello.jpg',hombros:'foto-hombros.jpg',isquios:'foto-isquios.jpg',pantorrilla:'foto-pantorrilla.jpg',tronco:'foto-tronco.jpg'};
 function tieneFoto(ej){return !!FOTOS[ej.id];}
-function visual(ej,animar){
-  const f=FOTOS[ej.id];
+/* Clips cortos en bucle (8 s, 720p, sin sonido) generados con Google Flow a partir de la foto
+   del ejercicio. Solo se usan en la ficha y en el reproductor (animar=true); en las tarjetas de la
+   lista se queda la foto para no cargar varios vídeos a la vez (tercer parámetro conVideo). Con prefers-reduced-motion se
+   muestra la foto. La foto hace de "poster" mientras carga y de reserva si el móvil no reproduce. */
+const VIDEOS={sentadilla:'video-sentadilla.mp4',zancada:'video-zancada.mp4'};
+const REDUCE_MOTION=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function visual(ej,animar,conVideo){
+  const f=FOTOS[ej.id], v=VIDEOS[ej.id];
+  if(v&&conVideo&&!REDUCE_MOTION()) return `<video class="foto" src="${v}" ${f?`poster="${f}"`:''} autoplay muted loop playsinline preload="metadata" aria-label="${ej.nombre}, en movimiento"></video>`;
   if(f) return `<img class="foto" src="${f}" alt="${ej.nombre}" loading="lazy">`;
   return figura(ej.fig,animar);
 }
@@ -647,6 +655,10 @@ const MUSCULOS_EJ={
   remo:['dorsales','trapecio','biceps','hombros'],
   curl:['biceps','antebrazo'],
   press:['hombros','triceps','trapecio'],
+  goblet:['cuadriceps','gluteos','abdominales','antebrazo'],
+  pesomuerto:['gluteos','isquiotibiales','lumbar','antebrazo'],
+  granjero:['antebrazo','trapecio','oblicuos','abdominales'],
+  halo:['hombros','trapecio','triceps','abdominales'],
   caminar:['cuadriceps','gluteos','isquiotibiales','gemelos'],
   marcha:['cuadriceps','gemelos','abdominales'],
   escaleras:['cuadriceps','gluteos','gemelos'],
@@ -686,7 +698,11 @@ const POSES={
   isquios:{h:[60,60,14],p:'<line x1="30" y1="124" x2="165" y2="124" stroke="#0b4842" stroke-width="4"/>',b:'60,74,76,120,18,T;62,84,80,92,11,S;66,92,120,120,12,A;76,120,108,120,16,H;108,120,140,120,13,C;140,120,150,102,11,C'},
   pantorrilla:{h:[66,44,14],p:'<rect x="140" y="30" width="12" height="130" fill="#cbd5d1"/>',b:'66,58,92,94,18,T;62,70,86,74,11,S;78,74,140,66,12,A;92,94,79,127,16,H;79,127,66,160,13,C;92,94,118,128,16,H;118,128,124,160,13,C'},
   tronco:{h:[95,30,14],p:'<line x1="30" y1="168" x2="165" y2="168" stroke="#0b4842" stroke-width="4"/>',b:'95,44,95,104,18,T;95,60,118,82,12,A;95,60,73,84,12,A;95,104,88,134,16,H;88,134,80,164,13,C;95,104,104,134,16,H;104,134,112,164,13,C'},
-  hombros:{h:[95,42,15],p:'',b:'95,57,95,126,18,T;95,72,51,100,12,S;95,72,139,100,12,S;95,126,88,153,16,H;88,153,80,180,13,C;95,126,102,153,16,H;102,153,110,180,13,C'}
+  hombros:{h:[95,42,15],p:'',b:'95,57,95,126,18,T;95,72,51,100,12,S;95,72,139,100,12,S;95,126,88,153,16,H;88,153,80,180,13,C;95,126,102,153,16,H;102,153,110,180,13,C'},
+  goblet:{h:[95,30,14],p:'<line x1="30" y1="170" x2="165" y2="170" stroke="#0b4842" stroke-width="4"/>',f:'<circle cx="95" cy="74" r="9" fill="#475569"/><path d="M88 68 q7 -15 14 0" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>',b:'95,44,95,92,18,T;82,56,108,56,11,S;84,58,72,82,12,A;106,58,118,82,12,A;72,82,88,76,11,F;118,82,102,76,11,F;95,92,72,120,16,H;72,120,80,165,13,C;95,92,118,120,16,H;118,120,110,165,13,C'},
+  pesomuerto:{h:[130,68,13],p:'<line x1="30" y1="172" x2="165" y2="172" stroke="#0b4842" stroke-width="4"/><circle cx="128" cy="160" r="9" fill="#475569"/><path d="M121 154 q7 -15 14 0" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>',b:'88,100,122,78,18,T;116,76,126,84,11,S;122,80,124,120,12,A;124,120,128,150,11,F;88,100,84,135,16,H;84,135,82,168,13,C;88,100,96,135,16,H;96,135,98,168,13,C'},
+  granjero:{h:[95,30,14],p:'<line x1="30" y1="172" x2="165" y2="172" stroke="#0b4842" stroke-width="4"/><circle cx="120" cy="122" r="9" fill="#475569"/><path d="M113 116 q7 -15 14 0" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>',b:'95,44,95,105,18,T;78,58,112,58,11,S;112,58,116,84,12,A;116,84,119,112,11,F;78,58,72,82,12,A;72,82,70,104,11,F;95,105,84,137,16,H;84,137,78,168,13,C;95,105,110,135,16,H;110,135,114,168,13,C'},
+  halo:{h:[95,46,14],p:'<line x1="30" y1="178" x2="165" y2="178" stroke="#0b4842" stroke-width="4"/><circle cx="95" cy="24" r="9" fill="#475569"/><path d="M88 18 q7 -15 14 0" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>',b:'95,60,95,118,18,T;78,72,112,72,11,S;78,72,62,50,12,A;112,72,128,50,12,A;62,50,82,30,11,F;128,50,108,30,11,F;95,118,88,146,16,H;88,146,84,174,13,C;95,118,102,146,16,H;102,146,106,174,13,C'}
 };
 function figuraHumana(id,animar){
   const P=POSES[id];
@@ -694,7 +710,7 @@ function figuraHumana(id,animar){
   const act=regionesActivas(id), BODY='#2f7d6f', RED='#e23b2f';
   const seg=P.b.split(';').map(s=>{const p=s.split(',');const col=act.has(p[5])?RED:BODY;return `<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="${col}" stroke-width="${p[4]}" stroke-linecap="round"/>`;}).join('');
   const head=`<circle cx="${P.h[0]}" cy="${P.h[1]}" r="${P.h[2]}" fill="${BODY}"/>`;
-  return `<svg viewBox="0 0 190 200" xmlns="http://www.w3.org/2000/svg">${P.p||''}<g ${animar?'class="anim"':''}>${seg}${head}</g></svg>`;
+  return `<svg viewBox="0 0 190 200" xmlns="http://www.w3.org/2000/svg">${P.p||''}<g ${animar?'class="anim"':''}>${seg}${head}${P.f||''}</g></svg>`;
 }
 
 /* ==================== DATOS ==================== */
@@ -716,10 +732,11 @@ const NOMBRE_COND={rodilla:'problemas de rodilla',cadera:'problemas de cadera',e
 const EQUIPOS=[
   {k:'pesas',n:'Pesas o botellas de agua'},
   {k:'banda',n:'Banda elástica'},
-  {k:'bici',n:'Bicicleta'}
+  {k:'bici',n:'Bicicleta'},
+  {k:'kettlebell',n:'Pesa rusa (kettlebell)'}
 ];
-const EQUIPO_NOMBRE={pesas:'pesas o botellas de agua',banda:'banda elástica',bici:'bicicleta'};
-const EQUIPO_EJ={remo:['banda'],curl:['pesas'],press:['pesas'],bici:['bici']};
+const EQUIPO_NOMBRE={pesas:'pesas o botellas de agua',banda:'banda elástica',bici:'bicicleta',kettlebell:'pesa rusa (kettlebell)'};
+const EQUIPO_EJ={remo:['banda'],curl:['pesas'],press:['pesas'],bici:['bici'],goblet:['kettlebell'],pesomuerto:['kettlebell'],granjero:['kettlebell'],halo:['kettlebell']};
 
 const EJERCICIOS=[
   {id:'sentadilla',cat:'fuerza',nombre:'Sentadillas',fig:'sentadilla',anim:true,dosis:'2–3 series · 10–12 rep',tiempo:45,contra:['rodilla','cadera'],
@@ -746,6 +763,18 @@ const EJERCICIOS=[
   {id:'press',cat:'fuerza',nombre:'Press de hombros',fig:'press',anim:false,dosis:'2–3 series · 10 rep',tiempo:40,contra:['hombro'],
     pasos:['Sentado con la espalda recta, una mancuerna en cada mano.','Sube las manos a la altura de los hombros, con los codos doblados.','Empuja las mancuernas hacia arriba hasta casi estirar los brazos.','Baja despacio hasta los hombros. No arquees la espalda.'],
     tip:'Trabaja hombros y brazos; te ayuda a alcanzar los estantes altos.'},
+  {id:'goblet',cat:'fuerza',nombre:'Sentadilla goblet',fig:'goblet',anim:false,dosis:'2–3 series · 10 rep',tiempo:45,contra:['rodilla','cadera'],
+    pasos:['De pie, sujeta la pesa rusa por los cuernos del asa, pegada al pecho.','Pies al ancho de los hombros, puntas un poco hacia fuera.','Baja las caderas hacia atrás y abajo, con el pecho erguido y los codos entre las rodillas.','Sube empujando con los talones. La pesa no se separa del pecho.'],
+    tip:'El peso delante ayuda a mantener la espalda recta. Empieza con 4–8 kg.'},
+  {id:'pesomuerto',cat:'fuerza',nombre:'Peso muerto con pesa rusa',fig:'pesomuerto',anim:false,dosis:'2–3 series · 10 rep',tiempo:45,contra:['espalda','osteoporosis'],
+    pasos:['Pesa en el suelo entre los pies, al ancho de las caderas.','Dobla un poco las rodillas y lleva las caderas atrás, con la espalda recta.','Agarra el asa con las dos manos y levántate estirando las caderas. Mira al frente.','Baja la pesa al suelo con el mismo recorrido, despacio y sin curvar la espalda.'],
+    tip:'Enseña a levantar peso del suelo sin dañar la espalda: la compra, una maceta, un nieto.'},
+  {id:'granjero',cat:'fuerza',nombre:'Paseo del granjero',fig:'granjero',anim:false,dosis:'2 vueltas · 30 s por mano',tiempo:30,contra:['equilibrio'],
+    pasos:['Levanta la pesa del suelo con la espalda recta y sujétala en una mano, brazo estirado.','Camina despacio, erguido, con los hombros nivelados y sin inclinarte hacia la pesa.','Pasos cortos y controlados. Respira con normalidad.','Al terminar el tiempo, cambia de mano y repite.'],
+    tip:'Fuerza de agarre y tronco: la misma que usas para llevar la bolsa de la compra.'},
+  {id:'halo',cat:'fuerza',nombre:'Halo con pesa rusa',fig:'halo',anim:false,dosis:'2 series · 8 círculos por lado',tiempo:40,contra:['hombro'],
+    pasos:['De pie o sentado, sujeta la pesa boca abajo por los cuernos, delante de la cara.','Rodea la cabeza con la pesa despacio, pegada a ella, pasando por detrás de la nuca.','Vuelve al frente completando el círculo. Hombros relajados y tronco quieto.','Haz los círculos en un sentido y luego en el otro.'],
+    tip:'Movilidad y fuerza de hombros a la vez. Usa la pesa más ligera que tengas.'},
   {id:'caminar',cat:'cardio',nombre:'Caminar a paso ligero',fig:'caminar',anim:true,dosis:'20–40 min',tiempo:300,contra:[],
     pasos:['Camina a un ritmo con el que puedas hablar pero no cantar.','Braza de forma natural y mira al frente.','Empieza y termina un par de minutos más suave.','Busca terreno llano y calzado cómodo.'],
     tip:'La actividad estrella para el corazón. Suma hacia 150 min/semana.'},
@@ -789,7 +818,7 @@ const EJERCICIOS=[
 
 /* Ejercicios "de tiempo": se cronometran (aguantar o mantener actividad).
    El resto son de repeticiones: no tiene sentido un contador. */
-const EJ_TIEMPO=new Set(['caminar','marcha','escaleras','bici','unapierna','cuello','isquios','pantorrilla']);
+const EJ_TIEMPO=new Set(['caminar','marcha','escaleras','bici','unapierna','cuello','isquios','pantorrilla','granjero']);
 function esTiempo(ej){return EJ_TIEMPO.has(ej.id);}
 
 /* Series y repeticiones por serie para los ejercicios de repeticiones
@@ -803,6 +832,9 @@ const REPS_INFO={
   remo:{series:3,reps:'12 repeticiones'},
   curl:{series:3,reps:'12 repeticiones'},
   press:{series:3,reps:'10 repeticiones'},
+  goblet:{series:3,reps:'10 repeticiones'},
+  pesomuerto:{series:3,reps:'10 repeticiones'},
+  halo:{series:2,reps:'8 círculos por lado'},
   tandem:{series:2,reps:'10 pasos'},
   silla:{series:2,reps:'10 repeticiones'},
   puntillas:{series:2,reps:'10 pasos'},
@@ -842,7 +874,8 @@ const LADOS={
   unapierna:['Pierna derecha','Pierna izquierda'],
   isquios:['Pierna derecha','Pierna izquierda'],
   pantorrilla:['Pierna derecha','Pierna izquierda'],
-  cuello:['Lado derecho','Lado izquierdo']
+  cuello:['Lado derecho','Lado izquierdo'],
+  granjero:['Mano derecha','Mano izquierda']
 };
 function ladosDe(ej){return LADOS[ej.id]||null;}
 
@@ -852,6 +885,8 @@ const ROUTINES=[
     pasos:[{id:'marcha',d:60},{id:'sentadilla',d:45},{id:'pared',d:40},{id:'remo',d:40},{id:'unapierna',d:40},{id:'talones',d:40},{id:'tandem',d:40},{id:'isquios',d:50},{id:'pantorrilla',d:50},{id:'cuello',d:40}]},
   {id:'fuerza',icono:'💪',bg:'var(--fuerza-l)',nombre:'Fuerza y tono',desc:'Músculo y hueso fuertes',
     pasos:[{id:'marcha',d:60},{id:'sentadilla',d:45},{id:'zancada',d:40},{id:'pared',d:40},{id:'puente',d:45},{id:'remo',d:40},{id:'curl',d:40},{id:'press',d:40},{id:'talones',d:40}]},
+  {id:'kettlebell',icono:'🏋️',bg:'var(--fuerza-l)',nombre:'Fuerza con pesa rusa',desc:'Sesión de fuerza con una sola pesa rusa',
+    pasos:[{id:'marcha',d:60},{id:'goblet',d:45},{id:'pesomuerto',d:45},{id:'halo',d:40},{id:'granjero',d:30},{id:'puente',d:45},{id:'talones',d:40},{id:'isquios',d:50}]},
   {id:'cardio',icono:'❤️',bg:'var(--cardio-l)',nombre:'Corazón activo',desc:'Cardio moderado para el corazón',
     pasos:[{id:'marcha',d:120},{id:'escaleras',d:90},{id:'marcha',d:120},{id:'talones',d:40},{id:'marcha',d:120}]},
   {id:'equilibrio',icono:'⚖️',bg:'var(--equil-l)',nombre:'Equilibrio y estabilidad',desc:'Prevención de caídas',
@@ -1065,7 +1100,7 @@ function detalle(id){
   const done=hechosHoy().includes(id), conf=condConflicto(ej), faltaEq=faltaEquipo(ej), cv=CVAR[ej.cat];
   document.getElementById('detalle').innerHTML=`
     <button class="back" onclick="go('entrenar')">‹ Volver</button>
-    <div class="hero ${tieneFoto(ej)?'foto':''}" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true)}</div>
+    <div class="hero ${tieneFoto(ej)?'foto':''}" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
     <h2>${ej.nombre}</h2>
     <div class="badges"><span class="badge" style="background:var(--${cv}-l);color:var(--${cv})">${CATS[ej.cat].n}</span><span class="badge">🎯 ${ej.dosis}</span></div>
     ${conf.length?`<div class="warnbox"><span>⚠️</span><div><b>Con cuidado / no recomendado</b> por tu perfil (${conf.map(k=>NOMBRE_COND[k]).join(', ')}). Considera saltarlo o consultarlo con tu médico o fisioterapeuta.</div></div>`:''}
@@ -1665,7 +1700,7 @@ function pRenderIntro(){
   el.innerHTML=`
     ${pHead((RP.i+1)+'/'+RP.steps.length)}
     <div class="pscroll">
-      <div class="pfig-sm" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true)}</div>
+      <div class="pfig-sm" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
       <div class="pkind" style="color:var(--${cv})">${CATS[ej.cat].n}</div>
       <h2>${ej.nombre}</h2>
       ${st.sustituyeA?`<div class="psust">🔄 Sustituye a «${st.sustituyeA}» (no disponible con tu equipo)</div>`:''}
@@ -1709,7 +1744,7 @@ function pRenderRun(){
   }
   el.innerHTML=`
     ${pHead((RP.i+1)+'/'+RP.steps.length)}
-    <div class="pfig" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true)}</div>
+    <div class="pfig" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
     <div class="pbody"><div class="pkind" style="color:var(--${cv})">${CATS[ej.cat].n}</div><h2>${ej.nombre}</h2>
       ${centro}
       <div class="pguide">${ej.pasos[0]}</div>
