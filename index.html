@@ -539,7 +539,7 @@ function tieneFoto(ej){return !!FOTOS[ej.id];}
    del ejercicio. Solo se usan en la ficha y en el reproductor (animar=true); en las tarjetas de la
    lista se queda la foto para no cargar varios vídeos a la vez (tercer parámetro conVideo). Con prefers-reduced-motion se
    muestra la foto. La foto hace de "poster" mientras carga y de reserva si el móvil no reproduce. */
-const VIDEOS={sentadilla:'video-sentadilla.mp4',zancada:'video-zancada.mp4'};
+const VIDEOS={sentadilla:'video-sentadilla.mp4'};
 const REDUCE_MOTION=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function visual(ej,animar,conVideo){
   const f=FOTOS[ej.id], v=VIDEOS[ej.id];
