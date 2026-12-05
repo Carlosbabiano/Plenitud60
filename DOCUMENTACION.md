@@ -60,6 +60,39 @@ Se actualiza en cada cambio.
 
 ## Registro de cambios
 
+### 2026-12-05
+
+**18. Vídeos con Flow: segunda tanda (5 clips) y bucle recortado**
+Se repitieron los cinco clips con los prompts corregidos del punto 17 (y «vídeos silenciosos» activado). Las
+fotos siguen subidas en el proyecto de Flow, así que ya no hay que volver a subirlas: se eligen en el selector
+del fotograma «Inicio». Los cinco entraron en cola a la vez sin problema (unos 2 min cada uno).
+- **Zancadas: aprobada** (`video-zancada.mp4`). Boca cerrada en todos los fotogramas. Sube, junta los pies,
+  pausa y vuelve a la zancada en los primeros 4 s; los 3,6 s finales se queda quieto. Por eso el bucle se
+  recorta (ver abajo) y en la app se ve solo la repetición.
+- **Puente de glúteos: aprobada** (`video-puente.mp4`). Cabeza, hombros y brazos quietos en el suelo y solo
+  sube la cadera. Hace unas 3 repeticiones en 8 s, algo más rápido que «una lenta»; la postura es correcta.
+  La foto de partida ya está con la cadera arriba, así que el prompt se adaptó para empezar bajando y acabar
+  arriba.
+- **Sentadillas: rechazada** otra vez. Habla (boca abierta a 0,4 s y 3,3 s) y entre 2,9 y 3,9 s suelta las
+  manos. Se mantiene de momento el clip del 4-12 que ya estaba en la app.
+- **Levantarse sin manos: rechazada.** El movimiento ya es bueno (se sienta del todo con los brazos cruzados y
+  se levanta sin apoyarse), pero habla (0,5 s, 5,3 s y 7,3 s).
+- **Flexiones en pared: rechazada.** Ya no se desdibuja y el cuerpo va recto, pero habla (6,1 s), hace dos
+  repeticiones y media y acaba con el pecho en la pared, con salto al reiniciar el bucle.
+- **Conclusión sobre la boca:** pedir «mouth stays closed, he does not talk» y activar los vídeos silenciosos
+  **no basta** (3 de 5 siguen hablando). Para la siguiente tanda probar, además: «lips sealed, no dialogue, no
+  speech, silent exercise demonstration» al principio del prompt, y valorar un modelo distinto a Veo 3.1 Lite
+  si sigue fallando. La zancada y el puente salieron bien quizá porque la cara está de perfil o lejos.
+- **Bucle recortado en la app:** `VIDEOS` pasa a ser `id → {src, fin}`. Si un clip tiene `fin` (segundos),
+  `visual()` lo pone en `data-fin` del `<video>` y un oyente global de `timeupdate` (en fase de captura,
+  porque ese evento no burbujea) devuelve el vídeo al segundo 0 al llegar ahí. Así se aprovecha un clip cuyo
+  final es estático sin recodificarlo (no hay ffmpeg en el equipo). `timeupdate` salta cada ~0,25 s, así que
+  el corte puede pasarse hasta ese tiempo; para la zancada da igual porque ahí está quieto.
+- **Método de revisión mejorado:** la página temporal de fotogramas ahora recorta la cara más grande (60 % del
+  ancho, 34 % de la altura, desde arriba) para poder ver la boca; con el recorte pequeño no se distinguía. Los
+  fotogramas de la tira no avanzan si la pestaña está en segundo plano: revisar los clips de uno en uno.
+- Los clips rechazados siguen solo en Descargas (no se guardan en el repositorio).
+
 ### 2026-12-04
 
 **15. Ejercicios con pesa rusa (kettlebell)**
