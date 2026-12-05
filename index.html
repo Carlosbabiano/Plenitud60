@@ -539,14 +539,18 @@ function tieneFoto(ej){return !!FOTOS[ej.id];}
    del ejercicio. Solo se usan en la ficha y en el reproductor (animar=true); en las tarjetas de la
    lista se queda la foto para no cargar varios vídeos a la vez (tercer parámetro conVideo). Con prefers-reduced-motion se
    muestra la foto. La foto hace de "poster" mientras carga y de reserva si el móvil no reproduce. */
-const VIDEOS={sentadilla:'video-sentadilla.mp4'};
+/* id -> {src, fin}. fin (segundos, opcional): el bucle vuelve al principio al llegar ahí, para dejar fuera un tramo
+   final en el que el clip se queda quieto (la zancada hace la repetición completa en los primeros 4 s). */
+const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'}};
 const REDUCE_MOTION=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function visual(ej,animar,conVideo){
   const f=FOTOS[ej.id], v=VIDEOS[ej.id];
-  if(v&&conVideo&&!REDUCE_MOTION()) return `<video class="foto" src="${v}" ${f?`poster="${f}"`:''} autoplay muted loop playsinline preload="metadata" aria-label="${ej.nombre}, en movimiento"></video>`;
+  if(v&&conVideo&&!REDUCE_MOTION()) return `<video class="foto" src="${v.src}"${v.fin?` data-fin="${v.fin}"`:''} ${f?`poster="${f}"`:''} autoplay muted loop playsinline preload="metadata" aria-label="${ej.nombre}, en movimiento"></video>`;
   if(f) return `<img class="foto" src="${f}" alt="${ej.nombre}" loading="lazy">`;
   return figura(ej.fig,animar);
 }
+// Bucle recortado: los <video> con data-fin vuelven al principio al llegar a ese segundo (timeupdate no burbujea; se captura).
+document.addEventListener('timeupdate',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&v.dataset.fin&&v.currentTime>=+v.dataset.fin)v.currentTime=0;},true);
 function _figuraVieja(id,animar){
   const cls=animar?'class="anim"':'';
   const F={
