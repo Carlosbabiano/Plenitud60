@@ -62,6 +62,20 @@ Se actualiza en cada cambio.
 
 ### 2026-12-06
 
+**22. Peso muerto con pesa rusa: foto y vídeo (Kling)**
+- **Foto inicial con Kling Image 4.0** usando la foto de la goblet como referencia. La primera tanda (de frente)
+  salió encorvada, a medio camino entre de pie y la bisagra; se repitió pidiendo **perfil completo**, de pie y
+  erguido, con espacio sobre la cabeza y bajo los pies. Se eligió una de esa segunda tanda (pesa delante de los
+  muslos, fondo limpio). Dos tandas de 4 imágenes: 32 créditos. Reducida a 430×762 (22 KB): `foto-pesomuerto.jpg`.
+- **Vídeo:** Kling 2.5 Turbo, 1080p, **5 s** (25 créditos), la imagen como inicio y fin, prompt de bisagra de
+  cadera con espalda recta y «natural, steady exercise pace». Generado por Carlos en incógnito.
+- **Revisión:** de perfil la técnica se ve bien (cadera atrás, espalda recta, rodillas poco flexionadas), boca
+  cerrada, baja en ~1 s y sube en ~1 s. La pesa llega a media espinilla, no al suelo (versión «rumana»); Carlos
+  lo aprueba así. El último fotograma (5 s) no casa del todo con el primero, así que el bucle se corta a los
+  3,0 s, donde la imagen es la más parecida a la inicial: `pesomuerto:{src:'video-pesomuerto.mp4',fin:3}`.
+  4,8 MB (fichero original de la tarjeta, sin logo).
+- Saldo de Kling: 472 créditos.
+
 **21. Primer ejercicio con pesa rusa: foto y vídeo de la sentadilla goblet (Kling)**
 Ningún ejercicio de kettlebell (goblet, peso muerto, granjero, halo) tenía foto. Se empezó por la sentadilla goblet.
 - **Foto inicial generada con Kling Image 4.0** (modo Image Generation, 2K, 4 imágenes = 16 créditos) usando
