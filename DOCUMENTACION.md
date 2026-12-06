@@ -60,6 +60,37 @@ Se actualiza en cada cambio.
 
 ## Registro de cambios
 
+### 2026-12-06
+
+**19. Vídeos con Flow: tercera tanda (sentadilla, silla y pared) y cambio de modelos**
+Se repitieron los tres clips rechazados el 05-12 con el prompt reforzado (empieza por «Lips sealed, no dialogue,
+no speech, silent exercise demonstration», prohibiciones en frases y acción continua: dos repeticiones en 8 s) y
+con **la misma foto como fotograma de inicio y de fin** en el modo Fotogramas, para que el clip acabe en la
+postura de partida. Veo 3.1 Lite, x1, vídeos silenciosos. Resultado:
+- **Sentadillas: aprobada** (`video-sentadilla.mp4`, sustituye a la del 04-12 que hablaba). Boca cerrada en los
+  20 fotogramas revisados, manos juntas todo el rato, dos repeticiones y termina en la misma sentadilla que empieza.
+- **Flexiones en pared: aprobada con bucle recortado** (`video-pared.mp4`, `fin:4`). Boca cerrada (cara de
+  perfil). Hace cuatro repeticiones en 8 s y acaba con los codos doblados, pero a los 4,0 s tiene los brazos
+  rectos igual que en el fotograma 0, así que el bucle de 4 s muestra dos repeticiones limpias. Ritmo de 2 s por
+  repetición: algo vivo; si se quiere más lento habrá que regenerar.
+- **Levantarse sin manos: rechazada cuatro veces** (dos tandas de prompts más dos intentos extra con los 20 puntos
+  sobrantes: «labios apretados, respira por la nariz» y «mirada baja al suelo, nunca a la cámara»). En las cuatro
+  el hombre habla en casi todos los fotogramas, y en dos empieza con los brazos sueltos o se apoya al final. Es
+  el único clip con la cara de frente y cerca; Veo Lite no respeta ahí la boca cerrada digan lo que digan los prompts.
+- Flow ofreció **20 puntos extra** por «racha de 3 días» (aviso emergente con «Solicitar puntos extra», sujeto a
+  términos). No se aceptó: es decisión de Carlos.
+- **Cambio de modelos en Flow:** Veo 3.1 Fast, Veo 3.1 Quality y Omni 1.1 Flash desaparecen el 7 de diciembre.
+  Quedan **Veo 3.1 Lite (10 puntos)** y el nuevo **Omni 1.2 Flash (24 puntos a 720p, también 360p, duración
+  ajustable hasta 8 s)**. Con los 50 puntos gratis diarios: 5 clips Lite o 2 Omni.
+- **Siguiente paso para la silla:** probar Omni 1.2 Flash (24 puntos) con el mismo prompt y la misma foto de
+  inicio y fin; si tampoco cierra la boca, valorar una foto nueva con la cara menos de frente (3/4 o perfil, como
+  en la pared), que es lo que ha funcionado en los cuatro clips aprobados.
+- Revisión: a la página de fotogramas se le añadió por consola un mosaico de caras que localiza la cabeza en
+  cada fotograma (primera fila con píxeles oscuros) y recorta a su alrededor, para ver la boca también cuando el
+  hombre está agachado. Script guardado en el scratchpad (`caras.js`); conviene integrarlo en `revisar.html`.
+- Comprobado en local: la ficha «Flexiones en pared» reproduce `video-pared.mp4` con `data-fin="4"`, llega a
+  4,2 s y vuelve a 0. Los clips rechazados quedan solo en Descargas.
+
 ### 2026-12-05
 
 **18. Vídeos con Flow: segunda tanda (5 clips) y bucle recortado**
