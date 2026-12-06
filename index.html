@@ -540,8 +540,8 @@ function tieneFoto(ej){return !!FOTOS[ej.id];}
    lista se queda la foto para no cargar varios vídeos a la vez (tercer parámetro conVideo). Con prefers-reduced-motion se
    muestra la foto. La foto hace de "poster" mientras carga y de reserva si el móvil no reproduce. */
 /* id -> {src, fin}. fin (segundos, opcional): el bucle vuelve al principio al llegar ahí, para dejar fuera un tramo
-   final en el que el clip se queda quieto (la zancada hace la repetición completa en los primeros 4 s). */
-const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'}};
+   final en el que el clip se queda quieto o no cierra la repetición (zancada: una repetición en 4 s; pared: dos en 4 s, con los brazos rectos justo a los 4 s). */
+const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'},pared:{src:'video-pared.mp4',fin:4}};
 const REDUCE_MOTION=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function visual(ej,animar,conVideo){
   const f=FOTOS[ej.id], v=VIDEOS[ej.id];
