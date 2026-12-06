@@ -62,6 +62,29 @@ Se actualiza en cada cambio.
 
 ### 2026-12-06
 
+**21. Primer ejercicio con pesa rusa: foto y vídeo de la sentadilla goblet (Kling)**
+Ningún ejercicio de kettlebell (goblet, peso muerto, granjero, halo) tenía foto. Se empezó por la sentadilla goblet.
+- **Foto inicial generada con Kling Image 4.0** (modo Image Generation, 2K, 4 imágenes = 16 créditos) usando
+  `foto-sentadilla.jpg` como referencia (botón «+» → Upload) y un prompt que pide el mismo hombre, ropa, postura,
+  encuadre y fondo, cambiando solo las manos juntas por una pesa rusa pequeña sujeta por los cuernos del asa
+  contra el pecho. Las 4 salieron bien; se eligió la más fiel (mismas gafas de pasta, boca cerrada, pesa pegada
+  al pecho). Reducida a 430×762 (28 KB) como `foto-goblet.jpg` y añadida a `FOTOS`.
+- **Generar imágenes sí funciona desde la pestaña de la extensión de Claude**; generar vídeos no (Carlos lo pulsa
+  en incógnito, como con la silla).
+- **Vídeo:** Kling 2.5 Turbo, la imagen como primer y último fotograma (Asset → Creative Assets), 1080p.
+  Prompt «Silent exercise demonstration, lips sealed…» con «natural, steady exercise pace». Se generaron dos
+  clips de 10 s (50 créditos cada uno): el primero salió sin prompt por despiste; se usa el segundo.
+- **Revisión fotograma a fotograma (26 fotogramas, cada 0,4 s):** boca cerrada todo el rato, la pesa no se
+  separa del pecho, dos repeticiones completas (sube en <1 s, baja en ~1,5 s), ritmo natural (no hace falta
+  `vel`) y acaba en la postura de partida, así que el bucle de 10 s casa. Sin marca de agua visible.
+  **Pega:** de pie se corta un poco la coronilla por arriba (la imagen inicial va justa de aire). Carlos lo aprueba.
+- Integrado como `video-goblet.mp4` (`goblet:{src:'video-goblet.mp4'}` en `VIDEOS`). Pesa **11 MB**: es el
+  fichero original del clip (la descarga «Remove Watermark» del menú no arrancaba desde la pestaña de Claude) y
+  no hay ffmpeg para recomprimir.
+- Saldo de Kling tras esto: 529 créditos.
+- Para los siguientes ejercicios de pesa rusa: pedir en la imagen inicial «more empty space above the head» y
+  comprobar en el selector de ajustes que el vídeo es de **5 s** (25 créditos).
+
 **20. Kling: plan Standard contratado y vídeo de la silla integrado**
 Como Veo Lite hace hablar al hombre en la silla y Flow solo da 5 clips al día, Carlos contrató **Kling Standard**
 (8,13 € el primer mes, 660 créditos; se renueva a ~8,80 $/mes salvo que se cancele en perfil → Suscripción).
