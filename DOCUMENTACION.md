@@ -62,6 +62,34 @@ Se actualiza en cada cambio.
 
 ### 2026-12-06
 
+**20. Kling: plan Standard contratado y vídeo de la silla integrado**
+Como Veo Lite hace hablar al hombre en la silla y Flow solo da 5 clips al día, Carlos contrató **Kling Standard**
+(8,13 € el primer mes, 660 créditos; se renueva a ~8,80 $/mes salvo que se cancele en perfil → Suscripción).
+- La cuenta gratuita no sirve: trae 10 créditos y un clip de Kling 2.5 Turbo cuesta unos 15 (720p, 5 s) o 25
+  (1080p o con fotograma final). El botón Generate no avisa: simplemente no hace nada.
+- **Generate tampoco funcionaba con el plan pagado en el Chrome de Carlos**, ni desde la pestaña de la extensión
+  de Claude ni desde una pestaña normal: sin error ni petición al servidor. **En ventana de incógnito sí
+  funciona**, así que alguna extensión de su Chrome bloquea el sistema antibots de Kling. Método: Claude prepara
+  y revisa; Carlos pulsa Generate en incógnito.
+- Modelo **Kling 2.5 Turbo** (sin audio nativo), misma foto de inicio y fin (obliga a 1080p), efectos de sonido
+  desactivados. Los fotogramas se cargan desde el botón «First Frame» → «Asset» → pestaña Uploads, marcando dos
+  copias de la foto; la subida directa desde la extensión se queda colgada.
+- **Primer clip de la silla (10 s, 1080p, 50 créditos): boca cerrada en los 26 fotogramas revisados**, que era el
+  problema de Flow. Se sienta hacia los 3 s y se levanta hacia los 6 s, movimiento natural y acaba en la postura
+  de partida. No cruza los brazos sobre el pecho (sigue la foto, con los brazos sueltos); **Carlos lo da por
+  bueno: el ejercicio se hace así**. Saldo tras la prueba: 645 créditos.
+- **Integrado** como `video-silla.mp4` (versión descargada con «Remove Watermark», opción del menú Download del
+  plan de pago; la primera descarga llevaba el logo de Kling abajo a la derecha). 1176×1760, 5,6 MB: bastante más
+  que los clips de Flow (1,2–1,7 MB), porque es 1080p y no hay ffmpeg para recomprimir.
+- **Iba a cámara lenta** (una repetición estirada a unos 7 s y vuelta lenta a la postura inicial hasta los 10 s;
+  el prompt decía «slowly» dos veces). No se recorta, porque al final vuelve justo a la postura del principio y el
+  bucle casa. En su lugar `VIDEOS` admite `vel` (velocidad): la silla va a `vel:1.5`, un bucle de 6,7 s a ritmo
+  normal. Se aplica con un oyente de `play` en captura que fija `playbackRate` desde `data-vel`.
+- Ficha «Levantarse sin manos»: el paso 2 pasa de «Cruza los brazos sobre el pecho» a «Deja los brazos relajados
+  a los lados», para que coincida con el vídeo.
+- Comprobado en local: la ficha reproduce `video-silla.mp4` a 1,5x y sin marca de agua.
+- Para los siguientes clips: 5 s (25 créditos) y «natural, steady pace» en vez de «slowly».
+
 **19. Vídeos con Flow: tercera tanda (sentadilla, silla y pared) y cambio de modelos**
 Se repitieron los tres clips rechazados el 05-12 con el prompt reforzado (empieza por «Lips sealed, no dialogue,
 no speech, silent exercise demonstration», prohibiciones en frases y acción continua: dos repeticiones en 8 s) y
