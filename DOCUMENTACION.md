@@ -62,6 +62,19 @@ Se actualiza en cada cambio.
 
 ### 2026-12-06
 
+**23. Paseo del granjero: foto y vídeo (Kling)**
+- **Foto inicial con Kling Image 4.0** (referencia: la foto del peso muerto): de perfil, a media zancada, erguido,
+  pesa en una sola mano junto al muslo. Salió a la primera (4 imágenes, 16 créditos). 430×762 (26 KB):
+  `foto-granjero.jpg`.
+- **Vídeo:** Kling 2.5 Turbo, 1080p, 5 s, la imagen como inicio y fin. Como andar saca al hombre del encuadre,
+  el prompt pide un **travelling lateral** («the camera moves sideways with him at exactly his walking speed»);
+  con el fondo liso parece que camina en el sitio. Se lanzaron dos vídeos (el primero sin prompt por despiste):
+  50 créditos.
+- **Revisión:** pasos cortos y alternos sin piernas raras, la pesa quieta junto al muslo, hombros nivelados, boca
+  cerrada en todos los fotogramas. El último fotograma casa con el primero, así que el bucle de 5 s va sin
+  recortar: `granjero:{src:'video-granjero.mp4'}`. 4 MB. El fondo es blanco con una textura muy suave.
+- Saldo de Kling: 406 créditos.
+
 **22. Peso muerto con pesa rusa: foto y vídeo (Kling)**
 - **Foto inicial con Kling Image 4.0** usando la foto de la goblet como referencia. La primera tanda (de frente)
   salió encorvada, a medio camino entre de pie y la bisagra; se repitió pidiendo **perfil completo**, de pie y
