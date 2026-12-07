@@ -62,6 +62,11 @@ Se actualiza en cada cambio.
 
 ### 2026-12-07
 
+**29. Vídeo del remo con banda**
+- Generado con Kling 2.5 Turbo (1080p, 5 s, cuadrado como la foto) con `foto-remo.jpg` como fotograma inicial y final:
+  remo sentado con la banda en los pies, banda estable, boca cerrada y sin audio. El recorrido de los brazos es corto;
+  Carlos lo da por bueno. Se añade `remo:{src:'video-remo.mp4'}` a `VIDEOS`.
+
 **28. Vídeo del curl de bíceps**
 - Generado con Kling 2.5 Turbo (1080p, 5 s) con `foto-curl.jpg` como fotograma inicial y final: curl alterno con codos pegados,
   sin balanceo y boca cerrada. Sin pista de audio. Se añade `curl:{src:'video-curl.mp4'}` a `VIDEOS`.
