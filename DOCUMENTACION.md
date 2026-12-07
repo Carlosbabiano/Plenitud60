@@ -62,6 +62,10 @@ Se actualiza en cada cambio.
 
 ### 2026-12-07
 
+**28. Vídeo del curl de bíceps**
+- Generado con Kling 2.5 Turbo (1080p, 5 s) con `foto-curl.jpg` como fotograma inicial y final: curl alterno con codos pegados,
+  sin balanceo y boca cerrada. Sin pista de audio. Se añade `curl:{src:'video-curl.mp4'}` a `VIDEOS`.
+
 **27. Vídeos sin pista de audio**
 - El de la marcha salió con sonido (estaba activado «Sound Effects» en Kling). La app ya los reproduce con `muted`,
   pero se quita la pista de audio del archivo para que no suene en ningún sitio: marcha y los cuatro de Flow
