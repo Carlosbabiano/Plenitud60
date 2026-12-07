@@ -62,6 +62,13 @@ Se actualiza en cada cambio.
 
 ### 2026-12-07
 
+**26. Marcha en el sitio: vídeo (Kling)**
+- Se usa la foto que ya había (`foto-marcha.jpg`, de frente, rodilla arriba y brazo contrario adelantado) como
+  fotograma de inicio y de fin. Kling 2.5 Turbo, 1080p, 5 s, 25 créditos. Salió a la primera.
+- **Revisión:** alterna rodillas con el brazo contrario, no se desplaza ni salta, boca cerrada en todos los
+  fotogramas. Bucle de 5 s sin recortar: `marcha:{src:'video-marcha.mp4'}` (3,9 MB).
+- Saldo de Kling: 173 créditos.
+
 **25. Elevación de talones: foto nueva y vídeo (Kling + bucle propio)**
 - **Primer intento** con la foto que había (de tres cuartos, sin apoyo): en vez de ponerse de puntillas, el hombre
   **flotaba** con las zapatillas enteras en el aire. Descartado (25 créditos).
