@@ -62,6 +62,13 @@ Se actualiza en cada cambio.
 
 ### 2026-12-07
 
+**27. Vídeos sin pista de audio**
+- El de la marcha salió con sonido (estaba activado «Sound Effects» en Kling). La app ya los reproduce con `muted`,
+  pero se quita la pista de audio del archivo para que no suene en ningún sitio: marcha y los cuatro de Flow
+  (sentadilla, zancada, puente, pared), que también traían pista de audio. Se hace sin recodificar la imagen, con un
+  script de Node que borra la pista `soun` del MP4 y corrige los desplazamientos (scratchpad tools/quitar-audio.js).
+- Para los siguientes vídeos de Kling: comprobar que «Sound Effects» está desactivado antes de generar.
+
 **26. Marcha en el sitio: vídeo (Kling)**
 - Se usa la foto que ya había (`foto-marcha.jpg`, de frente, rodilla arriba y brazo contrario adelantado) como
   fotograma de inicio y de fin. Kling 2.5 Turbo, 1080p, 5 s, 25 créditos. Salió a la primera.
