@@ -62,6 +62,11 @@ Se actualiza en cada cambio.
 
 ### 2026-12-07
 
+**30. Vídeo del press de hombros**
+- Generado con Kling 2.5 Turbo (1080p, 5 s) con `foto-press.jpg` como fotograma inicial y final: de pie, dos repeticiones
+  (baja las mancuernas hasta la altura de las orejas, codos a 90°), mancuernas estables, boca cerrada y sin audio.
+  Se añade `press:{src:'video-press.mp4'}` a `VIDEOS`.
+
 **29. Vídeo del remo con banda**
 - Generado con Kling 2.5 Turbo (1080p, 5 s, cuadrado como la foto) con `foto-remo.jpg` como fotograma inicial y final:
   remo sentado con la banda en los pies, banda estable, boca cerrada y sin audio. El recorrido de los brazos es corto;
