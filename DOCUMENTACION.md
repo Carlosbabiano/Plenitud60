@@ -62,6 +62,25 @@ Se actualiza en cada cambio.
 
 ### 2026-12-06
 
+**24. Halo con pesa rusa: foto y vídeo (Kling + montaje propio)**
+- **Foto inicial con Kling Image 4.0:** de frente, pesa rusa boca abajo agarrada por los cuernos bajo la barbilla, con
+  aire sobre la cabeza. 430×762 (25 KB): `foto-halo.jpg`.
+- **Por qué ha costado tanto:** Kling no sabe hacer el círculo completo. Con la misma foto de inicio y fin la pesa
+  apenas se movía; con solo la foto de inicio la pasaba por delante de la cara. Se probó en dos tramos con fotogramas
+  distintos (A = pesa en la barbilla, B = pesa tras la nuca), pero Kling sube **siempre** la pesa por el lado derecho
+  de la imagen, aunque el prompt pida el izquierdo (cuatro intentos de 25 créditos; uno salió con una foto equivocada
+  porque las imágenes de Assets cambian de posición).
+- **Solución (sin más créditos):** se usa el único medio círculo limpio (barbilla → lado derecho → tras la nuca) y la
+  otra mitad es **ese mismo tramo en espejo y al revés** (tras la nuca → lado izquierdo → barbilla). Las juntas se
+  eligen en los fotogramas más simétricos (0,75 s y 4,75 s) y se funden en 4 fotogramas. Montado en el navegador
+  fotograma a fotograma (canvas + MediaRecorder, 720×1276, 24 fps, 7,75 s, 1,9 MB). Carlos eligió esta opción frente a
+  unir los dos tramos reales (juntas perfectas pero con un rodeo de la pesa detrás de la cabeza).
+- **Defecto conocido:** al volver a la barbilla se ven los brazos algo duplicados unos 0,2 s, y tras la nuca la cara
+  un instante (muy leve).
+- En la app: `halo:{src:'video-halo.mp4',vel:1.3}` (a velocidad normal tenía pausas largas en la barbilla y tras la
+  nuca). Las herramientas del montaje (montaje.html, unir2.html) quedaron en el scratchpad, fuera del repo.
+- Saldo de Kling: 264 créditos. Con esto quedan hechos los cuatro ejercicios con pesa rusa.
+
 **23. Paseo del granjero: foto y vídeo (Kling)**
 - **Foto inicial con Kling Image 4.0** (referencia: la foto del peso muerto): de perfil, a media zancada, erguido,
   pesa en una sola mano junto al muslo. Salió a la primera (4 imágenes, 16 créditos). 430×762 (26 KB):
