@@ -60,6 +60,21 @@ Se actualiza en cada cambio.
 
 ## Registro de cambios
 
+### 2026-12-07
+
+**25. Elevación de talones: foto nueva y vídeo (Kling + bucle propio)**
+- **Primer intento** con la foto que había (de tres cuartos, sin apoyo): en vez de ponerse de puntillas, el hombre
+  **flotaba** con las zapatillas enteras en el aire. Descartado (25 créditos).
+- **Foto nueva con Kling Image 4.0** (referencia: la foto anterior): **de perfil y con la mano en el respaldo de una
+  silla**, como dicen los pasos de la ficha («con apoyo ligero en una silla»). De perfil se ve bien que la punta sigue
+  en el suelo y sube el talón. Sustituye a `foto-talones.jpg` (430×762, 21 KB). 16 créditos.
+- **Vídeo:** Kling 2.5 Turbo, 1080p, 5 s, la misma foto (variante con los pies apoyados) como inicio y fin. La
+  primera repetición sale bien (puntas en el suelo, cuerpo recto, boca cerrada); en la segunda flexiona las rodillas.
+  Se monta un **bucle solo con la primera repetición** (0,75–2,04 s, los dos fotogramas que más se parecen, fundido
+  de 3) y a 0,55× con fotogramas intermedios fundidos para que no vaya acelerado: `video-talones.mp4`, 2,2 s,
+  0,5 MB, `talones:{src:'video-talones.mp4'}`. Queda un contorno muy leve en la pantorrilla en la junta.
+- Saldo de Kling: 198 créditos.
+
 ### 2026-12-06
 
 **24. Halo con pesa rusa: foto y vídeo (Kling + montaje propio)**

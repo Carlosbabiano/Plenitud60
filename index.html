@@ -542,7 +542,7 @@ function tieneFoto(ej){return !!FOTOS[ej.id];}
 /* id -> {src, fin, vel}. fin (segundos, opcional): el bucle vuelve al principio al llegar ahí, para dejar fuera un tramo
    final en el que el clip se queda quieto o no cierra la repetición (zancada: una repetición en 4 s; pared: dos en 4 s, con los brazos rectos justo a los 4 s).
    vel (opcional): velocidad de reproducción, para clips que el generador dejó a cámara lenta (silla: una repetición en 10 s, a 1,5x queda en 6,7 s). */
-const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'},pared:{src:'video-pared.mp4',fin:4},silla:{src:'video-silla.mp4',vel:1.5},goblet:{src:'video-goblet.mp4'},pesomuerto:{src:'video-pesomuerto.mp4',fin:3},granjero:{src:'video-granjero.mp4'},halo:{src:'video-halo.mp4',vel:1.3}};
+const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'},pared:{src:'video-pared.mp4',fin:4},silla:{src:'video-silla.mp4',vel:1.5},goblet:{src:'video-goblet.mp4'},pesomuerto:{src:'video-pesomuerto.mp4',fin:3},granjero:{src:'video-granjero.mp4'},halo:{src:'video-halo.mp4',vel:1.3},talones:{src:'video-talones.mp4'}};
 const REDUCE_MOTION=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function visual(ej,animar,conVideo){
   const f=FOTOS[ej.id], v=VIDEOS[ej.id];
