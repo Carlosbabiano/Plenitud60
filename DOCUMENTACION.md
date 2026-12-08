@@ -72,7 +72,7 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
-**49. Vídeos gratis con Google Flow: estiramiento de piernas, puntillas y apoyo a una pierna**
+**49. Vídeos gratis con Google Flow: estiramiento de piernas y apoyo a una pierna**
 Sin créditos de Kling, se vuelve a Flow con la cuenta gratuita (Veo 3.1 Lite, 9:16, 720p, 8 s, x1, misma foto como
 fotograma de inicio y de fin, prompt que empieza por «Lips sealed, no dialogue…»). Hoy dio para 5 clips (50 puntos).
 - **Subida de fotos sin ventana de Windows:** el botón «Subir archivo…» del selector de fotograma crea un
@@ -81,17 +81,16 @@ fotograma de inicio y de fin, prompt que empieza por «Lips sealed, no dialogue�
   deben estar dentro de la carpeta de la sesión, por eso se suben desde el worktree). Acepta varias a la vez.
 - **Aprobados:**
   - Estiramiento de piernas (`isquios`): entero. Se inclina y vuelve con la espalda recta, talón en el cajón, boca cerrada.
-  - Caminar de puntillas (`puntillas`): solo el tramo 2,0–5,9 s, en el que pisa en el sitio con los talones levantados
-    (antes levanta la rodilla como en la marcha y al final apoya el pie entero).
   - Apoyo a una pierna (`unapierna`): solo el tramo 4,6–7,9 s, a la pata coja con la misma rodilla arriba (antes cambia
     de pierna y hay un pie borroso hacia los 2 s).
-- **Rechazados:** movilidad de hombros (cruza los brazos delante del pecho en vez de hacer círculos) y rotación de
+- **Rechazados:** caminar de puntillas (pasitos en el sitio con los talones arriba: Carlos lo vio cómico, «parece
+  Chiquito de la Calzada»; repetir caminando de perfil hacia delante, pasos normales y tranquilos), movilidad de hombros (cruza los brazos delante del pecho en vez de hacer círculos) y rotación de
   tronco (gira el cuerpo entero y se queda de espaldas). Hay que repetirlos con otro prompt.
-- **Bucle con inicio:** `VIDEOS` admite ahora `ini` (segundos), además de `fin`. `visual()` lo pone en `data-ini`; el
+- **Bucle con inicio:** `VIDEOS` admite ahora `ini` (segundos; lo usa `unapierna`), además de `fin`. `visual()` lo pone en `data-ini`; el
   oyente de `timeupdate` vuelve a `ini` al llegar a `fin` o si el vídeo está antes de `ini` (al reiniciar el bucle), y
   el de `play` salta a `ini` al empezar. Así se aprovecha un tramo central sin recodificar.
 - A los clips se les quitó la pista de audio (vacía) con `quitar-audio.js`, como a los anteriores.
-- Pendientes con Flow: hombros y tronco (repetir), marcha en línea, caminar, escaleras, bici y los 7 ejercicios
+- Pendientes con Flow: puntillas, hombros y tronco (repetir), marcha en línea, caminar, escaleras, bici y los 7 ejercicios
   nuevos del punto 48 (estos necesitan antes su foto).
 
 **48. Siete ejercicios nuevos: equilibrio (Otago) y fuerza de cadera y rodilla**
