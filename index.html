@@ -945,22 +945,26 @@ function tieneFoto(ej){return !!FOTOS[ej.id];}
    del ejercicio. Solo se usan en la ficha y en el reproductor (animar=true); en las tarjetas de la
    lista se queda la foto para no cargar varios vídeos a la vez (tercer parámetro conVideo). Con prefers-reduced-motion se
    muestra la foto. La foto hace de "poster" mientras carga y de reserva si el móvil no reproduce. */
-/* id -> {src, fin, vel}. fin (segundos, opcional): el bucle vuelve al principio al llegar ahí, para dejar fuera un tramo
+/* id -> {src, ini, fin, vel}. ini (segundos, opcional): el bucle empieza ahí, para saltarse un arranque que no vale.
+   fin (segundos, opcional): el bucle vuelve al principio (o a ini) al llegar ahí, para dejar fuera un tramo
    final en el que el clip se queda quieto o no cierra la repetición (zancada: una repetición en 4 s; pared: dos en 4 s, con los brazos rectos justo a los 4 s).
    vel (opcional): velocidad de reproducción, para clips que el generador dejó a cámara lenta (silla: una repetición en 10 s, a 1,5x queda en 6,7 s). */
-const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'},pared:{src:'video-pared.mp4',fin:4},silla:{src:'video-silla.mp4',vel:1.5},goblet:{src:'video-goblet.mp4'},pesomuerto:{src:'video-pesomuerto.mp4',fin:3},granjero:{src:'video-granjero.mp4'},halo:{src:'video-halo.mp4',vel:1.3},talones:{src:'video-talones.mp4'},marcha:{src:'video-marcha.mp4'},curl:{src:'video-curl.mp4'},remo:{src:'video-remo.mp4'},press:{src:'video-press.mp4'},cuello:{src:'video-cuello.mp4'},pantorrilla:{src:'video-pantorrilla.mp4'}};
+const VIDEOS={sentadilla:{src:'video-sentadilla.mp4'},zancada:{src:'video-zancada.mp4',fin:4},puente:{src:'video-puente.mp4'},pared:{src:'video-pared.mp4',fin:4},silla:{src:'video-silla.mp4',vel:1.5},goblet:{src:'video-goblet.mp4'},pesomuerto:{src:'video-pesomuerto.mp4',fin:3},granjero:{src:'video-granjero.mp4'},halo:{src:'video-halo.mp4',vel:1.3},talones:{src:'video-talones.mp4'},marcha:{src:'video-marcha.mp4'},curl:{src:'video-curl.mp4'},remo:{src:'video-remo.mp4'},press:{src:'video-press.mp4'},cuello:{src:'video-cuello.mp4'},pantorrilla:{src:'video-pantorrilla.mp4'},isquios:{src:'video-isquios.mp4'},puntillas:{src:'video-puntillas.mp4',ini:2,fin:5.9},unapierna:{src:'video-unapierna.mp4',ini:4.6,fin:7.9}};
 const REDUCE_MOTION=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ICONO_CAT={fuerza:'biceps-flexed',cardio:'heart-pulse',equilibrio:'person-standing',flexibilidad:'sprout'};
 function visual(ej,animar,conVideo){
   const f=FOTOS[ej.id], v=VIDEOS[ej.id];
-  if(v&&conVideo&&!REDUCE_MOTION()) return `<video class="foto" src="${v.src}"${v.fin?` data-fin="${v.fin}"`:''}${v.vel?` data-vel="${v.vel}"`:''} ${f?`poster="${f}"`:''} autoplay muted loop playsinline preload="metadata" aria-label="${ej.nombre}, en movimiento"></video>`;
+  if(v&&conVideo&&!REDUCE_MOTION()) return `<video class="foto" src="${v.src}"${v.ini?` data-ini="${v.ini}"`:''}${v.fin?` data-fin="${v.fin}"`:''}${v.vel?` data-vel="${v.vel}"`:''} ${f?`poster="${f}"`:''} autoplay muted loop playsinline preload="metadata" aria-label="${ej.nombre}, en movimiento"></video>`;
   if(f) return `<img class="foto" src="${f}" alt="${ej.nombre}" loading="lazy">`;
   return `<span class="sinfoto" role="img" aria-label="${ej.nombre}">${ico(ICONO_CAT[ej.cat]||'dumbbell')}</span>`;
 }
-// Bucle recortado: los <video> con data-fin vuelven al principio al llegar a ese segundo (timeupdate no burbujea; se captura).
-document.addEventListener('timeupdate',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&v.dataset.fin&&v.currentTime>=+v.dataset.fin)v.currentTime=0;},true);
+// Bucle recortado: los <video> con data-fin vuelven a data-ini (o al principio) al llegar a ese segundo, y nunca se quedan
+// antes de data-ini (timeupdate no burbujea; se captura).
+document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO')return;const ini=+v.dataset.ini||0;
+  if((v.dataset.fin&&v.currentTime>=+v.dataset.fin)||v.currentTime<ini-0.05)v.currentTime=ini;},true);
 // Velocidad: los <video> con data-vel se reproducen a esa velocidad (se fija al empezar, que es cuando el navegador ya la respeta).
-document.addEventListener('play',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&v.dataset.vel)v.playbackRate=+v.dataset.vel;},true);
+document.addEventListener('play',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO')return;if(v.dataset.vel)v.playbackRate=+v.dataset.vel;
+  if(v.dataset.ini&&v.currentTime<+v.dataset.ini)v.currentTime=+v.dataset.ini;},true);
 /* Lámina anatómica real: "Muscles front and back" de Tomáš Kebert & umimeto.org (Wikimedia, CC BY-SA 4.0).
    musculos.svg es esa lámina limpiada: cada trozo de músculo lleva data-mc y, si pertenece a un grupo de la app,
    data-m="<grupo>" (pecho, hombros, cuadriceps…). Al pintar se añade la clase "on" a los del ejercicio y se
