@@ -50,7 +50,7 @@ Se actualiza en cada cambio.
 2. **Ejercicios** — catálogo de ejercicios por categoría (Fuerza, Cardio, Equilibrio,
    Flexibilidad) con su ficha de detalle.
 3. **Progreso** — sesiones, racha, objetivos OMS, ranking de constancia del grupo,
-   test de forma física, logros, marcas, peso e historial.
+   test de forma física, logros, marcas, peso e historial, en tres pestañas: Mi semana, Mi forma física y Grupo y logros.
 4. **Nutrición** — guía de dieta mediterránea (con notas para vegetarianos), tabla de frecuencias, día tipo y calculadora de proteína/IMC.
 5. **Perfil** — altura, peso, molestias/condiciones y recordatorios en el calendario.
 
@@ -70,6 +70,19 @@ Se actualiza en cada cambio.
 ## Registro de cambios
 
 ### 2026-12-08
+
+**45. Bienvenida la primera vez y Progreso en pestañas**
+- **Bienvenida** (`p-bienvenida`) solo para quien estrena la app (sin perfil, sin historial y sin `plenitud60_bienvenida`).
+  Tres pasos con barra de progreso, «Atrás» y «Saltar»: qué es la app; molestias y material (mismas opciones que el perfil);
+  y cuántos días a la semana (3, 4, 5 o 6) con vista previa de la semana. Al terminar guarda condiciones y material en el
+  perfil y el plan (`PLANES_DIAS`); el de 6 días es el plan por defecto de siempre. Mientras dura se ocultan la barra
+  inferior y el botón del perfil.
+- El aviso «Completa tu perfil» y el punto del botón del perfil ya no salen si se ha elegido el material.
+- **Progreso en pestañas** (patrón ARIA, con flechas, Inicio y Fin): «Mi semana» (objetivos, gráfica, actividad reciente),
+  «Mi forma física» (test, marcas, peso) y «Grupo y logros». Arriba siguen las cifras y «Apuntar actividad».
+  `go('progreso',pestaña)` abre una concreta: el test vuelve a «Mi forma física» y el fin de rutina a «Mi semana».
+- Los chips de molestias y material del perfil indican si están marcados (`aria-pressed`).
+- «Bienvenido» en Progreso pasa a «Te damos la bienvenida».
 
 **44. Test de forma física**
 - Nuevo apartado en Progreso, **«Test de forma física»**, con cuatro pruebas del *Senior Fitness Test* (Rikli y Jones, 2013):
@@ -801,6 +814,8 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_resumen_visto` | Lunes de la semana cuyo resumen se cerró. |
 | `plenitud60_test` | Tests de forma física: `[{fecha,edad,sexo,r:{silla,brazo,tug,marcha}}]`. |
 | `plenitud60_test_aviso` | Hasta cuándo está pospuesto el aviso de repetir el test (ms). |
+| `plenitud60_bienvenida` | Fecha en que se vio (o se saltó) la bienvenida de la primera vez. |
+| `plenitud60_progreso_tab` | Última pestaña abierta en Progreso (no entra en la copia). |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |
