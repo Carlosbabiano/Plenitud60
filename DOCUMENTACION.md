@@ -21,7 +21,8 @@ Se actualiza en cada cambio.
   e iconos (`icono*.png`, `apple-touch-icon.png`). Los **21 ejercicios** con foto tienen
   foto con la cara del usuario. La lista de qué imagen usa cada ejercicio
   está en el objeto `FOTOS` de `index.html`; si un ejercicio no está en `FOTOS`,
-  se dibuja con la figura SVG.
+  se muestra el icono de su categoría (`ICONO_CAT`). Los 7 ejercicios añadidos el 2026-12-08
+  (entrada 48) aún no tienen foto.
 - **Mapa muscular** (`musculos.svg`): en la ficha de cada ejercicio, la tarjeta
   «Músculos que trabajas» muestra la lámina anatómica (frente y espalda) en vectorial, con
   todos los músculos en tono apagado y **encendidos en rojo, con su forma real**, los que
@@ -70,6 +71,20 @@ Se actualiza en cada cambio.
 ## Registro de cambios
 
 ### 2026-12-08
+
+**48. Siete ejercicios nuevos: equilibrio (Otago) y fuerza de cadera y rodilla**
+- **Equilibrio** (programa Otago de prevención de caídas): `atras` Caminar hacia atrás, `lado` Caminar de lado,
+  `sobretalones` Caminar sobre los talones, `balanceo` Pasar el peso de un pie al otro y `ocho` Caminar en ocho.
+- **Fuerza:** `abduccion` Abducción de cadera de pie y `extrodilla` Extensión de rodilla sentado.
+- Cada uno con dosis, pasos, consejo, contraindicaciones (`contra`), músculos (`MUSCULOS_EJ`), series (`REPS_INFO`)
+  y lo que hay que tener a mano (`NECESITA_EJ`; nuevo `objetos` para el ocho). `unidadMarca` cuenta «ochos» y «balanceos».
+- **Sin foto todavía:** se ve el icono de su categoría hasta que se generen las fotos (hacen falta créditos de Kling).
+- **Rutina Equilibrio y estabilidad:** entran «Caminar de lado» y «Caminar hacia atrás» en lugar de «Elevación de
+  talones» y del segundo «Apoyo a una pierna». Sigue durando ~15 min.
+- **Sustitutos preferidos** (`SUST_PREF`): con molestias de rodilla o cadera, Sentadillas, Zancadas y Sentadilla goblet
+  pasan a «Extensión de rodilla sentado» antes de buscar por músculos en común.
+- Pendientes para un segundo bloque: remo con mancuerna, plancha en encimera, flexión de rodilla de pie, estiramientos
+  de pecho, flexores de cadera, cuádriceps, tobillos y manos, y pasos laterales.
 
 **47. Calendario del mes**
 - Nuevo bloque **«Tu mes»** en Progreso → Mi semana, tras la gráfica de 8 semanas (`pintarCalendario()`).
