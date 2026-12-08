@@ -62,6 +62,12 @@ Se actualiza en cada cambio.
 
 ### 2026-12-07
 
+**31. Vídeo del estiramiento de cuello**
+- Generado con Kling 2.5 Turbo (1080p, 5 s) con `foto-cuello.jpg` como fotograma inicial y final: inclina la cabeza con la
+  mano, vuelve al centro (la mano descansa en el hombro) y repite hacia el mismo lado. Boca cerrada y sin audio.
+  Solo se ve un lado: el montaje en espejo no sirve porque en el centro la mano queda en un hombro y saltaría al otro.
+  Se añade `cuello:{src:'video-cuello.mp4'}` a `VIDEOS`.
+
 **30. Vídeo del press de hombros**
 - Generado con Kling 2.5 Turbo (1080p, 5 s) con `foto-press.jpg` como fotograma inicial y final: de pie, dos repeticiones
   (baja las mancuernas hasta la altura de las orejas, codos a 90°), mancuernas estables, boca cerrada y sin audio.
