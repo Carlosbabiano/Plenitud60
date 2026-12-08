@@ -71,12 +71,27 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**34. Ficha de rutina y tarjetas usables con teclado**
+- Al tocar una rutina ya no arranca la sesión directamente: se abre su **ficha** (`fichaRutina(id)`, pantalla
+  `#p-rutina`) con el tiempo total, los ejercicios de cada fase (calentamiento, parte principal y vuelta a la calma,
+  con los minutos de cada una y la dosis de cada ejercicio), **qué necesitas** tener a mano y el botón fijo
+  **«Empezar rutina»**. Si la rutina está adaptada a tu perfil lo dice, y si no queda ningún ejercicio disponible
+  explica por qué y lleva al perfil.
+- El material sale de `NECESITA_EJ` (silla, apoyo, pared, escaleras: cosas de casa) más `EQUIPO_EJ`
+  (pesas, banda, bici, pesa rusa). Textos en `NECESITA_NOMBRE`.
+- Tocar un ejercicio de la ficha abre su detalle; «Volver a la rutina» regresa al mismo punto de la ficha.
+- En la tarjeta de «Hoy», «Empezar rutina de hoy» sigue arrancando directamente y se añade «Ver qué incluye».
+- Accesibilidad: las tarjetas de rutina, de ejercicio y de los días del plan son ahora `<button>` (se usan con
+  teclado y lector de pantalla), hay **foco visible** en toda la app (`:focus-visible`), el foco pasa al botón
+  «Volver» al cambiar de pantalla y `scroll-padding` evita que la cabecera fija tape lo enfocado.
+  Nuevos tokens `--nav-h` y `--header-h`.
+
 **33. Músculos que se encienden con su forma, y rutinas con calentamiento y estiramientos**
 - Mapa muscular: los círculos (que no quedaban centrados) se sustituyen por la lámina en SVG
   (`musculos.svg`), donde se encienden los músculos con su forma real. Se borra `musculos.png`.
   Incluye estado de carga (skeleton) y de error, y respeta `prefers-reduced-motion`.
 - Rutinas: todas empiezan con **calentamiento** (~4 min: marcha subiendo el ritmo, círculos de
-  hombros y rotación de tronco) y terminan con **vuelta a la calma** (~2–3 min: marcha suave,
+  hombros y rotación de tronco) y terminan con **vuelta a la calma** (~4 min: marcha suave,
   estiramiento de pantorrilla, isquios y cuello), siguiendo ACSM/NHS. «Empezar suave» usa
   versiones cortas; «Movilidad» ya es de estiramientos, así que solo lleva marcha para entrar
   en calor. Las duraciones de las tarjetas se recalculan solas (`rutMins`).
