@@ -60,6 +60,19 @@ Se actualiza en cada cambio.
 
 ## Registro de cambios
 
+### 2026-12-08
+
+**32. Vídeo y foto nueva del estiramiento de pantorrilla en la pared**
+- La foto anterior tenía el talón de atrás levantado, que es justo lo que este estiramiento debe evitar. Se sustituye
+  `foto-pantorrilla.jpg` por una nueva generada con Kling Image 4.0 (mismo hombre, perfil, zancada algo más corta y los
+  dos talones apoyados en el suelo). Editar la foto vieja no funcionaba: Kling conservaba el talón levantado.
+- Vídeo con Kling 2.5 Turbo (1080p, 5 s, sin audio) con la foto nueva como fotograma inicial y final, generado desde
+  Claude Code con el MCP oficial de Kling (plugin `kling-ai`) porque el botón Generate de la web dejó de funcionar.
+  Se inclina hacia la pared, mantiene y vuelve. Revisado midiendo cada fotograma: el talón de atrás no se mueve del
+  suelo, los pies no se desplazan, boca cerrada y bucle limpio.
+- Se añade `pantorrilla:{src:'video-pantorrilla.mp4'}` a `VIDEOS`.
+- Coste total: 62 créditos (un primer vídeo descartado por el talón, 6 fotos de prueba y el vídeo bueno).
+
 ### 2026-12-07
 
 **31. Vídeo del estiramiento de cuello**
