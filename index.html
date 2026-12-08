@@ -27,6 +27,7 @@
     --equil:#1d6fb8;  --equil-l:#e6f0fa;
     --flex:#3f8f4e;   --flex-l:#e8f4ea;
     --radius:16px;
+    --nav-h:56px; --header-h:128px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
@@ -77,7 +78,7 @@
   .ex .done{position:absolute;top:8px;right:8px;width:22px;height:22px;background:var(--primary);border-radius:50%;display:none;align-items:center;justify-content:center;}
   .ex.hecho .done{display:flex;} .ex .done svg{width:13px;height:13px;}
   .ex .body{padding:10px 12px 14px;}
-  .ex h3{margin:0;font-size:15px;font-weight:650;line-height:1.25;}
+  .ex .h3{margin:0;font-size:15px;font-weight:650;line-height:1.25;}
   .ex .meta{margin-top:3px;font-size:12.5px;color:var(--muted);}
   .ex .caution{margin-top:5px;font-size:11.5px;color:var(--cardio);font-weight:650;display:flex;gap:4px;align-items:center;}
   .tag.fuerza{background:var(--fuerza-l);color:var(--fuerza);} .tag.cardio{background:var(--cardio-l);color:var(--cardio);}
@@ -126,11 +127,19 @@
   .btn:disabled{opacity:.5;}
 
   /* rutinas */
+  /* Tarjetas pulsables: son <button> (teclado y lector de pantalla), sin el estilo nativo */
+  .ex,.rut,.pdia,.rf-ej{font:inherit;color:inherit;text-align:left;width:100%;}
+  .ex{display:block;padding:0;}
+  .ex .body,.rut .rinfo,.pdia-info,.ex .h3,.rut .h3,.rut .rmeta,.rut .rfases,.rut .rnota,.ex .meta,.pdia-dia,.pdia-rut{display:block;}
+  html{scroll-padding-top:var(--header-h);scroll-padding-bottom:calc(var(--nav-h) + 80px);}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+  .hoy :focus-visible,.motiva :focus-visible{outline-color:#fff;}
+  @media (hover:hover){.rut:hover,.ex:hover,.pdia:hover{border-color:var(--primary);}}
   .rut{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:15px;margin-bottom:12px;display:flex;gap:14px;align-items:center;cursor:pointer;}
   .rut:active{transform:scale(.99);}
   .rut .ricon{width:52px;height:52px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:26px;}
   .rut .rinfo{flex:1;min-width:0;}
-  .rut h3{margin:0;font-size:16.5px;font-weight:650;}
+  .rut .h3{margin:0;font-size:16.5px;font-weight:650;}
   .rut .rmeta{font-size:13px;color:var(--muted);margin-top:2px;}
   .rut .rfases{font-size:12.5px;color:var(--primary-d);margin-top:4px;font-weight:600;}
   .rut .rnota{font-size:12px;color:var(--fuerza);margin-top:5px;font-weight:600;}
@@ -147,6 +156,38 @@
   .hoy-sub{font-size:13.5px;opacity:.9;margin-top:2px;}
   .hoy .btn{background:#fff;color:var(--primary-d);}
   .hoy .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);}
+  /* Ficha de rutina */
+  .rficha .rf-cab{display:flex;gap:16px;align-items:center;margin:8px 0 16px;}
+  .rficha .rf-cab .ricon{width:56px;height:56px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;}
+  .rficha h2{font-size:23px;margin:0;font-weight:700;line-height:1.2;}
+  .rficha .rf-desc{margin:4px 0 0;color:var(--muted);font-size:15px;}
+  .rf-resumen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .rf-resumen span{background:var(--primary-l);color:var(--primary-d);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600;}
+  .rf-caja{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow-sm);}
+  .rf-caja h3{margin:0 0 8px;font-size:15px;font-weight:700;}
+  .rf-caja ul{margin:0;padding-left:20px;font-size:15px;}
+  .rf-caja li+li{margin-top:4px;}
+  .rf-caja p{margin:0;font-size:15px;color:var(--muted);}
+  .rf-caja.aviso{border-left:4px solid var(--fuerza);}
+  .rf-fase{margin-bottom:16px;}
+  .rf-ftit{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:24px 2px 8px;font-weight:700;}
+  .rf-ftit span{text-transform:none;letter-spacing:0;font-weight:600;font-size:14px;}
+  .rf-ftit.f-cal{color:var(--fase-cal);} .rf-ftit.f-vc{color:var(--fase-vc);}
+  .rf-lista{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);}
+  .rf-lista li+li{border-top:1px solid var(--line);}
+  .rf-ej{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;background:none;border:none;cursor:pointer;}
+  .rf-thumb{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:0 0 auto;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+  .rf-thumb img{width:100%;height:100%;object-fit:contain;}
+  .rf-thumb svg{width:32px;height:40px;}
+  .rf-txt{flex:1;min-width:0;display:block;}
+  .rf-nom{display:block;font-weight:650;font-size:15.5px;line-height:1.3;}
+  .rf-dos{display:block;font-size:14px;color:var(--muted);}
+  .rf-sust{display:block;font-size:13px;color:var(--fuerza);font-weight:600;}
+  .rf-ej .rgo{color:var(--muted);flex:0 0 auto;}
+  @media (hover:hover){.rf-ej:hover{background:var(--primary-l);}}
+  .rf-cta{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));margin:16px -18px 0;padding:24px 18px 12px;z-index:5;background:linear-gradient(to bottom,transparent,var(--bg) 24px);}
+  .rf-cta .btn{box-shadow:var(--shadow);}
+  .hoy .hoy-ver{background:none;border:none;color:#fff;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:12px 4px 2px;cursor:pointer;display:block;margin:0 auto;}
   .pdia{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px;box-shadow:var(--shadow-sm);cursor:pointer;}
   .pdia.hoy-row{border-color:var(--primary);background:var(--primary-l);}
   .pdia-badge{width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:0 0 auto;}
@@ -453,6 +494,9 @@
 
 <!-- ===== DETALLE ===== -->
 <div class="pantalla" id="p-detalle"><div class="wrap detalle" id="detalle"></div></div>
+
+<!-- ===== FICHA DE RUTINA ===== -->
+<div class="pantalla" id="p-rutina"><div class="wrap rficha" id="rficha"></div></div>
 
 <!-- ===== PROGRESO ===== -->
 <div class="pantalla" id="p-progreso">
@@ -1074,7 +1118,7 @@ function pintarRutinas(){
   if(hoyId==='descanso'){
     hoyHTML=`<div class="hoy descanso"><div class="hoy-top">Hoy · ${DIAS[hi]}</div><div class="hoy-main"><span class="hoy-ic">🌙</span><div><div class="hoy-nom">Día de descanso</div><div class="hoy-sub">Recupera fuerzas. Si te apetece, unos estiramientos suaves.</div></div></div><button class="btn ghost" onclick="iniciarRutina('movilidad')">Hacer movilidad suave</button></div>`;
   } else if(info){
-    hoyHTML=`<div class="hoy"><div class="hoy-top">Hoy · ${DIAS[hi]}${hecho?' · ✓ completada':''}</div><div class="hoy-main"><span class="hoy-ic" style="background:${info.bg}">${info.icono}</span><div><div class="hoy-nom">${info.nombre}</div><div class="hoy-sub">${info.desc} · ~${rutMins(info)} min</div></div></div><button class="btn" onclick="iniciarRutina('${info.id}')">${hecho?'Repetir rutina de hoy':'Empezar rutina de hoy'}</button></div>`;
+    hoyHTML=`<div class="hoy"><div class="hoy-top">Hoy · ${DIAS[hi]}${hecho?' · ✓ completada':''}</div><div class="hoy-main"><span class="hoy-ic" style="background:${info.bg}">${info.icono}</span><div><div class="hoy-nom">${info.nombre}</div><div class="hoy-sub">${info.desc} · ~${rutMins(info)} min</div></div></div><button class="btn" onclick="iniciarRutina('${info.id}')">${hecho?'Repetir rutina de hoy':'Empezar rutina de hoy'}</button><button class="hoy-ver" onclick="fichaRutina('${info.id}')">Ver qué incluye</button></div>`;
   }
   document.getElementById('hoyCard').innerHTML=hoyHTML;
 
@@ -1091,22 +1135,22 @@ function pintarRutinas(){
 
   document.getElementById('planSemanal').innerHTML=plan.map((id,i)=>{
     const inf=rutInfo(id), es=i===hi, hd=diaHecho(i);
-    return `<div class="pdia ${es?'hoy-row':''}" onclick="editarDia(${i})">
-      <span class="pdia-badge ${es?'on':''}">${DIAS_CORTOS[i]}</span>
-      <div class="pdia-info"><div class="pdia-dia">${DIAS[i]}${es?' · hoy':''}</div><div class="pdia-rut">${inf?inf.nombre:'Descanso'}</div></div>
+    return `<button type="button" class="pdia ${es?'hoy-row':''}" onclick="editarDia(${i})" aria-label="Cambiar la rutina del ${DIAS[i].toLowerCase()}: ahora ${inf?inf.nombre:'Descanso'}${hd?', hecha':''}">
+      <span class="pdia-badge ${es?'on':''}" aria-hidden="true">${DIAS_CORTOS[i]}</span>
+      <span class="pdia-info"><span class="pdia-dia">${DIAS[i]}${es?' · hoy':''}</span><span class="pdia-rut">${inf?inf.nombre:'Descanso'}</span></span>
       ${hd?'<span class="pdia-check">✓</span>':'<svg class="pdia-edit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'}
-    </div>`;
+    </button>`;
   }).join('');
 
   document.getElementById('listaRutinas').innerHTML=ROUTINES.map(r=>{
     const {steps,quitados,sustituidos}=construirPasos(r), adaptados=quitados+sustituidos;
-    return `<div class="rut" onclick="iniciarRutina('${r.id}')">
-      <div class="ricon" style="background:${r.bg}">${r.icono}</div>
-      <div class="rinfo"><h3>${r.nombre}</h3><div class="rmeta">${r.desc} · ~${rutMins(r)} min · ${steps.filter(x=>x.fase==='main').length} ejercicios</div>
-        <div class="rfases">${r.vc===false?'Con calentamiento':'Con calentamiento y vuelta a la calma'}</div>
-        ${adaptados?`<div class="rnota">⚠ ${adaptados} adaptado${adaptados>1?'s':''} a tu perfil</div>`:''}</div>
-      <svg class="rgo" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-    </div>`;
+    return `<button type="button" class="rut" onclick="fichaRutina('${r.id}')">
+      <span class="ricon" style="background:${r.bg}" aria-hidden="true">${r.icono}</span>
+      <span class="rinfo"><span class="h3">${r.nombre}</span><span class="rmeta">${r.desc} · ~${rutMins(r)} min · ${steps.filter(x=>x.fase==='main').length} ejercicios</span>
+        <span class="rfases">${r.vc===false?'Con calentamiento':'Con calentamiento y vuelta a la calma'}</span>
+        ${adaptados?`<span class="rnota">⚠ ${adaptados} adaptado${adaptados>1?'s':''} a tu perfil</span>`:''}</span>
+      <svg aria-hidden="true" class="rgo" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>`;
   }).join('');
 }
 function editarDia(i){
@@ -1132,23 +1176,25 @@ function pintarGrid(){
   const lista=EJERCICIOS.filter(e=>filtro==='todos'||e.cat===filtro);
   document.getElementById('gridEjercicios').innerHTML=lista.map(ej=>{
     const conf=condConflicto(ej), faltaEq=faltaEquipo(ej);
-    return `<div class="ex ${hoy.includes(ej.id)?'hecho':''}" onclick="detalle('${ej.id}')">
-      <div class="thumb ${ej.cat} ${tieneFoto(ej)?'foto':''}"><span class="tag ${ej.cat}">${CATS[ej.cat].n}</span>
-        <span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-        ${visual(ej,ej.anim)}</div>
-      <div class="body"><h3>${ej.nombre}</h3><div class="meta">${ej.dosis}</div>
-        ${conf.length?`<div class="caution">⚠ Revisa: ${conf.map(k=>CONDICIONES.find(c=>c.k===k).n).join(', ')}</div>`:''}
-        ${faltaEq.length?`<div class="caution equipo">🧰 Necesitas: ${faltaEq.map(k=>EQUIPO_NOMBRE[k]).join(' o ')}</div>`:''}</div>
-    </div>`;
+    return `<button type="button" class="ex ${hoy.includes(ej.id)?'hecho':''}" onclick="detalle('${ej.id}')">
+      <span class="thumb ${ej.cat} ${tieneFoto(ej)?'foto':''}"><span class="tag ${ej.cat}">${CATS[ej.cat].n}</span>
+        <span class="done" role="img" aria-label="Hecho hoy"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        ${visual(ej,ej.anim)}</span>
+      <span class="body"><span class="h3">${ej.nombre}</span><span class="meta">${ej.dosis}</span>
+        ${conf.length?`<span class="caution">⚠ Revisa: ${conf.map(k=>CONDICIONES.find(c=>c.k===k).n).join(', ')}</span>`:''}
+        ${faltaEq.length?`<span class="caution equipo">🧰 Necesitas: ${faltaEq.map(k=>EQUIPO_NOMBRE[k]).join(' o ')}</span>`:''}</span>
+    </button>`;
   }).join('');
 }
-let ultimoDetalle=null;
-function detalle(id){
+let ultimoDetalle=null, volverDetalle='entrenar';
+function detalle(id,desde){
   ultimoDetalle=id;
+  volverDetalle=desde==='rutina'?'rutina':'entrenar';
+  if(desde==='rutina') fichaScroll=window.scrollY;
   const ej=EJERCICIOS.find(e=>e.id===id);
   const done=hechosHoy().includes(id), conf=condConflicto(ej), faltaEq=faltaEquipo(ej), cv=CVAR[ej.cat];
   document.getElementById('detalle').innerHTML=`
-    <button class="back" onclick="go('entrenar')">‹ Volver</button>
+    <button class="back" onclick="volverDeDetalle()">‹ ${volverDetalle==='rutina'?'Volver a la rutina':'Volver'}</button>
     <div class="hero ${tieneFoto(ej)?'foto':''}" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
     <h2>${ej.nombre}</h2>
     <div class="badges"><span class="badge" style="background:var(--${cv}-l);color:var(--${cv})">${CATS[ej.cat].n}</span><span class="badge">🎯 ${ej.dosis}</span></div>
@@ -1161,8 +1207,66 @@ function detalle(id){
     <button class="btn ghost" onclick="marcarSuelto('${ej.id}')">${done?'✓ Hecho hoy · registrar otra vez':'Marcar como realizado'}</button>`;
   pintarMapas();
   mostrar('detalle');
+  document.querySelector('#detalle .back').focus({preventScroll:true});
 }
-function marcarSuelto(id){const ej=EJERCICIOS.find(e=>e.id===id);registrar(ej);toast('¡Bien hecho! '+ej.nombre);setTimeout(()=>go('entrenar'),700);}
+function marcarSuelto(id){const ej=EJERCICIOS.find(e=>e.id===id);registrar(ej);toast('¡Bien hecho! '+ej.nombre);setTimeout(volverDeDetalle,700);}
+function volverDeDetalle(){
+  if(volverDetalle==='rutina'&&fichaRutinaId){fichaRutina(fichaRutinaId);window.scrollTo(0,fichaScroll);
+    const b=document.querySelector(`#rficha .rf-ej[data-id="${ultimoDetalle}"]`);if(b)b.focus({preventScroll:true});}
+  else go('entrenar');
+}
+
+/* ==================== FICHA DE RUTINA ====================
+   Se abre al tocar una rutina: qué ejercicios lleva cada fase, cuánto dura,
+   qué hay que tener a mano y el botón para empezar. */
+let fichaRutinaId=null, fichaScroll=0;
+/* Lo que hace falta tener a mano además del equipo del perfil (EQUIPO_EJ). */
+const NECESITA_EJ={silla:['silla'],isquios:['silla'],talones:['apoyo'],unapierna:['apoyo'],pared:['pared'],pantorrilla:['pared'],tandem:['pared'],escaleras:['escalera']};
+const NECESITA_NOMBRE={silla:'Una silla firme, sin ruedas',apoyo:'Una silla o encimera donde apoyarte',pared:'Una pared libre',escalera:'Un tramo de escaleras con barandilla',pesas:'Pesas o botellas de agua llenas',banda:'Una banda elástica (o botellas de agua)',bici:'Una bicicleta',kettlebell:'Una pesa rusa (kettlebell) ligera'};
+function materialDe(steps){
+  const s=new Set();
+  steps.forEach(st=>{(NECESITA_EJ[st.ej.id]||[]).forEach(k=>s.add(k));const eq=EQUIPO_EJ[st.ej.id];if(eq)s.add(eq[0]);});
+  if(s.has('silla'))s.delete('apoyo');
+  return [...s];
+}
+function fmtSeg(s){if(s<60)return s+' s';const m=s/60;return (Number.isInteger(m)?m:m.toFixed(1).replace('.',','))+' min';}
+function segPaso(st){const l=esTiempo(st.ej)&&ladosDe(st.ej);return st.d*(l?l.length:1);}
+function dosisPaso(st){if(!esTiempo(st.ej))return st.ej.dosis;return fmtSeg(st.d)+(ladosDe(st.ej)?' por lado':'');}
+function fichaRutina(id){
+  const r=ROUTINES.find(x=>x.id===id); if(!r)return;
+  fichaRutinaId=id;
+  const {steps,quitados,sustituidos}=construirPasos(r);
+  const cab=`<button class="back" onclick="go('rutinas')">‹ Rutinas</button>
+    <div class="rf-cab"><span class="ricon" style="background:${r.bg}" aria-hidden="true">${r.icono}</span><div><h2>${r.nombre}</h2><p class="rf-desc">${r.desc}</p></div></div>`;
+  if(!steps.length){
+    document.getElementById('rficha').innerHTML=cab+`<div class="rf-caja aviso"><h3>Ahora mismo no hay ejercicios para ti en esta rutina</h3><p>Todos chocan con lo que has indicado en tu perfil (molestias o equipo). Prueba otra rutina o revisa tu perfil.</p></div>
+      <button class="btn" onclick="go('perfil')">Revisar mi perfil</button><button class="btn ghost" onclick="go('rutinas')">Ver otras rutinas</button>`;
+    mostrar('rutina');return;
+  }
+  const nMain=steps.filter(s=>s.fase==='main').length, mat=materialDe(steps), adaptados=quitados+sustituidos;
+  const fila=st=>{
+    const ej=st.ej, f=FOTOS[ej.id];
+    const mini=f?`<img src="${f}" alt="" loading="lazy" width="48" height="48">`:visual(ej,false);
+    return `<li><button type="button" class="rf-ej" data-id="${ej.id}" onclick="detalle('${ej.id}','rutina')">
+      <span class="rf-thumb" aria-hidden="true">${mini}</span>
+      <span class="rf-txt"><span class="rf-nom">${ej.nombre}</span><span class="rf-dos">${dosisPaso(st)}</span>${st.sustituyeA?`<span class="rf-sust">En lugar de ${st.sustituyeA}, por tu perfil</span>`:''}</span>
+      <svg class="rgo" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button></li>`;
+  };
+  const fases=['cal','main','vc'].map(f=>({f,st:steps.filter(s=>s.fase===f)})).filter(g=>g.st.length).map(g=>{
+    const seg=g.st.reduce((a,s)=>a+segPaso(s),0)+(g.st.length-1)*15;
+    return `<section class="rf-fase" aria-labelledby="rf-${g.f}"><h3 class="rf-ftit f-${g.f}" id="rf-${g.f}">${FASES[g.f]} <span>~${Math.max(1,Math.round(seg/60))} min</span></h3><ol class="rf-lista">${g.st.map(fila).join('')}</ol></section>`;
+  }).join('');
+  document.getElementById('rficha').innerHTML=cab+`
+    <div class="rf-resumen"><span>~${rutMins(r)} min</span><span>${nMain} ejercicio${nMain!==1?'s':''}</span><span>${r.vc===false?'Con calentamiento':'Con calentamiento y vuelta a la calma'}</span></div>
+    <div class="rf-caja"><h3>Qué necesitas</h3>${mat.length?`<ul>${mat.map(k=>`<li>${NECESITA_NOMBRE[k]}</li>`).join('')}</ul>`:'<p>Nada: solo un poco de espacio y ropa cómoda.</p>'}</div>
+    ${adaptados?`<div class="rf-caja aviso"><h3>Adaptada a tu perfil</h3><p>${sustituidos?`${sustituidos} ejercicio${sustituidos>1?'s':''} cambiado${sustituidos>1?'s':''} por otro parecido`:''}${sustituidos&&quitados?' y ':''}${quitados?`${quitados} quitado${quitados>1?'s':''}`:''} por lo que indicaste en tu perfil.</p></div>`:''}
+    ${fases}
+    <p class="rf-desc">Toca un ejercicio para ver cómo se hace.</p>
+    <div class="rf-cta"><button class="btn" onclick="iniciarRutina('${r.id}')">▶ Empezar rutina</button></div>`;
+  mostrar('rutina');
+  document.querySelector('#rficha .back').focus({preventScroll:true});
+}
 
 /* ==================== PROGRESO ==================== */
 const diasUnicos=e=>new Set(e.map(x=>new Date(x.fecha).toDateString())).size;
