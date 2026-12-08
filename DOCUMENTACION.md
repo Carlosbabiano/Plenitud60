@@ -71,6 +71,19 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**38. Copia de seguridad de los datos**
+- Perfil → **Copia de seguridad**. «Guardar copia» crea `plenitud-copia-AAAA-MM-DD.json` con todas las claves
+  `plenitud60_*` salvo las cachés (`plenitud60_ranking`, `plenitud60_sesion`) y las propias de la copia. En el móvil
+  abre el menú de compartir (WhatsApp, correo, Drive, Archivos…); en el ordenador, o si no hay menú, se descarga.
+  Pide además al navegador almacenamiento persistente.
+- «Recuperar una copia»: al elegir el archivo se muestra antes qué trae (fecha, ejercicios y días, perfil, plan,
+  niveles, marcas, peso, grupo) y cuántos datos hay ahora en el móvil. «Sustituir mis datos por esta copia» reemplaza
+  las claves y recarga la página; se puede **deshacer** mientras no se cierre la app (lo anterior queda en
+  `sessionStorage`). Errores claros si el archivo no es una copia o es de una versión más nueva (`version` > 1).
+- **Recordatorio** en Rutinas (en el hueco del aviso de perfil): con 5 días de ejercicio o más y sin copia en los
+  últimos 30 días. La X lo pospone un mes. En el iPhone sin instalar, una línea aconseja instalar la app para que
+  Safari no borre los datos. Si hay grupo, se avisa de que la copia incluye la plaza y no hay que compartirla.
+
 **37. Aspecto: iconos, modo oscuro y cabecera compacta**
 - **Iconos SVG en vez de emojis.** Un único sprite `<svg id="iconos">` al principio del `<body>` con símbolos
   `i-NOMBRE` sacados de [Lucide](https://lucide.dev) (lucide-static 0.468.0, licencia ISC; el aviso va en un comentario
@@ -705,6 +718,8 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_progresion` | "0" si se ha apagado el ajuste automático de dificultad. |
 | `plenitud60_valoraciones` | Respuestas «Fácil / Bien / Duro» al terminar cada rutina. |
 | `plenitud60_tema` | Apariencia elegida: "claro" u "oscuro" (si no existe, sigue el modo del móvil). |
+| `plenitud60_copia` | Fecha de la última copia de seguridad guardada (o de la copia recuperada). |
+| `plenitud60_copia_aviso` | Hasta cuándo está pospuesto el recordatorio de copia. |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |
