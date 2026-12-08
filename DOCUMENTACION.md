@@ -71,6 +71,19 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**36. La app funciona sin cobertura**
+- Nuevo `sw.js` (service worker). Al abrir la app con conexión guarda la app, iconos, `musculos.svg` y **todas las
+  fotos** (las busca en el propio `index.html`, no hay lista que mantener). `index.html` se pide primero a la red
+  (con 4 s de margen) para tener siempre la última versión; si no hay red, se usa la copia. Fotos y SVG se sirven de la
+  copia y se actualizan por detrás. **Si se cambia `sw.js`, subir `VERSION`.**
+- **Vídeos opcionales**: Perfil → «Usar sin conexión» → «Descargar vídeos (unos 50 MB)», con barra de progreso,
+  cancelar, reintento si falla y «Borrar vídeos descargados» con confirmación. Se guardan en la caché
+  `plenitud-videos` (no se borra al cambiar de versión) y el service worker los sirve por trozos (Range), como pide
+  Safari. Si no están descargados y no hay red, se ve la foto del ejercicio (el `poster` del vídeo).
+- **Aviso** fijo sobre la barra inferior cuando no hay conexión: «Sin conexión. Todo funciona, salvo el ranking del
+  grupo…». Al volver la red se suben solos los días pendientes del grupo.
+- Probado apagando el servidor: la app carga, el vídeo descargado se reproduce y el no descargado muestra la foto.
+
 **35. Progresión: la dificultad se ajusta con «Fácil / Bien / Duro»**
 - Al terminar una rutina se pregunta **«¿Cómo te ha resultado?»** (Fácil · Bien · Duro, opcional). Regla «2 por 2»
   (ACSM): dos «Fácil» seguidos con un ejercicio lo suben un nivel; un «Duro» lo baja; «Bien» lo deja igual.
