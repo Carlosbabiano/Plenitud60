@@ -505,6 +505,36 @@
   .marca-rec span{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em;}
   .marca-diff{font-size:var(--fs-sm);font-weight:700;color:var(--muted);}
   .marca-diff.sube{color:var(--flex);}
+  .ptabs{display:flex;gap:4px;border:1.5px solid var(--line);border-radius:14px;padding:4px;background:var(--card);margin:0 0 8px;}
+  .ptabs button{flex:1;min-height:44px;border:none;border-radius:10px;background:none;color:var(--muted);font:inherit;font-size:var(--fs-sm);font-weight:650;line-height:1.2;padding:6px 4px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out;}
+  .ptabs button:hover:not([aria-selected=true]){color:var(--ink);background:var(--bg);}
+  .ptabs button[aria-selected=true]{background:var(--primary);color:var(--on-primary);}
+  .ptabs button:focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+  [role=tabpanel]:focus-visible{outline:3px solid var(--primary);outline-offset:4px;border-radius:8px;}
+  body.en-bienv nav.tab,body.en-bienv #perfilBtn{display:none;}
+  .bv-top{display:flex;align-items:center;gap:12px;margin:4px 0 20px;}
+  .bv-prog{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden;}
+  .bv-prog i{display:block;height:100%;background:var(--primary);border-radius:999px;transition:width .25s ease-out;}
+  .bv-paso{font-size:var(--fs-xs);font-weight:700;color:var(--muted);white-space:nowrap;}
+  .bv-top .btn-link{margin:0;}
+  .bv h2{font-size:var(--fs-xl);font-weight:700;margin:0 0 8px;line-height:1.25;}
+  .bv-lead{color:var(--muted);margin:0 0 20px;}
+  .bv-btns{margin-top:24px;}
+  .bv-dias{border:0;padding:0;margin:0 0 20px;display:grid;gap:8px;}
+  .bv-dia{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out;}
+  .bv-dia input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--primary);}
+  .bv-dia b{display:block;font-size:var(--fs-base);}
+  .bv-dia span{display:block;font-size:var(--fs-sm);color:var(--muted);}
+  .bv-dia:has(input:checked){border-color:var(--primary);background:var(--primary-l);}
+  .bv-dia:has(input:focus-visible){outline:3px solid var(--primary);outline-offset:2px;}
+  .bv-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .bv-semana div{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:10px;padding:8px 2px;background:var(--card);border:1px solid var(--line);color:var(--primary);}
+  .bv-semana b{font-size:var(--fs-sm);color:var(--ink);}
+  .bv-semana .ico{width:var(--icon-sm);height:var(--icon-sm);}
+  .bv-semana .desc{background:transparent;border-style:dashed;color:var(--muted);}
+  .bv-txt{font-size:var(--fs-sm);color:var(--muted);margin:8px 0 0;}
+  .bv-txt::first-letter{text-transform:uppercase;}
+  @media (prefers-reduced-motion:reduce){.ptabs button,.bv-prog i,.bv-dia{transition:none;}}
   .test-lead{color:var(--muted);font-size:var(--fs-base);margin:0 0 16px;}
   .test-lista{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;}
   .test-lista li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
@@ -726,25 +756,39 @@
       <div class="stat"><div class="n" id="sTotal">0</div><div class="t">Total histórico</div></div>
     </div>
     <button class="btn ghost act-btn" onclick="abrirActividad()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Apuntar actividad</button>
-    <h2 class="sec">Objetivos de la semana · OMS</h2>
-    <div id="goals"></div>
-    <h2 class="sec">Tu evolución · últimas 8 semanas</h2>
-    <div id="grafica"></div>
-    <h2 class="sec">Test de forma física</h2>
-    <div id="testCard"></div>
-    <h2 class="sec">Mi grupo · constancia</h2>
-    <div id="grupoCard"></div>
-    <h2 class="sec">Logros</h2>
-    <div id="logros"></div>
-    <h2 class="sec">Mis marcas · supérate</h2>
-    <div id="marcasCard"></div>
-    <h2 class="sec">Mi peso</h2>
-    <div id="pesoCard"></div>
-    <h2 class="sec">Actividad reciente</h2>
-    <div class="hist-msg" id="histMsg" role="status"></div>
-    <div id="historial"></div>
+    <div class="ptabs" role="tablist" aria-label="Secciones de tu progreso">
+      <button type="button" role="tab" id="pt-semana" aria-controls="pp-semana" aria-selected="true" onclick="setPTab('semana')" onkeydown="teclaPTab(event)">Mi semana</button>
+      <button type="button" role="tab" id="pt-forma" aria-controls="pp-forma" aria-selected="false" tabindex="-1" onclick="setPTab('forma')" onkeydown="teclaPTab(event)">Mi forma física</button>
+      <button type="button" role="tab" id="pt-grupo" aria-controls="pp-grupo" aria-selected="false" tabindex="-1" onclick="setPTab('grupo')" onkeydown="teclaPTab(event)">Grupo y logros</button>
+    </div>
+    <div role="tabpanel" id="pp-semana" aria-labelledby="pt-semana" tabindex="0">
+      <h2 class="sec">Objetivos de la semana · OMS</h2>
+      <div id="goals"></div>
+      <h2 class="sec">Tu evolución · últimas 8 semanas</h2>
+      <div id="grafica"></div>
+      <h2 class="sec">Actividad reciente</h2>
+      <div class="hist-msg" id="histMsg" role="status"></div>
+      <div id="historial"></div>
+    </div>
+    <div role="tabpanel" id="pp-forma" aria-labelledby="pt-forma" tabindex="0" hidden>
+      <h2 class="sec">Test de forma física</h2>
+      <div id="testCard"></div>
+      <h2 class="sec">Mis marcas · supérate</h2>
+      <div id="marcasCard"></div>
+      <h2 class="sec">Mi peso</h2>
+      <div id="pesoCard"></div>
+    </div>
+    <div role="tabpanel" id="pp-grupo" aria-labelledby="pt-grupo" tabindex="0" hidden>
+      <h2 class="sec">Mi grupo · constancia</h2>
+      <div id="grupoCard"></div>
+      <h2 class="sec">Logros</h2>
+      <div id="logros"></div>
+    </div>
   </div>
 </div>
+
+<!-- ===== BIENVENIDA (primera vez) ===== -->
+<div class="pantalla" id="p-bienvenida"><div class="wrap bv" id="bvWrap"></div></div>
 
 <!-- ===== TEST DE FORMA FÍSICA ===== -->
 <div class="pantalla" id="p-test"><div class="wrap detalle" id="testWrap"></div></div>
@@ -1299,7 +1343,7 @@ function pintarRutinas(){
 
   pintarResumen();
   const perfil=getPerfil();
-  const tieneP=perfil.peso||perfil.altura||(perfil.condiciones&&perfil.condiciones.length);
+  const tieneP=perfil.peso||perfil.altura||(perfil.condiciones&&perfil.condiciones.length)||perfil.equipo!=null;
   document.getElementById('avisoPerfil').innerHTML=tieneP?(avisoCopia()||avisoTest()):`<div class="aviso-perfil">${ico('user')}<div>Completa tu perfil para adaptar las rutinas a ti.</div><button onclick="go('perfil')">Completar</button></div>`;
 
   const plan=getPlan(), hi=idxHoy(), hoyId=plan[hi], info=rutInfo(hoyId), hecho=diaHecho(hi);
@@ -1482,7 +1526,7 @@ function pintarMotiva(h){
   const lun=lunesDe(new Date()), fin=new Date(lun);fin.setDate(lun.getDate()+7);
   const diasSem=diasActivosEntre(h,lun,fin), racha=calcularRacha(h);
   let msg, emo;
-  if(!h.length){emo='hand';msg='Bienvenido. Hoy es un buen día para empezar: elige una rutina y da el primer paso.';}
+  if(!h.length){emo='hand';msg='Te damos la bienvenida. Hoy es un buen día para empezar: elige una rutina y da el primer paso.';}
   else if(diasSem===0){emo='biceps-flexed';msg='Nueva semana, nueva oportunidad. Con una sola sesión ya arrancas.';}
   else if(diasSem<3){emo='star';msg=`Vas bien: ${diasSem} día${diasSem>1?'s':''} esta semana. ¿Sumamos otro?`;}
   else if(diasSem<5){emo='flame';msg=`¡Genial! ${diasSem} días esta semana. Estás cogiendo el ritmo.`;}
@@ -1816,10 +1860,10 @@ function pintarPerfil(){
   document.getElementById('inPeso').value=p.peso||'';
   document.getElementById('inEdad').value=p.edad||'';
   document.getElementById('sexoBox').innerHTML=segSexo('pSexo',p.sexo,'Solo se usa para comparar tu test de forma física con lo habitual.');
-  document.getElementById('condsBox').innerHTML=CONDICIONES.map(c=>`<button class="cond ${(p.condiciones||[]).includes(c.k)?'on':''}" data-k="${c.k}" onclick="this.classList.toggle('on')">${c.n}</button>`).join('');
+  document.getElementById('condsBox').innerHTML=CONDICIONES.map(c=>`<button type="button" class="cond ${(p.condiciones||[]).includes(c.k)?'on':''}" data-k="${c.k}" aria-pressed="${(p.condiciones||[]).includes(c.k)}" onclick="chipToggle(this)">${c.n}</button>`).join('');
   // Si aún no ha configurado el equipo, asumimos que lo tiene todo (chips marcados).
   const eqSel = (p.equipo==null) ? EQUIPOS.map(e=>e.k) : p.equipo;
-  document.getElementById('equipoBox').innerHTML=EQUIPOS.map(e=>`<button class="equip ${eqSel.includes(e.k)?'on':''}" data-k="${e.k}" onclick="this.classList.toggle('on')">${e.n}</button>`).join('');
+  document.getElementById('equipoBox').innerHTML=EQUIPOS.map(e=>`<button type="button" class="equip ${eqSel.includes(e.k)?'on':''}" data-k="${e.k}" aria-pressed="${eqSel.includes(e.k)}" onclick="chipToggle(this)">${e.n}</button>`).join('');
   document.getElementById('guardadoMsg').classList.remove('ver');
   pintarProgresion();
   pintarOffline();
@@ -1866,7 +1910,7 @@ function guardarPerfil(){
   setTimeout(()=>toast('Perfil guardado'),50);
 }
 function actualizarAlertaPerfil(){
-  const p=getPerfil(), falta=!(p.peso||p.altura||(p.condiciones&&p.condiciones.length));
+  const p=getPerfil(), falta=!(p.peso||p.altura||(p.condiciones&&p.condiciones.length)||p.equipo!=null);
   document.getElementById('perfilBtn').classList.toggle('alerta',falta);
 }
 function crearRecordatorio(){
@@ -2197,7 +2241,7 @@ function pFinish(){
     ${bloqueValoracion()}
     ${grupoMsg}
     ${btnSalud}
-    <button class="bp" onclick="pClose();go('progreso')">Ver mi progreso</button>
+    <button class="bp" onclick="pClose();go('progreso','semana')">Ver mi progreso</button>
     <div class="prow"><button onclick="pClose()">Cerrar</button></div></div>`;
   avisar(`Sesión completada. Has realizado ${done.length} ejercicio${done.length!==1?'s':''}, unos ${minutos} minutos. ¡Buen trabajo!`);
   const fb=el.querySelector('.valbtns button')||el.querySelector('.bp');if(fb)fb.focus({preventScroll:true});
@@ -2296,13 +2340,13 @@ function devolverFoco(ab){
 
 /* ==================== NAV ==================== */
 function mostrar(p){document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));document.getElementById('p-'+p).classList.add('activa');window.scrollTo(0,0);}
-function go(p){
+function go(p,sub){
   pararReloj();
   if(p!=='progreso'){histAntes=null;histMsg('');}
   if(p!=='perfil'){COPIA.err='';COPIA.prev=null;if(!sessionStorage.getItem(SS_DESHACER))COPIA.msg='';} // mensajes de la copia: solo mientras se está en el perfil
   if(p==='rutinas'){pintarRutinas();mostrar('rutinas');}
   if(p==='entrenar'){pintarFiltros();pintarGrid();mostrar('entrenar');}
-  if(p==='progreso'){pintarProgreso();mostrar('progreso');}
+  if(p==='progreso'){setPTab(sub||localStorage.getItem(KEY_PTAB));pintarProgreso();mostrar('progreso');}
   if(p==='nutricion'){pintarNutri();mostrar('nutricion');}
   if(p==='perfil'){pintarPerfil();mostrar('perfil');}
   ['rutinas','entrenar','progreso','nutricion'].forEach(x=>document.getElementById('t-'+x).classList.toggle('on',x===p));
@@ -2624,19 +2668,19 @@ function terminarTest(){
   const h=read(); h.push({id:'test-forma',nombre:'Test de forma física',cat:'fuerza',fecha:t.fecha,libre:true,min:15}); saveH(h);
 }
 function finTest(){
-  if(!TEST.guardado)return `<button class="back" onclick="go('progreso')">‹ Volver a Progreso</button>
+  if(!TEST.guardado)return `<button class="back" onclick="go('progreso','forma')">‹ Volver a Progreso</button>
     <h2 id="testT" tabindex="-1">No has apuntado ninguna prueba</h2>
     <p class="test-lead">No se ha guardado nada. Puedes hacer el test cuando quieras desde Progreso.</p>
-    <button class="btn" onclick="abrirTest()">Empezar de nuevo</button><button class="btn ghost" onclick="go('progreso')">Volver a Progreso</button>`;
+    <button class="btn" onclick="abrirTest()">Empezar de nuevo</button><button class="btn ghost" onclick="go('progreso','forma')">Volver a Progreso</button>`;
   return `<h2 id="testT" tabindex="-1">¡Test terminado!</h2>
     <p class="test-lead">Estos son tus resultados. Repite el test dentro de 4–6 semanas para ver cómo mejoras.</p>
     ${resultadosTest(getTests().length-1)}
-    <button class="btn" onclick="go('progreso')">Ver mi progreso</button>`;
+    <button class="btn" onclick="go('progreso','forma')">Ver mi progreso</button>`;
 }
 async function salirTest(){
   const enCurso=TEST.i>=0&&TEST.i<PRUEBAS.length&&(Object.keys(TEST.r).length||TEST.run);
   if(enCurso&&!(await confirmar({titulo:'¿Salir del test?',texto:'Las pruebas que has apuntado no se guardarán.',si:'Salir del test',no:'Seguir con el test'})))return;
-  pararReloj(); go('progreso');
+  pararReloj(); go('progreso','forma');
 }
 function pintarTestCard(){
   const box=document.getElementById('testCard'); if(!box)return;
@@ -2666,6 +2710,105 @@ function avisoTest(){
   return `<div class="aviso-perfil aviso-copia">${ico('gauge')}<div>Han pasado más de 6 semanas desde tu último test de forma física. ¿Vemos cuánto has mejorado?</div><button onclick="abrirTest()">Hacer el test</button><button class="cerrar" aria-label="Recordármelo dentro de una semana" title="Recordármelo dentro de una semana" onclick="posponerTest()">${ico('x')}</button></div>`;
 }
 function posponerTest(){localStorage.setItem(KEY_TEST_AVISO,String(Date.now()+7*864e5));pintarRutinas();toast('Te lo recordaremos dentro de una semana');}
+
+/* ==================== BIENVENIDA (primera vez) ====================
+   Solo para quien estrena la app (sin perfil, sin historial y sin haberla visto antes): 3 pasos
+   (qué es, molestias y material, días por semana) que dejan el perfil y el plan semanal listos.
+   Se puede saltar en cualquier paso. plenitud60_bienvenida guarda la fecha en que se vio. */
+const KEY_BIENV='plenitud60_bienvenida';
+const PLANES_DIAS={
+  3:['completa','descanso','cardio','descanso','completa','descanso','descanso'],
+  4:['completa','descanso','cardio','descanso','completa','movilidad','descanso'],
+  5:['completa','cardio','descanso','equilibrio','completa','movilidad','descanso'],
+  6:PLAN_DEFAULT
+};
+const DIAS_OPC=[[3,'Para empezar con calma'],[4,'Un buen ritmo'],[5,'Lo que recomienda la OMS'],[6,'Si ya te mueves a menudo']];
+const BV={paso:0,conds:[],equipo:[],dias:4};
+function esPrimeraVez(){return !localStorage.getItem(KEY_BIENV)&&!localStorage.getItem(KEYP)&&!read().length;}
+function chipToggle(b){const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);return on;}
+function abrirBienvenida(){
+  Object.assign(BV,{paso:0,conds:[],equipo:EQUIPOS.map(e=>e.k),dias:4});
+  document.body.classList.add('en-bienv'); pintarBienvenida(); mostrar('bienvenida');
+}
+function bvIr(n){BV.paso=n;pintarBienvenida();window.scrollTo(0,0);document.getElementById('bvT').focus({preventScroll:true});}
+function bvChip(b,tipo){
+  const on=chipToggle(b), a=BV[tipo], i=a.indexOf(b.dataset.k);
+  if(on&&i<0)a.push(b.dataset.k); if(!on&&i>=0)a.splice(i,1);
+}
+function semanaBV(){
+  return PLANES_DIAS[BV.dias].map((id,i)=>{const r=rutInfo(id);return `<div class="${id==='descanso'?'desc':''}"><b>${DIAS_CORTOS[i]}</b>${ico(r.icono)}</div>`;}).join('');
+}
+function textoSemanaBV(){
+  return PLANES_DIAS[BV.dias].map((id,i)=>id==='descanso'?null:`${DIAS[i].toLowerCase()}, ${rutInfo(id).nombre.toLowerCase()}`).filter(Boolean).join(' · ');
+}
+function bvDias(d){
+  BV.dias=d;
+  document.getElementById('bvSemana').innerHTML=semanaBV();
+  const t=document.getElementById('bvTxt'); t.textContent=textoSemanaBV();
+}
+function pintarBienvenida(){
+  const p=BV.paso, n=3;
+  const top=`<div class="bv-top"><div class="bv-prog" aria-hidden="true"><i style="width:${Math.round((p+1)/n*100)}%"></i></div><span class="bv-paso">Paso ${p+1} de ${n}</span><button type="button" class="btn-link" onclick="cerrarBienvenida(false)">Saltar</button></div>`;
+  let body='';
+  if(p===0){
+    const items=[['play','Rutinas guiadas paso a paso','Con temporizador, voz y fotos de cada ejercicio.'],['target','Tus objetivos de la semana','Cardio, fuerza, equilibrio y flexibilidad, y cómo vas.'],['leafy-green','Alimentación mediterránea','Una guía práctica y tu calculadora de proteína.'],['lock','Sin registrarte','Tus datos se guardan solo en este móvil.']];
+    body=`<h2 id="bvT" tabindex="-1">Te damos la bienvenida a Plenitud 60+</h2>
+      <p class="bv-lead">Ejercicio guiado y hábitos saludables para mayores de 60, según las recomendaciones de la OMS. En un minuto dejamos tu plan listo.</p>
+      <ul class="test-lista">${items.map(([ic,t,s])=>`<li>${ico(ic)}<div><b>${t}</b><span>${s}</span></div></li>`).join('')}</ul>
+      <div class="bv-btns"><button class="btn" onclick="bvIr(1)">Empezar</button></div>`;
+  }else if(p===1){
+    body=`<h2 id="bvT" tabindex="-1">Tu punto de partida</h2>
+      <p class="bv-lead">Así evitamos los ejercicios que no te convienen y usamos el material que tienes. Es opcional y lo puedes cambiar cuando quieras en tu perfil.</p>
+      <div class="field"><div class="lbl-g" id="bvLblC">¿Tienes alguna de estas molestias?</div>
+        <div class="conds" role="group" aria-labelledby="bvLblC">${CONDICIONES.map(c=>{const on=BV.conds.includes(c.k);return `<button type="button" class="cond ${on?'on':''}" data-k="${c.k}" aria-pressed="${on}" onclick="bvChip(this,'conds')">${c.n}</button>`;}).join('')}</div>
+        <div class="hint">Si no tienes ninguna, déjalas sin marcar.</div></div>
+      <div class="field"><div class="lbl-g" id="bvLblE">¿Qué material tienes?</div>
+        <div class="conds" role="group" aria-labelledby="bvLblE">${EQUIPOS.map(e=>{const on=BV.equipo.includes(e.k);return `<button type="button" class="equip ${on?'on':''}" data-k="${e.k}" aria-pressed="${on}" onclick="bvChip(this,'equipo')">${e.n}</button>`;}).join('')}</div>
+        <div class="hint">Desmarca lo que no tengas. Las botellas de agua llenas sirven como pesas.</div></div>
+      <div class="bv-btns"><button class="btn" onclick="bvIr(2)">Seguir</button><button class="btn ghost" onclick="bvIr(0)">Atrás</button></div>`;
+  }else{
+    body=`<h2 id="bvT" tabindex="-1">¿Cuántos días a la semana quieres moverte?</h2>
+      <p class="bv-lead">Con esto preparamos tu plan semanal. Después puedes cambiar cualquier día tocándolo.</p>
+      <fieldset class="bv-dias"><legend class="sr-only">Días a la semana</legend>${DIAS_OPC.map(([d,t])=>`<label class="bv-dia"><input type="radio" name="bvDias" value="${d}" ${BV.dias===d?'checked':''} onchange="bvDias(${d})"><div><b>${d} días</b><span>${t}</span></div></label>`).join('')}</fieldset>
+      <div class="lbl-g">Tu semana</div>
+      <div class="bv-semana" id="bvSemana" aria-hidden="true">${semanaBV()}</div>
+      <p class="bv-txt" id="bvTxt">${textoSemanaBV()}</p>
+      <div class="bv-btns"><button class="btn" onclick="cerrarBienvenida(true)">Ver mi plan</button><button class="btn ghost" onclick="bvIr(1)">Atrás</button></div>`;
+  }
+  document.getElementById('bvWrap').innerHTML=top+body;
+}
+function cerrarBienvenida(guardar){
+  localStorage.setItem(KEY_BIENV,fechaISO(new Date()));
+  if(guardar){
+    setPerfil(Object.assign(getPerfil(),{condiciones:BV.conds.slice(),equipo:BV.equipo.slice()}));
+    setPlan(PLANES_DIAS[BV.dias].slice());
+  }
+  document.body.classList.remove('en-bienv');
+  actualizarAlertaPerfil(); go('rutinas');
+  const b=document.querySelector('#p-rutinas .hoy .btn, #p-rutinas .hoy button'); if(b)b.focus({preventScroll:true});
+  if(guardar)setTimeout(()=>toast('Tu plan está listo'),50);
+}
+
+/* ==================== PESTAÑAS DE PROGRESO ====================
+   Mi semana / Mi forma física / Grupo y logros. Patrón ARIA de pestañas: flechas, Inicio y Fin.
+   Se recuerda la última abierta (plenitud60_progreso_tab, no entra en la copia). */
+const KEY_PTAB='plenitud60_progreso_tab', PTABS=['semana','forma','grupo'];
+function setPTab(k,foco){
+  if(!PTABS.includes(k))k='semana';
+  localStorage.setItem(KEY_PTAB,k);
+  PTABS.forEach(x=>{
+    const t=document.getElementById('pt-'+x), p=document.getElementById('pp-'+x), on=x===k;
+    t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; p.hidden=!on;
+  });
+  if(foco)document.getElementById('pt-'+k).focus();
+}
+function teclaPTab(e){
+  const i=PTABS.indexOf(e.target.id.slice(3)); let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%PTABS.length;
+  else if(e.key==='ArrowLeft')j=(i+PTABS.length-1)%PTABS.length;
+  else if(e.key==='Home')j=0; else if(e.key==='End')j=PTABS.length-1;
+  if(j!=null){e.preventDefault();setPTab(PTABS[j],true);}
+}
 
 /* ==================== ACTIVIDAD FUERA DE LA APP ====================
    Se guarda en el historial como una entrada más ({libre:true,min}), así cuenta para objetivos,
@@ -2726,7 +2869,7 @@ function quitarActividad(fecha){
    Recuperar sustituye los datos de este móvil; se puede deshacer mientras no se cierre la app
    (la copia anterior queda en sessionStorage). */
 const KEY_COPIA='plenitud60_copia', KEY_COPIA_AVISO='plenitud60_copia_aviso', SS_DESHACER='plenitud60_copia_antes', SS_MSG='plenitud60_copia_msg';
-const COPIA_FUERA=[KEY_RANK,KEY_SESION,KEY_COPIA,KEY_COPIA_AVISO]; // cachés y datos de este móvil
+const COPIA_FUERA=[KEY_RANK,KEY_SESION,KEY_COPIA,KEY_COPIA_AVISO,KEY_PTAB]; // cachés y datos de este móvil
 const COPIA={prev:null,msg:'',err:''};
 function clavesCopia(){const k=[];for(let i=0;i<localStorage.length;i++){const c=localStorage.key(i);if(c&&c.startsWith('plenitud60_')&&!COPIA_FUERA.includes(c))k.push(c);}return k.sort();}
 function fechaLarga(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});}
@@ -2857,6 +3000,7 @@ function posponerCopia(){localStorage.setItem(KEY_COPIA_AVISO,String(Date.now()+
 actualizarAlertaPerfil();
 backfillMarcas();
 pintarRutinas();
+if(esPrimeraVez())abrirBienvenida();
 if(!localStorage.getItem(KEY_DESDE))localStorage.setItem(KEY_DESDE,fechaISO(new Date())); // desde cuándo rigen las reglas del grupo
 if(getGrupo()&&getCola().length)sincronizarDias(); // días pendientes de subir al grupo
 </script>
