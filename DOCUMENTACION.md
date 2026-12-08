@@ -71,6 +71,16 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**47. Calendario del mes**
+- Nuevo bloque **«Tu mes»** en Progreso → Mi semana, tras la gráfica de 8 semanas (`pintarCalendario()`).
+  Cuadrícula de lunes a domingo; los días con actividad (historial, actividades libres incluidas) llevan fondo suave y
+  un punto por tipo (fuerza, cardio, equilibrio, flexibilidad), con leyenda. Hoy va recuadrado; los días futuros, atenuados.
+- Flechas para cambiar de mes: hacia atrás hasta el mes de `inicioUso()`, hacia delante hasta el actual.
+- Los días activos son botones con su descripción para lector de pantalla («7 de diciembre: fuerza y cardio»).
+  Al tocarlos se ve debajo lo que se hizo: nº de ejercicios y sus tipos, y las actividades apuntadas con sus minutos.
+- Resumen: «N días activos este mes» o, si no hay, un mensaje que explica que los días aparecerán ahí.
+- Iconos nuevos: `i-chevron-left`, `i-chevron-right` (Lucide 0.468.0).
+
 **46. Instalar la app**
 - **Aviso en Inicio** para instalar la app si no está instalada, con 3 días distintos de actividad y sin otro aviso en
   pantalla (resumen, copia y test van antes). La X lo pospone 30 días; instalada ya no vuelve a salir.
