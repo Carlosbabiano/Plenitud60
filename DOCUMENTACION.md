@@ -51,7 +51,7 @@ Se actualiza en cada cambio.
    Flexibilidad) con su ficha de detalle.
 3. **Progreso** — sesiones, racha, objetivos OMS, ranking de constancia del grupo,
    logros, marcas, peso e historial.
-4. **Nutrición** — guía vegetariana y calculadora de proteína/IMC.
+4. **Nutrición** — guía de dieta mediterránea (con notas para vegetarianos), tabla de frecuencias, día tipo y calculadora de proteína/IMC.
 5. **Perfil** — altura, peso, molestias/condiciones y recordatorios en el calendario.
 
 ### Datos principales (en el JavaScript de `index.html`)
@@ -70,6 +70,18 @@ Se actualiza en cada cambio.
 ## Registro de cambios
 
 ### 2026-12-08
+
+**43. Nutrición: de vegetariana a dieta mediterránea**
+- La sección pasa de una guía vegetariana a la **dieta mediterránea**, más fácil de seguir. Nueva introducción (aceite de oliva
+  virgen extra, verdura, fruta, legumbres, pescado varias veces por semana, poca carne roja; resultados del estudio PREDIMED).
+- **Guía práctica** reescrita (`NUTRI`, 8 apartados): proteína en cada comida, pescado y omega-3 (nuevo), aceite de oliva y
+  frutos secos, calcio y vitamina D, vitamina B12, hidratación y fibra, lo que conviene limitar (nuevo) y consejos.
+- Los vegetarianos no tienen modo aparte: notas breves (`.nota-veg`) en proteína, omega-3 y B12.
+- **No se recomienda vino ni alcohol** aunque se asocie a esta dieta: la OMS dice que no hay cantidad segura.
+- Nueva tabla **«¿Con qué frecuencia?»** (a diario / cada semana / de vez en cuando) y **«Un día mediterráneo equilibrado»**
+  en lugar del día vegetariano. Las tablas usan `<th scope="row">` para los lectores de pantalla.
+- Iconos nuevos en el sprite: `i-fish` y `i-ban` (Lucide 0.468.0). La calculadora de proteína (1,0–1,2 g/kg) no cambia.
+- Fuentes indicadas al pie: AESAN (2022), OMS, estudio PREDIMED y guía ESPEN de nutrición en mayores.
 
 **42. Pendientes desde el primer día, accesibilidad y resumen de la semana**
 - **Fallo arreglado:** a quien estrenaba la app le salían como «pendientes» las rutinas de los días anteriores de esa
