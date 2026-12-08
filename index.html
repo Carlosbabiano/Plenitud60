@@ -505,6 +505,32 @@
   .marca-rec span{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em;}
   .marca-diff{font-size:var(--fs-sm);font-weight:700;color:var(--muted);}
   .marca-diff.sube{color:var(--flex);}
+  .test-lead{color:var(--muted);font-size:var(--fs-base);margin:0 0 16px;}
+  .test-lista{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;}
+  .test-lista li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+  .test-lista .ico{width:var(--icon-md);height:var(--icon-md);color:var(--primary);flex:0 0 auto;}
+  .test-lista b{display:block;font-size:var(--fs-base);}
+  .test-lista span{font-size:var(--fs-sm);color:var(--muted);}
+  .test-seg{margin:6px 0 0;padding-left:18px;}
+  .test-paso{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:8px 0 4px;}
+  .test-reloj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center;margin:0 0 16px;box-shadow:var(--shadow-sm);}
+  .test-reloj .t{font-size:var(--fs-timer);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--primary);margin:4px 0 8px;}
+  .test-reloj .estado{font-size:var(--fs-sm);color:var(--muted);margin:0 0 12px;min-height:1.4em;}
+  .tres{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm);}
+  .tres-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .tres-nom{font-weight:700;font-size:var(--fs-base);}
+  .tres-val{font-size:var(--fs-xl);font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;}
+  .tres-val span{font-size:var(--fs-sm);font-weight:650;color:var(--muted);}
+  .nivel-t{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:650;border-radius:999px;padding:4px 12px;margin-top:8px;}
+  .nivel-t .ico{width:var(--icon-sm);height:var(--icon-sm);}
+  .nivel-t.bajo{background:var(--warn-bg);color:var(--warn-ink);}
+  .nivel-t.medio{background:var(--primary-l);color:var(--primary-d);}
+  .nivel-t.alto{background:var(--flex-l);color:var(--flex-ink);}
+  .tres-nota{font-size:var(--fs-sm);color:var(--muted);margin-top:6px;}
+  .tres-nota.mejora{color:var(--flex-ink);font-weight:650;}
+  .tres-cab{font-size:var(--fs-sm);color:var(--muted);margin:0 0 10px;}
+  .tres-aviso{font-size:var(--fs-xs);color:var(--muted);margin:10px 0;}
+  .btn-link{display:block;margin:4px auto 0;background:none;border:none;color:var(--primary-d);font:inherit;font-size:var(--fs-sm);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 8px;cursor:pointer;}
 
   /* nutrición */
   .lead{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);font-size:var(--fs-base);color:var(--muted);}
@@ -627,7 +653,7 @@
 </head>
 <body>
 <!-- Iconos: Lucide (https://lucide.dev), licencia ISC -->
-<svg id="iconos" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-bean" viewBox="0 0 24 24"><path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/></symbol><symbol id="i-biceps-flexed" viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-leafy-green" viewBox="0 0 24 24"><path d="M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.2 18.1 3.926 19.743 3.014 20.732 2 22"/><path d="M2 22 17 7"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 4V2"/><path d="M5 10v4a7.004 7.004 0 0 0 5.277 6.787c.412.104.802.292 1.102.592L12 22l.621-.621c.3-.3.69-.488 1.102-.592A7.003 7.003 0 0 0 19 14v-4"/><path d="M12 4C8 4 4.5 6 4 8c-.243.97-.919 1.952-2 3 1.31-.082 1.972-.29 3-1 .54.92.982 1.356 2 2 1.452-.647 1.954-1.098 2.5-2 .595.995 1.151 1.427 2.5 2 1.31-.621 1.862-1.058 2.5-2 .629.977 1.162 1.423 2.5 2 1.209-.548 1.68-.967 2-2 1.032.916 1.683 1.157 3 1-1.297-1.036-1.758-2.03-2-3-.5-2-4-4-8-4Z"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol></svg>
+<svg id="iconos" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-bean" viewBox="0 0 24 24"><path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/></symbol><symbol id="i-biceps-flexed" viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-leafy-green" viewBox="0 0 24 24"><path d="M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.2 18.1 3.926 19.743 3.014 20.732 2 22"/><path d="M2 22 17 7"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 4V2"/><path d="M5 10v4a7.004 7.004 0 0 0 5.277 6.787c.412.104.802.292 1.102.592L12 22l.621-.621c.3-.3.69-.488 1.102-.592A7.003 7.003 0 0 0 19 14v-4"/><path d="M12 4C8 4 4.5 6 4 8c-.243.97-.919 1.952-2 3 1.31-.082 1.972-.29 3-1 .54.92.982 1.356 2 2 1.452-.647 1.954-1.098 2.5-2 .595.995 1.151 1.427 2.5 2 1.31-.621 1.862-1.058 2.5-2 .629.977 1.162 1.423 2.5 2 1.209-.548 1.68-.967 2-2 1.032.916 1.683 1.157 3 1-1.297-1.036-1.758-2.03-2-3-.5-2-4-4-8-4Z"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol></svg>
 
 <header>
   <div class="wrap">
@@ -704,6 +730,8 @@
     <div id="goals"></div>
     <h2 class="sec">Tu evolución · últimas 8 semanas</h2>
     <div id="grafica"></div>
+    <h2 class="sec">Test de forma física</h2>
+    <div id="testCard"></div>
     <h2 class="sec">Mi grupo · constancia</h2>
     <div id="grupoCard"></div>
     <h2 class="sec">Logros</h2>
@@ -717,6 +745,9 @@
     <div id="historial"></div>
   </div>
 </div>
+
+<!-- ===== TEST DE FORMA FÍSICA ===== -->
+<div class="pantalla" id="p-test"><div class="wrap detalle" id="testWrap"></div></div>
 
 <!-- ===== NUTRICIÓN ===== -->
 <div class="pantalla" id="p-nutricion">
@@ -752,9 +783,11 @@
   <div class="wrap">
     <button class="back" onclick="go('rutinas')">‹ Volver</button>
     <h2 class="sec" style="margin-top:8px">Mi perfil</h2>
-    <p style="color:var(--muted);font-size:var(--fs-sm);margin-top:-4px">Con estos datos personalizamos la calculadora de nutrición y evitamos en las rutinas los ejercicios que podrían no convenirte.</p>
+    <p style="color:var(--muted);font-size:var(--fs-sm);margin-top:-4px">Con estos datos personalizamos la calculadora de nutrición, comparamos tu test de forma física con lo habitual a tu edad y evitamos en las rutinas los ejercicios que podrían no convenirte.</p>
     <div class="field"><label for="inAltura">Altura (cm)</label><input id="inAltura" type="number" inputmode="numeric" min="100" max="230" placeholder="Ej. 168" aria-describedby="errAltura" onblur="validarCampoPerfil('altura')"><div class="err" id="errAltura" role="alert"></div></div>
     <div class="field"><label for="inPeso">Peso (kg)</label><input id="inPeso" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="Ej. 72" aria-describedby="errPeso" onblur="validarCampoPerfil('peso')"><div class="err" id="errPeso" role="alert"></div></div>
+    <div class="field"><label for="inEdad">Edad (años)</label><input id="inEdad" type="number" inputmode="numeric" min="40" max="110" placeholder="Ej. 67" aria-describedby="errEdad" onblur="validarEdad('inEdad','errEdad')"><div class="err" id="errEdad" role="alert"></div></div>
+    <div id="sexoBox"></div>
     <div class="field">
       <div class="lbl-g" id="lblConds">¿Tienes alguna de estas molestias o condiciones?</div>
       <div class="conds" id="condsBox" role="group" aria-labelledby="lblConds"></div>
@@ -1148,7 +1181,7 @@ const saveH=a=>localStorage.setItem(KEY,JSON.stringify(a));
 function registrar(ej){const h=read();h.push({id:ej.id,nombre:ej.nombre,cat:ej.cat,fecha:new Date().toISOString()});saveH(h);}
 const hoyStr=()=>new Date().toDateString();
 const hechosHoy=()=>read().filter(x=>new Date(x.fecha).toDateString()===hoyStr()).map(x=>x.id);
-function getPerfil(){try{return Object.assign({altura:'',peso:'',condiciones:[],equipo:null},JSON.parse(localStorage.getItem(KEYP))||{})}catch(e){return{altura:'',peso:'',condiciones:[],equipo:null}}}
+function getPerfil(){try{return Object.assign({altura:'',peso:'',edad:'',sexo:'',condiciones:[],equipo:null},JSON.parse(localStorage.getItem(KEYP))||{})}catch(e){return{altura:'',peso:'',condiciones:[],equipo:null}}}
 function setPerfil(p){localStorage.setItem(KEYP,JSON.stringify(p));}
 function condConflicto(ej){const c=getPerfil().condiciones||[];return (ej.contra||[]).filter(x=>c.includes(x));}
 /* Devuelve el equipo que falta para un ejercicio (vacío si se puede hacer).
@@ -1267,7 +1300,7 @@ function pintarRutinas(){
   pintarResumen();
   const perfil=getPerfil();
   const tieneP=perfil.peso||perfil.altura||(perfil.condiciones&&perfil.condiciones.length);
-  document.getElementById('avisoPerfil').innerHTML=tieneP?avisoCopia():`<div class="aviso-perfil">${ico('user')}<div>Completa tu perfil para adaptar las rutinas a ti.</div><button onclick="go('perfil')">Completar</button></div>`;
+  document.getElementById('avisoPerfil').innerHTML=tieneP?(avisoCopia()||avisoTest()):`<div class="aviso-perfil">${ico('user')}<div>Completa tu perfil para adaptar las rutinas a ti.</div><button onclick="go('perfil')">Completar</button></div>`;
 
   const plan=getPlan(), hi=idxHoy(), hoyId=plan[hi], info=rutInfo(hoyId), hecho=diaHecho(hi);
   let hoyHTML;
@@ -1497,7 +1530,7 @@ function pintarProgreso(){
     const minLibre=semana.filter(x=>x.libre&&x.cat===m.cat).reduce((s,x)=>s+(x.min||0),0);
     return `<div class="goal ${m.cat} ${ok?'ok':''}"><div class="top"><span class="name">${m.n}</span><span class="count">${dias} / ${m.obj} días</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="rec">${m.rec}${minLibre?` · <b>${minLibre} min</b> apuntados esta semana`:''}</div></div>`;
   }).join('');
-  pintarMotiva(h);pintarGrafica(h);pintarGrupo();pintarLogros(h);pintarMarcas();pintarPeso();
+  pintarMotiva(h);pintarGrafica(h);pintarGrupo();pintarLogros(h);pintarMarcas();pintarPeso();pintarTestCard();
   const cont=document.getElementById('historial');
   if(!h.length){cont.innerHTML=`<div class="empty"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-6"/></svg><div>Aún no hay actividad registrada.<br>Empieza por tu primera rutina de hoy.</div></div>`;return;}
   const dias={};h.slice().reverse().forEach(x=>{const k=new Date(x.fecha).toDateString();(dias[k]=dias[k]||[]).push(x);});
@@ -1781,6 +1814,8 @@ function pintarPerfil(){
   const p=getPerfil();
   document.getElementById('inAltura').value=p.altura||'';
   document.getElementById('inPeso').value=p.peso||'';
+  document.getElementById('inEdad').value=p.edad||'';
+  document.getElementById('sexoBox').innerHTML=segSexo('pSexo',p.sexo,'Solo se usa para comparar tu test de forma física con lo habitual.');
   document.getElementById('condsBox').innerHTML=CONDICIONES.map(c=>`<button class="cond ${(p.condiciones||[]).includes(c.k)?'on':''}" data-k="${c.k}" onclick="this.classList.toggle('on')">${c.n}</button>`).join('');
   // Si aún no ha configurado el equipo, asumimos que lo tiene todo (chips marcados).
   const eqSel = (p.equipo==null) ? EQUIPOS.map(e=>e.k) : p.equipo;
@@ -1815,11 +1850,11 @@ function validarCampoPerfil(c){
   return !msg;
 }
 function guardarPerfil(){
-  const okA=validarCampoPerfil('altura'), okP=validarCampoPerfil('peso');
-  if(!okA||!okP){document.getElementById(okA?'inPeso':'inAltura').focus();return;}
+  const okA=validarCampoPerfil('altura'), okP=validarCampoPerfil('peso'), okE=validarEdad('inEdad','errEdad');
+  if(!okA||!okP||!okE){document.getElementById(!okA?'inAltura':!okP?'inPeso':'inEdad').focus();return;}
   const condiciones=[...document.querySelectorAll('#condsBox .cond.on')].map(b=>b.dataset.k);
   const equipo=[...document.querySelectorAll('#equipoBox .equip.on')].map(b=>b.dataset.k);
-  const p={altura:document.getElementById('inAltura').value.trim(),peso:document.getElementById('inPeso').value.trim(),condiciones,equipo};
+  const p=Object.assign(getPerfil(),{altura:document.getElementById('inAltura').value.trim(),peso:document.getElementById('inPeso').value.trim(),edad:document.getElementById('inEdad').value.trim(),sexo:sexoElegido('pSexo'),condiciones,equipo});
   setPerfil(p);
   // Si el peso es nuevo o ha cambiado, lo apuntamos en el histórico de peso.
   if(p.peso){const pesos=getPesos(),ult=pesos.length?pesos[pesos.length-1].peso:null,v=parseFloat(p.peso.replace(',','.'));if(v&&(ult===null||Math.abs(ult-v)>=0.05))addPeso(v);}
@@ -2262,6 +2297,7 @@ function devolverFoco(ab){
 /* ==================== NAV ==================== */
 function mostrar(p){document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));document.getElementById('p-'+p).classList.add('activa');window.scrollTo(0,0);}
 function go(p){
+  pararReloj();
   if(p!=='progreso'){histAntes=null;histMsg('');}
   if(p!=='perfil'){COPIA.err='';COPIA.prev=null;if(!sessionStorage.getItem(SS_DESHACER))COPIA.msg='';} // mensajes de la copia: solo mientras se está en el perfil
   if(p==='rutinas'){pintarRutinas();mostrar('rutinas');}
@@ -2410,6 +2446,226 @@ function confirmar(o){
     d.showModal(); (o.peligro?no:si).focus();
   });
 }
+
+/* ==================== TEST DE FORMA FÍSICA ====================
+   Cuatro pruebas del Senior Fitness Test (Rikli y Jones, 2013): levantarse de la silla 30 s,
+   flexión de brazo 30 s, levantarse-caminar-volver (2,4 m) y marcha en el sitio 2 min.
+   TEST_REF: percentiles 25 y 75 por sexo (m/h) y tramo de edad (60–64, 65–69 … 90–94); entre ambos es «lo habitual».
+   En «tug» (segundos) menos es mejor. Se guarda en plenitud60_test: [{fecha,edad,sexo,r:{silla,brazo,tug,marcha}}]. */
+const KEY_TEST='plenitud60_test', KEY_TEST_AVISO='plenitud60_test_aviso';
+const TEST_REF={
+  silla:{m:[[12,17],[11,16],[10,15],[10,15],[9,14],[8,13],[4,11]],h:[[14,19],[12,18],[12,17],[11,17],[10,15],[8,14],[7,12]]},
+  brazo:{m:[[13,19],[12,18],[12,17],[11,17],[10,16],[10,15],[8,13]],h:[[16,22],[15,21],[14,21],[13,19],[13,19],[11,17],[10,14]]},
+  tug:{m:[[4.4,6.0],[4.8,6.4],[4.9,7.1],[5.2,7.4],[5.7,8.7],[6.2,9.6],[7.3,11.5]],h:[[3.8,5.6],[4.3,5.7],[4.2,6.0],[4.6,7.2],[5.2,7.6],[5.5,8.9],[6.2,10.0]]},
+  marcha:{m:[[75,107],[73,107],[68,101],[68,100],[60,90],[55,85],[44,72]],h:[[87,115],[86,116],[80,110],[73,109],[71,103],[59,91],[52,86]]}
+};
+const PRUEBAS=[
+  {k:'silla',n:'Levantarse de la silla',mide:'Fuerza de piernas',icono:'person-standing',seg:30,unidad:'veces',min:0,max:60,cond:['rodilla','cadera'],
+   material:'una silla firme sin ruedas, apoyada contra la pared.',
+   pasos:['Siéntate en el centro de la silla, con la espalda recta y los pies apoyados en el suelo.','Cruza los brazos sobre el pecho.','Cuando empiece la cuenta atrás, ponte de pie del todo y vuelve a sentarte, tantas veces como puedas en 30 segundos.','Cuenta cada vez que te pongas de pie del todo.'],
+   pregunta:'¿Cuántas veces te has puesto de pie?'},
+  {k:'brazo',n:'Flexión de brazo',mide:'Fuerza de brazos',icono:'biceps-flexed',seg:30,unidad:'veces',min:0,max:60,cond:['hombro'],
+   material:'una silla y un peso de 2 kg si eres mujer o de 3,5 kg si eres hombre. Una botella de agua de 2 litros pesa 2 kg.',
+   pasos:['Siéntate con la espalda recta, hacia el lado de tu mano más fuerte.','Coge el peso con esa mano, con el brazo estirado hacia el suelo.','Sube el peso doblando el codo del todo, girando la palma hacia ti, y vuelve a estirar el brazo.','Haz tantas como puedas en 30 segundos, sin mover el hombro.'],
+   pregunta:'¿Cuántas flexiones completas has hecho?'},
+  {k:'tug',n:'Levantarse, caminar y volver',mide:'Agilidad y equilibrio',icono:'footprints',crono:true,unidad:'s',min:1,max:60,cond:['equilibrio','rodilla','cadera'],
+   material:'la silla contra la pared y una marca en el suelo (un cojín o un objeto) a 2,4 m de la silla, unos 3 pasos largos.',
+   pasos:['Siéntate con la espalda apoyada y las manos sobre los muslos.','Al tocar «Empezar», levántate, camina lo más rápido que puedas sin correr, rodea la marca y vuelve a sentarte.','Toca «Parar» en cuanto te sientes. Si te acompaña alguien, que lleve el móvil y lo pare por ti.','Puedes hacerlo dos veces y apuntar el mejor tiempo.'],
+   pregunta:'¿Cuántos segundos has tardado?'},
+  {k:'marcha',n:'Marcha en el sitio',mide:'Resistencia',icono:'heart-pulse',seg:120,unidad:'veces',min:0,max:200,cond:['corazon','equilibrio','rodilla','cadera'],
+   material:'una pared o el respaldo de una silla cerca, por si necesitas apoyarte.',
+   pasos:['Ponte de pie junto a la pared o a la silla.','Marcha en el sitio subiendo las rodillas hasta la mitad del muslo, entre la rodilla y la cadera.','Cuenta solo las veces que sube la rodilla derecha, durante 2 minutos.','Puedes apoyarte o parar a descansar: el reloj sigue corriendo.'],
+   pregunta:'¿Cuántas veces ha subido la rodilla derecha?'}
+];
+const NIVEL_TEST={bajo:['sprout','Margen para mejorar'],medio:['circle-check','En lo habitual'],alto:['star','Por encima de lo habitual']};
+const TEST={i:-1,r:{},crono:null,run:false,ini:0,t:0,guardado:null};
+function getTests(){try{const a=JSON.parse(localStorage.getItem(KEY_TEST));return Array.isArray(a)?a:[];}catch(e){return[];}}
+function setTests(a){localStorage.setItem(KEY_TEST,JSON.stringify(a));}
+function refTest(k,edad,sexo){const t=TEST_REF[k],e=+edad;if(!t||!(e>=60)||!(sexo==='m'||sexo==='h'))return null;return t[sexo][Math.min(6,Math.floor((e-60)/5))];}
+/* bajo | medio | alto, siempre en el sentido de «mejor» (en tug, menos segundos es mejor) */
+function nivelTest(k,v,ref){if(!ref)return null;const[a,b]=ref;if(k==='tug')return v>b?'bajo':v<a?'alto':'medio';return v<a?'bajo':v>b?'alto':'medio';}
+function numTest(p,v){return p.crono?(Math.round(v*10)/10).toFixed(1).replace('.',','):String(v);}
+function cambioTest(p,v,prev){
+  const d=Math.round((v-prev)*10)/10;
+  if(!d)return {txt:'Igual que en el test anterior',mejora:false};
+  if(p.crono)return d<0?{txt:`${numTest(p,-d)} s más rápido que en el test anterior`,mejora:true}:{txt:`${numTest(p,d)} s más lento que en el test anterior`,mejora:false};
+  return d>0?{txt:`${d} ${d===1?'vez':'veces'} más que en el test anterior`,mejora:true}:{txt:`${-d} ${d===-1?'vez':'veces'} menos que en el test anterior`,mejora:false};
+}
+function filaTest(p,v,edad,sexo,prev){
+  const ref=refTest(p.k,edad,sexo), niv=nivelTest(p.k,v,ref), c=prev==null?null:cambioTest(p,v,prev);
+  const rango=ref?(p.crono?`entre ${numTest(p,ref[0])} y ${numTest(p,ref[1])} s`:`entre ${ref[0]} y ${ref[1]} veces`):'';
+  return `<div class="tres"><div class="tres-top"><span class="tres-nom">${p.n}</span><span class="tres-val">${numTest(p,v)} <span>${p.crono?'s':(v===1?'vez':'veces')}</span></span></div>
+    ${niv?`<div class="nivel-t ${niv}">${ico(NIVEL_TEST[niv][0])} ${NIVEL_TEST[niv][1]}</div><div class="tres-nota">Lo habitual a tu edad: ${rango}.</div>`:''}
+    ${c?`<div class="tres-nota${c.mejora?' mejora':''}">${c.txt}</div>`:''}</div>`;
+}
+function resultadosTest(idx){
+  const a=getTests(), t=a[idx]; if(!t)return '';
+  const filas=PRUEBAS.filter(p=>t.r&&t.r[p.k]!=null).map(p=>{
+    let prev=null; for(let j=idx-1;j>=0;j--){if(a[j].r&&a[j].r[p.k]!=null){prev=a[j].r[p.k];break;}}
+    return filaTest(p,t.r[p.k],t.edad,t.sexo,prev);
+  }).join('');
+  const sinRef=!refTest('silla',t.edad,t.sexo);
+  return filas+(sinRef?`<p class="tres-aviso">${t.edad&&+t.edad<60?'La comparación con lo habitual está pensada para mayores de 60 años.':'Indica tu edad y tu sexo al empezar el test para comparar tus resultados con lo habitual a tu edad.'}</p>`:'')
+    +`<p class="tres-aviso">«Lo habitual» es lo que consigue la mitad central de las personas de tu edad y sexo, según el Senior Fitness Test (Rikli y Jones). Es orientativo.</p>`;
+}
+function segSexo(name,v,hint){
+  return `<div class="field"><div class="lbl-g" aria-hidden="true">Sexo (opcional)</div><fieldset class="seg"><legend>Sexo (opcional)</legend>${[['m','Mujer'],['h','Hombre'],['','No indicar']].map(([k,n])=>`<label><input type="radio" name="${name}" value="${k}" ${(v||'')===k?'checked':''}><span>${n}</span></label>`).join('')}</fieldset>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+}
+function sexoElegido(name){const r=document.querySelector(`input[name="${name}"]:checked`);return r?r.value:'';}
+function validarEdad(id,errId){
+  const el=document.getElementById(id), err=document.getElementById(errId), t=el.value.trim(), v=+t;
+  const msg=t&&!(Number.isInteger(v)&&v>=40&&v<=110)?'Revisa la edad: escribe un número entre 40 y 110.':'';
+  err.textContent=msg; el.setAttribute('aria-invalid',msg?'true':'false'); return !msg;
+}
+function abrirTest(){
+  pararReloj(); TEST.i=-1; TEST.r={}; TEST.guardado=null;
+  pintarTest(); mostrar('test');
+  ['rutinas','entrenar','progreso','nutricion'].forEach(x=>document.getElementById('t-'+x).classList.toggle('on',x==='progreso'));
+  enfocarTest();
+}
+function enfocarTest(){const h=document.getElementById('testT');if(h)h.focus({preventScroll:true});}
+function pintarTest(){
+  const w=document.getElementById('testWrap');
+  w.innerHTML=TEST.i<0?introTest():TEST.i>=PRUEBAS.length?finTest():pruebaTest(PRUEBAS[TEST.i],TEST.i);
+}
+function introTest(){
+  const p=getPerfil(), ult=getTests().slice(-1)[0];
+  return `<button class="back" onclick="salirTest()">‹ Volver a Progreso</button>
+  <h2 id="testT" tabindex="-1">Test de forma física</h2>
+  <p class="test-lead">Cuatro pruebas sencillas para saber cómo vas de fuerza, agilidad y resistencia. Tardarás unos 15 minutos. ${ult?`Tu último test fue el ${fechaLarga(ult.fecha)}.`:'Repítelo cada 4–6 semanas para ver cómo mejoras.'}</p>
+  <ol class="test-lista">${PRUEBAS.map(x=>`<li>${ico(x.icono)}<div><b>${x.n}</b><span>${x.mide}</span></div></li>`).join('')}</ol>
+  <div class="warnbox">${ico('triangle-alert')}<div><b>Por tu seguridad</b><ul class="test-seg"><li>Pon la silla contra la pared para que no se mueva.</li><li>Mejor si hay alguien contigo.</li><li>Ve a tu ritmo, sin forzar.</li><li>Para si notas dolor, mareo, falta de aire o dolor en el pecho.</li></ul></div></div>
+  <div class="field"><label for="tEdad">Tu edad (opcional)</label><input id="tEdad" type="number" inputmode="numeric" min="40" max="110" placeholder="Ej. 67" value="${esc(p.edad||'')}" aria-describedby="errTEdad" onblur="validarEdad('tEdad','errTEdad')"><div class="err" id="errTEdad" role="alert"></div></div>
+  ${segSexo('tSexo',p.sexo,'La edad y el sexo sirven para comparar tus resultados con lo habitual a tu edad. Se guardan en tu perfil, solo en este móvil.')}
+  <button class="btn" onclick="empezarTest()">Empezar el test</button>`;
+}
+function empezarTest(){
+  if(!validarEdad('tEdad','errTEdad')){document.getElementById('tEdad').focus();return;}
+  setPerfil(Object.assign(getPerfil(),{edad:document.getElementById('tEdad').value.trim(),sexo:sexoElegido('tSexo')}));
+  TEST.i=0; pintarTest(); window.scrollTo(0,0); enfocarTest();
+}
+function pruebaTest(p,i){
+  const conds=(getPerfil().condiciones||[]).filter(c=>p.cond.includes(c)), v=TEST.r[p.k];
+  return `<button class="back" onclick="salirTest()">‹ Salir del test</button>
+  <div class="test-paso">Prueba ${i+1} de ${PRUEBAS.length} · ${p.mide}</div>
+  <h2 id="testT" tabindex="-1">${p.n}</h2>
+  ${conds.length?`<div class="warnbox">${ico('triangle-alert')}<div><b>Con cuidado</b> por tu perfil (${conds.map(k=>NOMBRE_COND[k]).join(', ')}). Si no lo ves claro, sáltate esta prueba.</div></div>`:''}
+  <div class="tip">${ico('backpack')}<div><b>Necesitas</b> ${p.material}</div></div>
+  <ol class="steps">${p.pasos.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="test-reloj">
+    <div class="t" id="tReloj">${p.crono?'0,0':fmt(p.seg)}</div>
+    <p class="estado" id="tEstado">${p.crono?'Siéntate y toca «Empezar» cuando estés listo.':'Colócate y toca el botón para empezar.'}</p>
+    <button class="btn" id="tBtn" onclick="relojTest()">${txtBtnReloj(p,'')}</button>
+  </div>
+  <div class="field"><label for="tRes">${p.pregunta}</label><input id="tRes" type="number" inputmode="${p.crono?'decimal':'numeric'}" step="${p.crono?'0.1':'1'}" min="${p.min}" max="${p.max}" value="${v!=null?v:''}" aria-describedby="errTRes" onblur="if(this.value)validarRes()"><div class="err" id="errTRes" role="alert"></div></div>
+  <button class="btn" onclick="guardarPrueba()">${i<PRUEBAS.length-1?'Guardar y seguir':'Guardar y ver resultados'}</button>
+  <button class="btn ghost" onclick="saltarPrueba()">Saltar esta prueba</button>`;
+}
+function txtBtnReloj(p,modo){
+  if(modo==='parar')return `${ico('pause')} Parar`;
+  if(modo==='otra')return `${ico('repeat')} ${p.crono?'Medir otra vez':'Empezar otra vez'}`;
+  return `${ico('timer')} ${p.crono?'Empezar':'Empezar cuenta atrás'}`;
+}
+function estadoReloj(t,modo){const p=PRUEBAS[TEST.i],e=document.getElementById('tEstado'),b=document.getElementById('tBtn');if(e)e.textContent=t;if(b&&p)b.innerHTML=txtBtnReloj(p,modo);}
+function pararReloj(){clearInterval(TEST.crono);TEST.crono=null;if(TEST.run){TEST.run=false;soltarWakeLock();}}
+function relojTest(){
+  const p=PRUEBAS[TEST.i]; if(!p)return;
+  const reloj=document.getElementById('tReloj');
+  if(TEST.run){
+    if(p.crono){
+      const v=Math.round((Date.now()-TEST.ini)/100)/10; pararReloj(); reloj.textContent=numTest(p,v);
+      const inp=document.getElementById('tRes'); inp.value=v; validarRes(); beep();
+      estadoReloj(`Has tardado ${numTest(p,v)} segundos. Si quieres, repítelo y apunta el mejor tiempo.`,'otra'); avisar(`${numTest(p,v)} segundos`); inp.focus();
+    }else{pararReloj(); reloj.textContent=fmt(p.seg); estadoReloj('Cuenta atrás parada. Puedes empezar otra vez.','');}
+    return;
+  }
+  TEST.run=true; TEST.ini=Date.now(); TEST.t=p.seg||0; pedirWakeLock(); beep();
+  if(p.crono){
+    estadoReloj('¡Ya! Toca «Parar» en cuanto te sientes.','parar'); avisar('Cronómetro en marcha');
+    TEST.crono=setInterval(()=>{reloj.textContent=numTest(p,(Date.now()-TEST.ini)/1000);},100);
+    return;
+  }
+  estadoReloj('¡Ya! Empieza ahora.','parar'); hablar('Ya'); avisar('Cuenta atrás en marcha: '+segundosTxt(p.seg));
+  TEST.crono=setInterval(()=>{
+    const q=p.seg-Math.floor((Date.now()-TEST.ini)/1000);
+    if(q===TEST.t)return; TEST.t=q; reloj.textContent=fmt(Math.max(0,q));
+    if(p.seg>=120&&q===60){hablar('Queda un minuto');avisar('Queda un minuto');}
+    if(q===10){hablar('Diez segundos');avisar('Quedan 10 segundos');}
+    if(q>0&&q<=3)beep();
+    if(q<=0){
+      pararReloj(); beep(); setTimeout(beep,300); hablar('Tiempo');
+      estadoReloj('¡Tiempo! Apunta tu resultado.','otra'); avisar('Tiempo. Apunta tu resultado.');
+      const inp=document.getElementById('tRes'); if(inp)inp.focus();
+    }
+  },200);
+}
+function validarRes(){
+  const p=PRUEBAS[TEST.i], el=document.getElementById('tRes'), err=document.getElementById('errTRes');
+  const t=el.value.trim().replace(',','.'), v=parseFloat(t); let msg='';
+  if(!t)msg='Apunta el resultado o toca «Saltar esta prueba».';
+  else if(!(v>=p.min&&v<=p.max))msg=p.crono?`Revisa el tiempo: debe estar entre ${p.min} y ${p.max} segundos.`:`Revisa la cifra: debe estar entre ${p.min} y ${p.max}.`;
+  else if(!p.crono&&!Number.isInteger(v))msg='Escribe un número entero.';
+  err.textContent=msg; el.setAttribute('aria-invalid',msg?'true':'false');
+  return msg?null:(p.crono?Math.round(v*10)/10:v);
+}
+function guardarPrueba(){const v=validarRes();if(v==null){document.getElementById('tRes').focus();return;}TEST.r[PRUEBAS[TEST.i].k]=v;siguientePrueba();}
+function saltarPrueba(){delete TEST.r[PRUEBAS[TEST.i].k];siguientePrueba();}
+function siguientePrueba(){
+  pararReloj(); TEST.i++;
+  if(TEST.i>=PRUEBAS.length)terminarTest();
+  pintarTest(); window.scrollTo(0,0); enfocarTest();
+}
+/* Guarda el test (si hay al menos una prueba) y lo apunta en el historial como actividad de 15 min. */
+function terminarTest(){
+  TEST.guardado=null;
+  if(!Object.keys(TEST.r).length)return;
+  const p=getPerfil(), t={fecha:new Date().toISOString(),edad:p.edad||'',sexo:p.sexo||'',r:Object.assign({},TEST.r)};
+  const a=getTests(); a.push(t); setTests(a); TEST.guardado=t;
+  const h=read(); h.push({id:'test-forma',nombre:'Test de forma física',cat:'fuerza',fecha:t.fecha,libre:true,min:15}); saveH(h);
+}
+function finTest(){
+  if(!TEST.guardado)return `<button class="back" onclick="go('progreso')">‹ Volver a Progreso</button>
+    <h2 id="testT" tabindex="-1">No has apuntado ninguna prueba</h2>
+    <p class="test-lead">No se ha guardado nada. Puedes hacer el test cuando quieras desde Progreso.</p>
+    <button class="btn" onclick="abrirTest()">Empezar de nuevo</button><button class="btn ghost" onclick="go('progreso')">Volver a Progreso</button>`;
+  return `<h2 id="testT" tabindex="-1">¡Test terminado!</h2>
+    <p class="test-lead">Estos son tus resultados. Repite el test dentro de 4–6 semanas para ver cómo mejoras.</p>
+    ${resultadosTest(getTests().length-1)}
+    <button class="btn" onclick="go('progreso')">Ver mi progreso</button>`;
+}
+async function salirTest(){
+  const enCurso=TEST.i>=0&&TEST.i<PRUEBAS.length&&(Object.keys(TEST.r).length||TEST.run);
+  if(enCurso&&!(await confirmar({titulo:'¿Salir del test?',texto:'Las pruebas que has apuntado no se guardarán.',si:'Salir del test',no:'Seguir con el test'})))return;
+  pararReloj(); go('progreso');
+}
+function pintarTestCard(){
+  const box=document.getElementById('testCard'); if(!box)return;
+  const a=getTests();
+  if(!a.length){
+    box.innerHTML=`<div class="peso"><div class="peso-vacio">Mide tu fuerza, tu agilidad y tu resistencia con cuatro pruebas sencillas, en unos 15 minutos. Repítelo cada 4–6 semanas para ver cómo mejoras.</div><button class="btn" onclick="abrirTest()">${ico('gauge')} Hacer el test</button></div>`;
+    return;
+  }
+  const u=a[a.length-1], toca=Date.now()-Date.parse(u.fecha)>=28*864e5, prox=new Date(Date.parse(u.fecha)+28*864e5);
+  box.innerHTML=`<p class="tres-cab">Último test: <b>${fechaLarga(u.fecha)}</b>${a.length>1?` · llevas ${a.length}`:''}</p>
+    ${resultadosTest(a.length-1)}
+    <button class="btn${toca?'':' ghost'}" onclick="abrirTest()">${ico('gauge')} Repetir el test</button>
+    ${toca?'':`<p class="tres-aviso">Lo ideal es repetirlo a partir del ${fechaLarga(prox.toISOString())}.</p>`}
+    <button type="button" class="btn-link" onclick="borrarUltimoTest()">Borrar el último test</button>`;
+}
+async function borrarUltimoTest(){
+  const a=getTests(); if(!a.length)return;
+  const ok=await confirmar({titulo:'¿Borrar el último test?',texto:`Se borrarán los resultados del ${fechaLarga(a[a.length-1].fecha)}. No se puede deshacer.`,si:'Borrar el test',no:'Cancelar',peligro:true});
+  if(!ok)return; a.pop(); setTests(a); pintarTestCard(); toast('Test borrado');
+}
+/* Aviso en Inicio cuando han pasado más de 6 semanas desde el último test (se puede posponer una semana). */
+function avisoTest(){
+  const a=getTests(); if(!a.length)return '';
+  const ahora=Date.now(); if((+localStorage.getItem(KEY_TEST_AVISO)||0)>ahora)return '';
+  if(ahora-Date.parse(a[a.length-1].fecha)<42*864e5)return '';
+  const rs=document.getElementById('resumenSemana'); if(rs&&rs.innerHTML)return '';
+  return `<div class="aviso-perfil aviso-copia">${ico('gauge')}<div>Han pasado más de 6 semanas desde tu último test de forma física. ¿Vemos cuánto has mejorado?</div><button onclick="abrirTest()">Hacer el test</button><button class="cerrar" aria-label="Recordármelo dentro de una semana" title="Recordármelo dentro de una semana" onclick="posponerTest()">${ico('x')}</button></div>`;
+}
+function posponerTest(){localStorage.setItem(KEY_TEST_AVISO,String(Date.now()+7*864e5));pintarRutinas();toast('Te lo recordaremos dentro de una semana');}
 
 /* ==================== ACTIVIDAD FUERA DE LA APP ====================
    Se guarda en el historial como una entrada más ({libre:true,min}), así cuenta para objetivos,
