@@ -22,16 +22,22 @@ Se actualiza en cada cambio.
   foto con la cara del usuario. La lista de qué imagen usa cada ejercicio
   está en el objeto `FOTOS` de `index.html`; si un ejercicio no está en `FOTOS`,
   se dibuja con la figura SVG.
-- **Mapa muscular** (`musculos.png`): en la ficha de cada ejercicio, la tarjeta
-  «Músculos que trabajas» muestra una **lámina anatómica real** (frente y espalda)
-  atenuada, dejando a todo color los músculos que trabaja el ejercicio. Se hace por
-  código: la función `musculoSVG()` en `index.html` dibuja la imagen atenuada y una
-  segunda copia **recortada** (`clipPath`) a las zonas activas. Cada músculo tiene sus
-  elipses en el objeto `MREG` (coordenadas sobre la imagen 960×837). Qué músculos
-  trabaja cada ejercicio está en `MUSCULOS_EJ`. La lámina es *"Muscles front and back"*
-  de Tomáš Kebert & umimeto.org (Wikimedia), **licencia CC BY-SA 4.0**: por eso se
-  muestra el **crédito** bajo la figura (obligatorio; no quitar). La antigua figura
-  dibujada (`drawBody`) quedó sin uso.
+- **Mapa muscular** (`musculos.svg`): en la ficha de cada ejercicio, la tarjeta
+  «Músculos que trabajas» muestra la lámina anatómica (frente y espalda) en vectorial, con
+  todos los músculos en tono apagado y **encendidos en rojo, con su forma real**, los que
+  trabaja el ejercicio. El SVG se carga una vez con `fetch` (`cargarMusculos()`) y se
+  inserta en cada ficha (`pintarMapas()`), prefijando sus `id` para que no choquen. Cada
+  músculo del dibujo lleva el atributo `data-m` con su grupo (pecho, biceps, antebrazo,
+  abdominales, oblicuos, cuadriceps, tibial, hombros, trapecio, triceps, dorsales, lumbar,
+  gluteos, isquiotibiales, gemelos); `data-mc` marca todo lo que es músculo. Al encender
+  un grupo se añade la clase `on`. Colores en los tokens `--mus-*`. Cada figura dibuja
+  medio cuerpo y la otra mitad es una copia espejo con `<use>`, por eso el CSS usa
+  selectores de atributo globales (`[data-m].on`). Qué músculos trabaja cada ejercicio
+  está en `MUSCULOS_EJ`. Si el dibujo no carga, se avisa y queda la lista de músculos.
+  La lámina es *"Muscles front and back"* de Tomáš Kebert & umimeto.org (Wikimedia),
+  **licencia CC BY-SA 4.0**: por eso se muestra el **crédito** bajo la figura
+  (obligatorio; no quitar). El SVG se limpió de metadatos de Inkscape y se le añadieron
+  los atributos `data-m` (obra derivada, misma licencia).
 - **`manifest.json`**: configuración de la PWA (nombre, iconos, color).
 
 ### Secciones de la app (pestañas inferiores)
@@ -50,7 +56,10 @@ Se actualiza en cada cambio.
 
 ### Datos principales (en el JavaScript de `index.html`)
 - `EJERCICIOS` — lista de ejercicios con sus pasos, dosis, contraindicaciones, etc.
-- `ROUTINES` — rutinas (cada una es una lista de ejercicios con su duración).
+- `ROUTINES` — rutinas (cada una es una lista de ejercicios con su duración: solo la parte
+  principal). El calentamiento y la vuelta a la calma salen de `CALENTAMIENTO` y
+  `VUELTA_CALMA` (versiones `normal` y `corto`); cada rutina puede pedir `cal`/`vc` con
+  `'corto'`, una lista propia o `false`. `pasosDe(rutina)` une las tres fases.
 - `PLAN_DEFAULT` — plan semanal por defecto (lunes a domingo).
 - `EJ_TIEMPO` — conjunto de ejercicios que se cronometran (ver más abajo).
 - `REPS_INFO` — series y repeticiones de cada ejercicio de repeticiones.
@@ -61,6 +70,20 @@ Se actualiza en cada cambio.
 ## Registro de cambios
 
 ### 2026-12-08
+
+**33. Músculos que se encienden con su forma, y rutinas con calentamiento y estiramientos**
+- Mapa muscular: los círculos (que no quedaban centrados) se sustituyen por la lámina en SVG
+  (`musculos.svg`), donde se encienden los músculos con su forma real. Se borra `musculos.png`.
+  Incluye estado de carga (skeleton) y de error, y respeta `prefers-reduced-motion`.
+- Rutinas: todas empiezan con **calentamiento** (~4 min: marcha subiendo el ritmo, círculos de
+  hombros y rotación de tronco) y terminan con **vuelta a la calma** (~2–3 min: marcha suave,
+  estiramiento de pantorrilla, isquios y cuello), siguiendo ACSM/NHS. «Empezar suave» usa
+  versiones cortas; «Movilidad» ya es de estiramientos, así que solo lleva marcha para entrar
+  en calor. Las duraciones de las tarjetas se recalculan solas (`rutMins`).
+- En la sesión se ve la fase («Calentamiento · 1 de 3», «Parte principal», «Vuelta a la calma»),
+  una nota con la intención de ese paso, y un botón **«Ya he calentado»** para saltar el
+  calentamiento. La voz anuncia el inicio de cada fase. La fase se guarda al reanudar.
+- La tarjeta de cada rutina indica «Con calentamiento y vuelta a la calma».
 
 **32. Vídeo y foto nueva del estiramiento de pantorrilla en la pared**
 - La foto anterior tenía el talón de atrás levantado, que es justo lo que este estiramiento debe evitar. Se sustituye

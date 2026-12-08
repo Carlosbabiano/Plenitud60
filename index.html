@@ -19,6 +19,9 @@
     --primary:#0f5f57; --primary-d:#0b4842; --primary-l:#e6f2f0;
     --ink:#182420; --muted:#5f6f6a; --line:#e6e9e7; --bg:#f7f8f7; --card:#ffffff;
     --shadow:0 4px 16px rgba(20,40,35,.07); --shadow-sm:0 2px 6px rgba(20,40,35,.06);
+    /* Mapa muscular: músculos en reposo y músculos que trabaja el ejercicio */
+    --fase-cal:#9a3412; --fase-vc:#245c3a;
+    --mus-off:#f4ddd5; --mus-off-line:#e2bfb3; --mus-on:#d9452f; --mus-on-line:#9e2e1d; --mus-skel:#f1ece9;
     --fuerza:#b45309; --fuerza-l:#fbf0e2;
     --cardio:#be123c; --cardio-l:#fbe7ec;
     --equil:#1d6fb8;  --equil-l:#e6f0fa;
@@ -99,13 +102,22 @@
   .tip b{color:var(--ink);}
   .muscard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
   .muscard .mtit{font-weight:650;font-size:14px;margin-bottom:8px;color:var(--ink);}
-  .musfig{display:flex;justify-content:center;}
-  .musfig svg{width:100%;max-width:360px;height:auto;}
+  .musfig{display:flex;flex-direction:column;align-items:center;}
+  .mfig{width:100%;max-width:400px;aspect-ratio:407/354;}
+  .mfig svg{width:100%;height:100%;display:block;}
+  .mskel{width:100%;height:100%;border-radius:12px;background:var(--mus-skel);animation:mpulso 1.4s ease-in-out infinite;}
+  @keyframes mpulso{50%{opacity:.55}}
+  .mlbl{width:100%;max-width:400px;display:flex;justify-content:space-around;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px;}
+  .merr{display:flex;align-items:center;justify-content:center;height:100%;margin:0;padding:16px;text-align:center;font-size:14px;color:var(--muted);background:var(--mus-skel);border-radius:12px;}
+  /* Sin prefijo de contenedor a propósito: así la regla llega también a las mitades en espejo (copias <use>) */
+  [data-mc]{fill:var(--mus-off)!important;stroke:var(--mus-off-line)!important;transition:fill .25s ease-out,stroke .25s ease-out;}
+  [data-m].on{fill:var(--mus-on)!important;stroke:var(--mus-on-line)!important;}
+  @media (prefers-reduced-motion:reduce){[data-mc],[data-m]{transition:none}.mskel{animation:none}}
   .muscredit{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.4;text-align:center;}
   .muscredit a{color:var(--muted);}
   .muslegend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
   .mchip{font-size:12.5px;font-weight:600;color:#a01f1f;background:#fde3e0;border-radius:20px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px;}
-  .mchip:before{content:"";width:8px;height:8px;border-radius:50%;background:#e23b2f;}
+  .mchip:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mus-on);}
 
   .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:var(--primary);box-shadow:var(--shadow-sm);}
   .btn:active{background:var(--primary-d);}
@@ -120,6 +132,7 @@
   .rut .rinfo{flex:1;min-width:0;}
   .rut h3{margin:0;font-size:16.5px;font-weight:650;}
   .rut .rmeta{font-size:13px;color:var(--muted);margin-top:2px;}
+  .rut .rfases{font-size:12.5px;color:var(--primary-d);margin-top:4px;font-weight:600;}
   .rut .rnota{font-size:12px;color:var(--fuerza);margin-top:5px;font-weight:600;}
   .rut .rgo{color:var(--primary);flex:0 0 auto;}
   .aviso-perfil{background:var(--primary-l);border:1px solid #cfe4df;border-radius:14px;padding:14px 16px;font-size:14px;color:var(--primary-d);margin-bottom:16px;display:flex;gap:10px;align-items:center;}
@@ -342,6 +355,10 @@
   .player .pfig-sm svg{width:148px;height:180px;}
   .player .pfig-sm .foto{height:210px;width:auto;max-width:90%;}
   .player .pdosis{display:inline-block;background:var(--primary-l);color:var(--primary-d);font-weight:700;font-size:15px;padding:6px 15px;border-radius:20px;margin:4px 0 16px;}
+  .player .pfase{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:4px 12px;margin:0 auto 8px;background:var(--primary-l);color:var(--primary-d);}
+  .player .pfase.f-cal{background:var(--cardio-l);color:var(--fase-cal);}
+  .player .pfase.f-vc{background:var(--flex-l);color:var(--fase-vc);}
+  .player .pnota{font-size:15px;line-height:1.45;color:var(--muted);margin:2px auto 8px;max-width:440px;}
   .player .psust{font-size:13px;color:var(--fuerza);font-weight:650;margin:4px auto 6px;max-width:440px;}
   .player .psteps{list-style:none;padding:0;margin:0 auto 14px;counter-reset:s;text-align:left;max-width:440px;}
   .player .psteps li{position:relative;padding:2px 0 15px 40px;font-size:16.5px;line-height:1.45;color:var(--ink);}
@@ -620,37 +637,36 @@ function drawBody(A,back){
   }
   return sil+m;
 }
-/* Lámina anatómica real. Base: "Muscles front and back" de Tomáš Kebert & umimeto.org
-   (Wikimedia, CC BY-SA 4.0). Se muestra atenuada y se dejan a todo color (mediante recorte)
-   los músculos que trabaja el ejercicio. Coordenadas de cada músculo sobre la imagen 960x837
-   (figura de frente centrada en x≈245, figura de espalda en x≈730). La función drawBody de
-   arriba quedó en desuso al pasar de figura dibujada a lámina real. */
-const MREG={
-  hombros:[[168,166,26,24],[322,166,26,24],[652,168,26,24],[808,168,26,24]],
-  pecho:[[210,200,34,26],[282,200,34,26]],
-  biceps:[[150,258,17,38],[342,258,17,38]],
-  antebrazo:[[122,345,15,45],[370,345,15,45]],
-  abdominales:[[246,292,36,60]],
-  oblicuos:[[200,315,15,42],[292,315,15,42]],
-  cuadriceps:[[212,475,30,88],[282,475,30,88]],
-  tibial:[[216,645,17,66],[280,645,17,66]],
-  trapecio:[[730,205,52,72]],
-  triceps:[[628,258,17,38],[832,258,17,38]],
-  dorsales:[[676,300,26,55],[784,300,26,55]],
-  lumbar:[[730,352,28,38]],
-  gluteos:[[702,415,34,36],[758,415,34,36]],
-  isquiotibiales:[[700,495,30,82],[760,495,30,82]],
-  gemelos:[[704,645,20,66],[756,645,20,66]]
-};
+/* Lámina anatómica real: "Muscles front and back" de Tomáš Kebert & umimeto.org (Wikimedia, CC BY-SA 4.0).
+   musculos.svg es esa lámina limpiada: cada trozo de músculo lleva data-mc y, si pertenece a un grupo de la app,
+   data-m="<grupo>" (pecho, hombros, cuadriceps…). Al pintar se añade la clase "on" a los del ejercicio y se
+   encienden con su forma real; el resto queda en tono suave. Cada figura dibuja media figura y la otra mitad es
+   una copia en espejo (<use>), por eso los estilos usan selectores sin contenedor (ver CSS [data-mc]). */
+let _musTxt=null,_musN=0;
+function cargarMusculos(){
+  if(!_musTxt) _musTxt=fetch('musculos.svg').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).catch(e=>{_musTxt=null;throw e;});
+  return _musTxt;
+}
 function musculoSVG(active){
-  const clip=(active||[]).flatMap(m=>(MREG[m]||[]).map(r=>`<ellipse cx="${r[0]}" cy="${r[1]}" rx="${r[2]}" ry="${r[3]}"/>`)).join('');
-  return `<svg viewBox="0 0 960 884" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <defs><clipPath id="mclip">${clip}</clipPath></defs>
-    <image xlink:href="musculos.png" href="musculos.png" x="0" y="0" width="960" height="837" opacity="0.26"/>
-    <image xlink:href="musculos.png" href="musculos.png" x="0" y="0" width="960" height="837" clip-path="url(#mclip)"/>
-    <text x="240" y="872" text-anchor="middle" font-size="28" font-weight="700" fill="#8a7a70" font-family="sans-serif">Frente</text>
-    <text x="720" y="872" text-anchor="middle" font-size="28" font-weight="700" fill="#8a7a70" font-family="sans-serif">Espalda</text>
-  </svg>`;
+  const nombres=(active||[]).map(m=>MUSC_NOMBRE[m]).filter(Boolean).join(', ');
+  return `<div class="mfig" data-mus="${(active||[]).join(',')}" role="img" aria-label="Dibujo del cuerpo de frente y de espalda con estos músculos resaltados: ${nombres}"><div class="mskel"></div></div>
+    <div class="mlbl" aria-hidden="true"><span>Frente</span><span>Espalda</span></div>`;
+}
+/* Rellena los .mfig pendientes con la lámina (se descarga una vez y se reutiliza). */
+function pintarMapas(){
+  document.querySelectorAll('.mfig[data-mus]:not([data-ok])').forEach(el=>{
+    el.dataset.ok='1';
+    cargarMusculos().then(t=>{
+      const p='mm'+(++_musN)+'_'; // ids únicos por si hay más de una lámina en pantalla
+      el.innerHTML=t.replace(/id="([^"]+)"/g,`id="${p}$1"`).replace(/url(#([^)]+))/g,`url(#${p}$1)`).replace(/href="#([^"]+)"/g,`href="#${p}$1"`);
+      const svg=el.querySelector('svg');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+      const on=new Set(el.dataset.mus.split(','));
+      svg.querySelectorAll('[data-m]').forEach(n=>{if(on.has(n.getAttribute('data-m')))n.classList.add('on');});
+    }).catch(()=>{
+      delete el.dataset.ok;
+      el.innerHTML='<p class="merr">No se ha podido cargar el dibujo. Comprueba la conexión; los músculos aparecen en la lista de abajo.</p>';
+    });
+  });
 }
 const MUSC_NOMBRE={pecho:'Pecho',hombros:'Hombros',biceps:'Bíceps',antebrazo:'Antebrazos',abdominales:'Abdomen',oblicuos:'Oblicuos',cuadriceps:'Cuádriceps',tibial:'Espinillas',trapecio:'Trapecio',dorsales:'Dorsales',lumbar:'Lumbares',triceps:'Tríceps',gluteos:'Glúteos',isquiotibiales:'Isquiotibiales',gemelos:'Gemelos'};
 const MUSCULOS_EJ={
@@ -886,23 +902,44 @@ const LADOS={
 };
 function ladosDe(ej){return LADOS[ej.id]||null;}
 
-/* Rutinas (cada paso: id de ejercicio + duración en segundos) */
+/* Rutinas (cada paso: id de ejercicio + duración en segundos; en los ejercicios por lados, segundos por lado).
+   Toda rutina va en tres fases: calentamiento → parte principal (pasos) → vuelta a la calma.
+   Guías (ACSM, NHS): calentar con actividad suave y movilidad, y terminar bajando el ritmo y estirando
+   (estiramientos mantenidos unos 30 s). cal/vc: 'normal' (por defecto), 'corto', una lista propia o false. */
+const CALENTAMIENTO={
+  normal:[{id:'marcha',d:120,nota:'Empieza suave y ve subiendo el ritmo poco a poco.'},{id:'hombros',d:45},{id:'tronco',d:45}],
+  corto:[{id:'marcha',d:60,nota:'Empieza suave y ve subiendo el ritmo poco a poco.'},{id:'hombros',d:40}]
+};
+const VUELTA_CALMA={
+  normal:[{id:'marcha',d:60,nota:'Ahora a ritmo suave, para que el pulso baje poco a poco.'},{id:'pantorrilla',d:30},{id:'isquios',d:30},{id:'cuello',d:20}],
+  corto:[{id:'pantorrilla',d:30},{id:'cuello',d:20}]
+};
+const FASES={cal:'Calentamiento',main:'Parte principal',vc:'Vuelta a la calma'};
 const ROUTINES=[
   {id:'completa',icono:'🌿',bg:'var(--primary-l)',nombre:'Rutina completa',desc:'Los 4 pilares en una sesión equilibrada',
-    pasos:[{id:'marcha',d:60},{id:'sentadilla',d:45},{id:'pared',d:40},{id:'remo',d:40},{id:'unapierna',d:40},{id:'talones',d:40},{id:'tandem',d:40},{id:'isquios',d:50},{id:'pantorrilla',d:50},{id:'cuello',d:40}]},
+    pasos:[{id:'sentadilla',d:45},{id:'pared',d:40},{id:'remo',d:40},{id:'unapierna',d:40},{id:'talones',d:40},{id:'tandem',d:40}]},
   {id:'fuerza',icono:'💪',bg:'var(--fuerza-l)',nombre:'Fuerza y tono',desc:'Músculo y hueso fuertes',
-    pasos:[{id:'marcha',d:60},{id:'sentadilla',d:45},{id:'zancada',d:40},{id:'pared',d:40},{id:'puente',d:45},{id:'remo',d:40},{id:'curl',d:40},{id:'press',d:40},{id:'talones',d:40}]},
+    pasos:[{id:'sentadilla',d:45},{id:'zancada',d:40},{id:'pared',d:40},{id:'puente',d:45},{id:'remo',d:40},{id:'curl',d:40},{id:'press',d:40},{id:'talones',d:40}]},
   {id:'kettlebell',icono:'🏋️',bg:'var(--fuerza-l)',nombre:'Fuerza con pesa rusa',desc:'Sesión de fuerza con una sola pesa rusa',
-    pasos:[{id:'marcha',d:60},{id:'goblet',d:45},{id:'pesomuerto',d:45},{id:'halo',d:40},{id:'granjero',d:30},{id:'puente',d:45},{id:'talones',d:40},{id:'isquios',d:50}]},
+    pasos:[{id:'goblet',d:45},{id:'pesomuerto',d:45},{id:'halo',d:40},{id:'granjero',d:30},{id:'puente',d:45},{id:'talones',d:40}]},
   {id:'cardio',icono:'❤️',bg:'var(--cardio-l)',nombre:'Corazón activo',desc:'Cardio moderado para el corazón',
-    pasos:[{id:'marcha',d:120},{id:'escaleras',d:90},{id:'marcha',d:120},{id:'talones',d:40},{id:'marcha',d:120}]},
+    pasos:[{id:'escaleras',d:90},{id:'marcha',d:120,nota:'A paso vivo: que puedas hablar, pero no cantar.'},{id:'talones',d:40},{id:'marcha',d:120,nota:'A paso vivo: que puedas hablar, pero no cantar.'}]},
   {id:'equilibrio',icono:'⚖️',bg:'var(--equil-l)',nombre:'Equilibrio y estabilidad',desc:'Prevención de caídas',
-    pasos:[{id:'marcha',d:60},{id:'unapierna',d:40},{id:'tandem',d:40},{id:'silla',d:45},{id:'puntillas',d:40},{id:'talones',d:40},{id:'unapierna',d:40}]},
+    pasos:[{id:'unapierna',d:40},{id:'tandem',d:40},{id:'silla',d:45},{id:'puntillas',d:40},{id:'talones',d:40},{id:'unapierna',d:40}]},
   {id:'movilidad',icono:'🤸',bg:'var(--flex-l)',nombre:'Movilidad y estiramientos',desc:'Suelta el cuerpo, gana flexibilidad',
-    pasos:[{id:'cuello',d:40},{id:'hombros',d:40},{id:'tronco',d:40},{id:'isquios',d:50},{id:'pantorrilla',d:50}]},
+    cal:[{id:'marcha',d:120,nota:'Unos minutos de marcha suave para entrar en calor antes de estirar.'}],vc:false,
+    pasos:[{id:'cuello',d:30},{id:'hombros',d:40},{id:'tronco',d:40},{id:'isquios',d:30},{id:'pantorrilla',d:30}]},
   {id:'suave',icono:'🍃',bg:'var(--primary-l)',nombre:'Empezar suave',desc:'Corta y de baja intensidad para empezar',
-    pasos:[{id:'marcha',d:60},{id:'silla',d:40},{id:'pared',d:30},{id:'cuello',d:30},{id:'pantorrilla',d:40}]}
+    cal:'corto',vc:'corto',
+    pasos:[{id:'silla',d:40},{id:'pared',d:30}]}
 ];
+/* Lista completa de pasos de una rutina, con su fase. */
+function faseLista(v,tabla){if(v===false)return [];if(Array.isArray(v))return v;return tabla[v||'normal']||tabla.normal;}
+function pasosDe(r){
+  return [...faseLista(r.cal,CALENTAMIENTO).map(p=>({...p,fase:'cal'})),
+          ...r.pasos.map(p=>({...p,fase:'main'})),
+          ...faseLista(r.vc,VUELTA_CALMA).map(p=>({...p,fase:'vc'}))];
+}
 
 const NUTRI=[
   {ic:'💪',bg:'var(--fuerza-l)',t:'Proteína en cada comida',html:`A partir de los 60 conviene <b>más</b> proteína que en la juventud, para conservar músculo y fuerza: en torno a <b>1,0–1,2 g por kilo de peso al día</b>. Repártela en las 3 comidas.<div style="margin-top:8px"><span class="pill">Legumbres</span><span class="pill">Tofu y tempeh</span><span class="pill">Seitán</span><span class="pill">Huevos</span><span class="pill">Lácteos o soja</span><span class="pill">Quinoa</span><span class="pill">Frutos secos</span><span class="pill">Edamame</span></div>`},
@@ -992,7 +1029,11 @@ const PLAN_DEFAULT=['completa','cardio','equilibrio','fuerza','completa','movili
 function getPlan(){try{const p=JSON.parse(localStorage.getItem('plenitud60_plan'));return(Array.isArray(p)&&p.length===7)?p:PLAN_DEFAULT.slice();}catch(e){return PLAN_DEFAULT.slice();}}
 function setPlan(p){localStorage.setItem('plenitud60_plan',JSON.stringify(p));}
 function rutInfo(id){if(id==='descanso')return{id:'descanso',icono:'🌙',nombre:'Descanso',desc:'Día de recuperación',bg:'#eef1f0'};return ROUTINES.find(r=>r.id===id)||null;}
-function rutMins(r){return Math.max(1,Math.round((r.pasos.reduce((s,p)=>s+p.d,0)+(r.pasos.length-1)*15)/60));}
+function rutMins(r){
+  const ps=pasosDe(r);
+  const seg=ps.reduce((s,p)=>{const ej=EJERCICIOS.find(e=>e.id===p.id);const l=ej&&esTiempo(ej)&&ladosDe(ej);return s+p.d*(l?l.length:1);},0);
+  return Math.max(1,Math.round((seg+(ps.length-1)*15)/60));
+}
 function idxHoy(){return (new Date().getDay()+6)%7;}
 function fechaDeDia(i){const h=new Date(),off=(h.getDay()+6)%7,mon=new Date(h);mon.setDate(h.getDate()-off);const d=new Date(mon);d.setDate(mon.getDate()+i);return d;}
 function diaHecho(i){const ds=fechaDeDia(i).toDateString();return read().some(x=>new Date(x.fecha).toDateString()===ds);}
@@ -1061,7 +1102,8 @@ function pintarRutinas(){
     const {steps,quitados,sustituidos}=construirPasos(r), adaptados=quitados+sustituidos;
     return `<div class="rut" onclick="iniciarRutina('${r.id}')">
       <div class="ricon" style="background:${r.bg}">${r.icono}</div>
-      <div class="rinfo"><h3>${r.nombre}</h3><div class="rmeta">${r.desc} · ~${rutMins(r)} min · ${steps.length} ejercicios</div>
+      <div class="rinfo"><h3>${r.nombre}</h3><div class="rmeta">${r.desc} · ~${rutMins(r)} min · ${steps.filter(x=>x.fase==='main').length} ejercicios</div>
+        <div class="rfases">${r.vc===false?'Con calentamiento':'Con calentamiento y vuelta a la calma'}</div>
         ${adaptados?`<div class="rnota">⚠ ${adaptados} adaptado${adaptados>1?'s':''} a tu perfil</div>`:''}</div>
       <svg class="rgo" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </div>`;
@@ -1112,11 +1154,12 @@ function detalle(id){
     <div class="badges"><span class="badge" style="background:var(--${cv}-l);color:var(--${cv})">${CATS[ej.cat].n}</span><span class="badge">🎯 ${ej.dosis}</span></div>
     ${conf.length?`<div class="warnbox"><span>⚠️</span><div><b>Con cuidado / no recomendado</b> por tu perfil (${conf.map(k=>NOMBRE_COND[k]).join(', ')}). Considera saltarlo o consultarlo con tu médico o fisioterapeuta.</div></div>`:''}
     ${faltaEq.length?`<div class="warnbox equipo"><span>🧰</span><div><b>Necesitas equipo</b> que no has marcado en tu perfil: ${faltaEq.map(k=>EQUIPO_NOMBRE[k]).join(' o ')}. Si lo consigues, márcalo en tu perfil y volverá a las rutinas.</div></div>`:''}
-    ${(MUSCULOS_EJ[ej.id]||[]).length?`<div class="muscard"><div class="mtit">Músculos que trabajas</div><div class="musfig">${musculoSVG(MUSCULOS_EJ[ej.id])}</div><div class="muslegend">${MUSCULOS_EJ[ej.id].map(m=>`<span class="mchip">${MUSC_NOMBRE[m]}</span>`).join('')}</div><div class="muscredit">Ilustración muscular: T.&nbsp;Kebert &amp; umimeto.org · <a href="https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg" target="_blank" rel="noopener">Wikimedia</a> · CC&nbsp;BY-SA&nbsp;4.0 (coloreada por zonas)</div></div>`:''}
+    ${(MUSCULOS_EJ[ej.id]||[]).length?`<div class="muscard"><div class="mtit">Músculos que trabajas</div><div class="musfig">${musculoSVG(MUSCULOS_EJ[ej.id])}</div><div class="muslegend">${MUSCULOS_EJ[ej.id].map(m=>`<span class="mchip">${MUSC_NOMBRE[m]}</span>`).join('')}</div><div class="muscredit">Ilustración muscular: T.&nbsp;Kebert &amp; umimeto.org · <a href="https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg" target="_blank" rel="noopener">Wikimedia</a> · CC&nbsp;BY-SA&nbsp;4.0 (adaptada: músculos resaltados por grupo)</div></div>`:''}
     <ol class="steps">${ej.pasos.map(p=>`<li>${p}</li>`).join('')}</ol>
     <div class="tip"><span>💡</span><div><b>Consejo:</b> ${ej.tip}</div></div>
     <button class="btn" onclick="iniciarUno('${ej.id}')">▶ ${esTiempo(ej)?'Practicar con temporizador':'Practicar'}</button>
     <button class="btn ghost" onclick="marcarSuelto('${ej.id}')">${done?'✓ Hecho hoy · registrar otra vez':'Marcar como realizado'}</button>`;
+  pintarMapas();
   mostrar('detalle');
 }
 function marcarSuelto(id){const ej=EJERCICIOS.find(e=>e.id===id);registrar(ej);toast('¡Bien hecho! '+ej.nombre);setTimeout(()=>go('entrenar'),700);}
@@ -1525,7 +1568,7 @@ function guardarSesion(){
   try{
     if(!RP.steps||!RP.steps.length)return;
     localStorage.setItem(KEY_SESION,JSON.stringify({
-      titulo:RP.titulo, pasos:RP.steps.map(p=>({id:p.ej.id,d:p.d,sustituyeA:p.sustituyeA||null})),
+      titulo:RP.titulo, pasos:RP.steps.map(p=>({id:p.ej.id,d:p.d,sustituyeA:p.sustituyeA||null,fase:p.fase||null,nota:p.nota||null})),
       i:RP.i, phase:RP.phase, t:RP.t, serie:RP.serie, seriesTotal:RP.seriesTotal,
       lado:RP.lado, doneIds:RP.doneIds, paused:RP.paused, rutina:!!RP.rutina, inicio:RP.inicio||null
     }));
@@ -1535,7 +1578,7 @@ function cargarSesion(){try{return JSON.parse(localStorage.getItem(KEY_SESION));
 function borrarSesion(){try{localStorage.removeItem(KEY_SESION);}catch(e){}}
 function reanudarSesion(){
   const s=cargarSesion(); if(!s||!s.pasos||!s.pasos.length)return;
-  const steps=s.pasos.map(p=>({ej:EJERCICIOS.find(e=>e.id===p.id),d:p.d,sustituyeA:p.sustituyeA||null})).filter(x=>x.ej);
+  const steps=s.pasos.map(p=>({ej:EJERCICIOS.find(e=>e.id===p.id),d:p.d,sustituyeA:p.sustituyeA||null,fase:p.fase||null,nota:p.nota||null})).filter(x=>x.ej);
   if(!steps.length){borrarSesion();pintarRutinas();return;}
   RP={steps, i:Math.min(s.i||0,steps.length-1), t:s.t||steps[0].d, timer:null, paused:!!s.paused,
       titulo:s.titulo||'Sesión', doneIds:s.doneIds||[], phase:s.phase==='run'?'run':'intro',
@@ -1556,7 +1599,18 @@ const fmt=s=>{const m=Math.floor(s/60),ss=s%60;return m+':'+String(ss).padStart(
 /* --- Voz (anuncia cada ejercicio) --- */
 let voiceOn=localStorage.getItem('plenitud60_voz')!=='0';
 function hablar(txt){if(!voiceOn||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=.98;u.pitch=1;speechSynthesis.speak(u);}catch(e){}}
-function anunciarActual(){const st=RP.steps[RP.i];if(!st)return;if(RP.phase==='intro')hablar('Prepárate. '+st.ej.nombre);else hablar(st.ej.nombre);}
+function anunciarActual(){const st=RP.steps[RP.i];if(!st)return;const f=inicioDeFase()?{cal:'Calentamiento. ',main:'Ahora, la parte principal. ',vc:'Vuelta a la calma. '}[st.fase]||'':'';if(RP.phase==='intro')hablar(f+'Prepárate. '+st.ej.nombre);else hablar(st.ej.nombre);}
+/* Fase del paso actual: etiqueta "Calentamiento · 1 de 3" (solo en rutinas). */
+function inicioDeFase(){const st=RP.steps[RP.i];return !!(st&&st.fase&&(RP.i===0||RP.steps[RP.i-1].fase!==st.fase));}
+function pFase(){
+  const st=RP.steps[RP.i];if(!st||!st.fase)return '';
+  const mismos=RP.steps.filter(x=>x.fase===st.fase), n=RP.steps.slice(0,RP.i+1).filter(x=>x.fase===st.fase).length;
+  return `<div class="pfase f-${st.fase}">${FASES[st.fase]} · ${n} de ${mismos.length}</div>`;
+}
+function pNota(){const st=RP.steps[RP.i];return st&&st.nota?`<div class="pnota">${st.nota}</div>`:'';}
+/* "Ya he calentado": salta al primer ejercicio de la parte principal sin registrar el calentamiento. */
+function pSaltarCal(){const k=RP.steps.findIndex(x=>x.fase!=='cal');if(k>0)irAPaso(k);}
+function btnSaltarCal(){const st=RP.steps[RP.i];return st&&st.fase==='cal'&&RP.steps.some(x=>x.fase&&x.fase!=='cal')?'<button onclick="pSaltarCal()">Ya he calentado</button>':'';}
 function toggleVoz(){voiceOn=!voiceOn;localStorage.setItem('plenitud60_voz',voiceOn?'1':'0');const b=document.getElementById('vozBtn');if(b)b.textContent=voiceOn?'🔊':'🔇';if(voiceOn)anunciarActual();else if('speechSynthesis'in window)speechSynthesis.cancel();}
 function pHead(right){return `<div class="phead"><button class="x" onclick="pClose()">✕</button><div class="pbar"><i style="width:${Math.round(RP.i/RP.steps.length*100)}%"></i></div><button class="vz" id="vozBtn" onclick="toggleVoz()" title="Voz">${voiceOn?'🔊':'🔇'}</button><span class="pstep">${right}</span></div>`;}
 
@@ -1572,15 +1626,15 @@ function buscarSustituto(ej,excluidos){
 }
 function construirPasos(rut){
   const steps=[];let quitados=0,sustituidos=0;
-  const idsRutina=new Set(rut.pasos.map(p=>p.id)), usadosSust=new Set();
-  rut.pasos.forEach(p=>{
+  const todos=pasosDe(rut), idsRutina=new Set(todos.map(p=>p.id)), usadosSust=new Set();
+  todos.forEach(p=>{
     let ej=EJERCICIOS.find(e=>e.id===p.id), sustituyeA=null;
     if(noDisponible(ej)){
       const rep=buscarSustituto(ej,new Set([...idsRutina,...usadosSust]));
       if(rep){sustituyeA=ej.nombre;ej=rep;usadosSust.add(rep.id);sustituidos++;}
       else{quitados++;return;}
     }
-    steps.push({ej,d:p.d,sustituyeA});
+    steps.push({ej,d:p.d,sustituyeA,fase:p.fase,nota:sustituyeA?null:(p.nota||null)});
   });
   return {steps,quitados,sustituidos};
 }
@@ -1708,8 +1762,10 @@ function pRenderIntro(){
     ${pHead((RP.i+1)+'/'+RP.steps.length)}
     <div class="pscroll">
       <div class="pfig-sm" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
+      ${pFase()}
       <div class="pkind" style="color:var(--${cv})">${CATS[ej.cat].n}</div>
       <h2>${ej.nombre}</h2>
+      ${pNota()}
       ${st.sustituyeA?`<div class="psust">🔄 Sustituye a «${st.sustituyeA}» (no disponible con tu equipo)</div>`:''}
       <div class="pdosis">🎯 ${ej.dosis}</div>
       <ol class="psteps">${ej.pasos.map(p=>`<li>${p}</li>`).join('')}</ol>
@@ -1717,7 +1773,7 @@ function pRenderIntro(){
     </div>
     <div class="pfoot">
       <button class="bp" onclick="pStart()">▶ Empezar${esTiempo(ej)?'':' ejercicio'}</button>
-      <div class="prow">${RP.i>0?'<button onclick="pAnterior()">‹ Anterior</button>':''}<button onclick="pDone(false)">Saltar</button></div>
+      <div class="prow">${RP.i>0?'<button onclick="pAnterior()">‹ Anterior</button>':''}<button onclick="pDone(false)">Saltar</button>${btnSaltarCal()}</div>
     </div>`;
 }
 /* Ejercicio en marcha: contador de tiempo si es de tiempo; si es de repeticiones,
@@ -1752,7 +1808,8 @@ function pRenderRun(){
   el.innerHTML=`
     ${pHead((RP.i+1)+'/'+RP.steps.length)}
     <div class="pfig" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
-    <div class="pbody"><div class="pkind" style="color:var(--${cv})">${CATS[ej.cat].n}</div><h2>${ej.nombre}</h2>
+    <div class="pbody">${pFase()}<div class="pkind" style="color:var(--${cv})">${CATS[ej.cat].n}</div><h2>${ej.nombre}</h2>
+      ${pNota()}
       ${centro}
       <div class="pguide">${ej.pasos[0]}</div>
       ${botones}</div>`;
