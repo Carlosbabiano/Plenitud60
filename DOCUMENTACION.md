@@ -71,6 +71,21 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**35. Progresión: la dificultad se ajusta con «Fácil / Bien / Duro»**
+- Al terminar una rutina se pregunta **«¿Cómo te ha resultado?»** (Fácil · Bien · Duro, opcional). Regla «2 por 2»
+  (ACSM): dos «Fácil» seguidos con un ejercicio lo suben un nivel; un «Duro» lo baja; «Bien» lo deja igual.
+  Se muestra qué cambiará la próxima vez (p. ej. «Sentadillas: 3 series · 10–12 → 12–14 repeticiones») con **Deshacer**.
+- Niveles por ejercicio de -1 a 4 (0 = dosis base), guardados en `plenitud60_niveles` (`{id:{n,f}}`, `f` = «Fácil»
+  seguidos). Cada nivel suma 2 repeticiones (desde el nivel 3, una serie más, como mucho 3) o segundos según
+  `PROG_SEG` (equilibrio y granjero +10 s, marcha y escaleras +30 s, caminar y bici +60 s).
+- Solo cambia la **parte principal** y nunca los estiramientos (categoría flexibilidad): calentamiento y vuelta a la
+  calma se quedan igual. Funciones: `nivelDe`, `nivelPaso`, `dConNivel`, `repsPaso`, `seriesPaso`, `valorar`.
+- El nivel se ve en la ficha de rutina, en la sesión (dosis, repeticiones, nº de series y el número propuesto para
+  apuntar la marca) y en el detalle de cada ejercicio.
+- Perfil → **Progresión**: interruptor «Ajustar la dificultad automáticamente» (`plenitud60_progresion`; apagado =
+  dosis base, sin borrar niveles), lista de niveles actuales y «Volver al nivel inicial» con Deshacer.
+- Las respuestas se guardan en `plenitud60_valoraciones` (fecha, rutina y respuesta; máx. 200).
+
 **34. Ficha de rutina y tarjetas usables con teclado**
 - Al tocar una rutina ya no arranca la sesión directamente: se abre su **ficha** (`fichaRutina(id)`, pantalla
   `#p-rutina`) con el tiempo total, los ejercicios de cada fase (calentamiento, parte principal y vuelta a la calma,
@@ -656,6 +671,9 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_sesion` | Sesión de ejercicio en curso (para reanudar si se cierra la app). |
 | `plenitud60_pesos` | Histórico de peso (para ver la evolución). |
 | `plenitud60_marcas` | Marcas personales por ejercicio (repeticiones, para superarse). |
+| `plenitud60_niveles` | Nivel de dificultad de cada ejercicio y cuántos «Fácil» seguidos lleva. |
+| `plenitud60_progresion` | "0" si se ha apagado el ajuste automático de dificultad. |
+| `plenitud60_valoraciones` | Respuestas «Fácil / Bien / Duro» al terminar cada rutina. |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |
