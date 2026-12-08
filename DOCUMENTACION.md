@@ -71,6 +71,23 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**37. Aspecto: iconos, modo oscuro y cabecera compacta**
+- **Iconos SVG en vez de emojis.** Un único sprite `<svg id="iconos">` al principio del `<body>` con símbolos
+  `i-NOMBRE` sacados de [Lucide](https://lucide.dev) (lucide-static 0.468.0, licencia ISC; el aviso va en un comentario
+  junto al sprite). En JS se pintan con `ico("nombre")`. Rutinas, guía de nutrición, logros, mensajes de ánimo,
+  reproductor, avisos y botones usan ya iconos. Solo quedan emojis en los avatares del grupo. Las medallas del ranking
+  son círculos numerados oro / plata / bronce (`.rk-med.m1/m2/m3`).
+- **Modo oscuro de verdad.** Todos los colores sueltos (unos 150) pasan a tokens en `:root`. El bloque oscuro se aplica
+  con `prefers-color-scheme: dark` o a la fuerza con `html[data-tema="oscuro"]`. Reglas del sistema:
+  `--brand` / `--on-brand` son las superficies de marca (cabecera, tarjeta «Hoy», ánimo, aviso sin conexión, toast) y
+  siguen siendo verde oscuro con texto blanco en ambos modos; `--primary` / `--on-primary` son botones y enlaces (en
+  oscuro, verde claro con texto oscuro). Las fotos mantienen fondo blanco (`--photo-bg`). El dibujo de músculos tiene
+  versión oscura sobrescribiendo con selectores de atributo los rellenos de piel, hueso y tendón (`--mus-*`).
+  Contrastes revisados (AA) en ambos modos.
+- **Perfil → Apariencia:** Automático · Claro · Oscuro (`plenitud60_tema`; sin valor = automático). Un script en el
+  `<head>` lo aplica antes de pintar para que no haya parpadeo.
+- **Cabecera compacta** (unos 64 px, una sola línea). El saludo pasa al principio de la pantalla Rutinas, sin emoji.
+
 **36. La app funciona sin cobertura**
 - Nuevo `sw.js` (service worker). Al abrir la app con conexión guarda la app, iconos, `musculos.svg` y **todas las
   fotos** (las busca en el propio `index.html`, no hay lista que mantener). `index.html` se pide primero a la red
@@ -687,6 +704,7 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_niveles` | Nivel de dificultad de cada ejercicio y cuántos «Fácil» seguidos lleva. |
 | `plenitud60_progresion` | "0" si se ha apagado el ajuste automático de dificultad. |
 | `plenitud60_valoraciones` | Respuestas «Fácil / Bien / Duro» al terminar cada rutina. |
+| `plenitud60_tema` | Apariencia elegida: "claro" u "oscuro" (si no existe, sigue el modo del móvil). |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |
