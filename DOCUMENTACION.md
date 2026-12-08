@@ -71,6 +71,16 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**39. Tipografía unificada**
+- Los 29 tamaños de letra sueltos (de 10 a 64 px) pasan a 6 tokens en `:root`: `--fs-xs` 13 px (etiquetas,
+  insignias, menú inferior, créditos), `--fs-sm` 14 px (datos secundarios y ayudas), `--fs-base` 16 px (texto,
+  botones, pasos), `--fs-lg` 18 px (títulos de tarjeta), `--fs-xl` 22 px (títulos de pantalla) y `--fs-2xl` 30 px
+  (cifras destacadas). Excepción: `--fs-timer` 64 px para el cronómetro. Ningún texto queda por debajo de 13 px.
+- Los tamaños de iconos, emojis y glifos dentro de su caja usan `--icon-sm` 20, `--icon-md` 26 y `--icon-lg` 32 px.
+- **No escribir `font-size` en px**: usar siempre uno de estos tokens.
+- Reproductor: la foto encoge en pantallas bajas (`.pfig{min-height:120px}`) y el panel puede desplazarse, para que
+  «Hecho», «Pausar» y «Saltar» siempre se vean. Los contadores de objetivos («0 / 3 días») no se parten en dos líneas.
+
 **38. Copia de seguridad de los datos**
 - Perfil → **Copia de seguridad**. «Guardar copia» crea `plenitud-copia-AAAA-MM-DD.json` con todas las claves
   `plenitud60_*` salvo las cachés (`plenitud60_ranking`, `plenitud60_sesion`) y las propias de la copia. En el móvil
