@@ -60,6 +60,17 @@ Se actualiza en cada cambio.
 
 ## Registro de cambios
 
+### 2026-12-08
+
+**32. Vídeo del estiramiento de pantorrilla en la pared**
+- Generado con Kling 2.5 Turbo (1080p, 5 s, sin audio) con `foto-pantorrilla.jpg` como fotograma inicial y final, esta vez
+  desde Claude Code con el MCP oficial de Kling (plugin `kling-ai`, 25 créditos) porque el botón Generate de la web dejó
+  de funcionar. De perfil, manos fijas en la pared: dos repeticiones en las que se inclina flexionando la rodilla
+  delantera y los codos y vuelve a la postura inicial. Pies quietos, boca cerrada y bucle limpio (acaba igual que empieza).
+- Al inclinarse, el talón trasero se levanta muy ligeramente (medido: menos del 0,5 % de la altura del vídeo); no se
+  aprecia a tamaño de móvil.
+- Se añade `pantorrilla:{src:'video-pantorrilla.mp4'}` a `VIDEOS`.
+
 ### 2026-12-07
 
 **31. Vídeo del estiramiento de cuello**
