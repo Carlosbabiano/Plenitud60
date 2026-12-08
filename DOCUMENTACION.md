@@ -71,6 +71,20 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**46. Instalar la app**
+- **Aviso en Inicio** para instalar la app si no está instalada, con 3 días distintos de actividad y sin otro aviso en
+  pantalla (resumen, copia y test van antes). La X lo pospone 30 días; instalada ya no vuelve a salir.
+- **Android/Chrome:** se guarda `beforeinstallprompt` y el botón «Instalar» abre la ventana del sistema (`instalarApp()`).
+  `appinstalled` lo marca como instalada y avisa.
+- **iPhone/iPad:** «Cómo instalarla» abre una ventana (`abrirPasosIOS()`) con 3 pasos ilustrados (Compartir →
+  «Añadir a pantalla de inicio» → «Añadir»). Como en iOS la app instalada **no ve los datos de Safari**, si ya hay datos
+  se pide antes guardar una copia y recuperarla dentro de la app instalada.
+- **Perfil:** nuevo apartado «Instalar la app» (`pintarInstalar()`) con el estado: instalada, botón, pasos o, en otros
+  navegadores, el menú del navegador. Se quita la nota de instalar que había en Copia de seguridad.
+- **Manifiesto:** `id`, `scope`, `lang` y `dir`; icono nuevo `icono-192.png` (lo pide Chrome para instalar) e iconos
+  «any» y «maskable» por separado. `sw.js` guarda también el icono de 192 y pasa a `VERSION` v2.
+- Iconos nuevos en el sprite: `i-smartphone`, `i-share`, `i-square-plus` (Lucide 0.468.0).
+
 **45. Bienvenida la primera vez y Progreso en pestañas**
 - **Bienvenida** (`p-bienvenida`) solo para quien estrena la app (sin perfil, sin historial y sin `plenitud60_bienvenida`).
   Tres pasos con barra de progreso, «Atrás» y «Saltar»: qué es la app; molestias y material (mismas opciones que el perfil);
@@ -816,6 +830,7 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_test_aviso` | Hasta cuándo está pospuesto el aviso de repetir el test (ms). |
 | `plenitud60_bienvenida` | Fecha en que se vio (o se saltó) la bienvenida de la primera vez. |
 | `plenitud60_progreso_tab` | Última pestaña abierta en Progreso (no entra en la copia). |
+| `plenitud60_instalar_aviso` | `instalada` o hasta cuándo está pospuesto el aviso de instalar (ms). No entra en la copia. |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |

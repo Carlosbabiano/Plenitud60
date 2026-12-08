@@ -1,14 +1,19 @@
 {
+  "id": "./index.html",
   "name": "Plenitud 60+",
   "short_name": "Plenitud",
   "description": "Ejercicio y nutrición para mayores de 60",
+  "lang": "es",
+  "dir": "ltr",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f5f57",
   "theme_color": "#0f5f57",
   "icons": [
-    { "src": "icono.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

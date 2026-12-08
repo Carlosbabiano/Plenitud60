@@ -8,10 +8,10 @@
      que se conserva entre versiones). Se sirven por trozos (Range), que es lo que pide Safari.
    - Lo de otros dominios (el ranking en Supabase) no se toca.
    Si se cambia este fichero, subir VERSION para que se borre la copia antigua de la app. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP = 'plenitud-app-' + VERSION;
 const VIDEOS = 'plenitud-videos';
-const BASE = ['./', 'index.html', 'manifest.json', 'musculos.svg', 'icono.png', 'icono-512.png', 'apple-touch-icon.png'];
+const BASE = ['./', 'index.html', 'manifest.json', 'musculos.svg', 'icono.png', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
