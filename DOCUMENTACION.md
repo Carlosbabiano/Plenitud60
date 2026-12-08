@@ -71,6 +71,17 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**40. Reproductor accesible con lector de pantalla**
+- Región viva `#pAviso` (oculta a la vista, fuera de `#player` porque este se repinta entero) con `avisar(txt)`.
+  Anuncia: cada ejercicio («Calentamiento. Ejercicio 1 de 11: Marcha en el sitio. 2 minutos.»), el arranque
+  («En marcha. Serie 1 de 2. 15 repeticiones.»), cada serie, el cambio de lado, «Quedan 10 segundos» (en ejercicios
+  de 20 s o más), pausa y reanudación, el valor del contador de marca y el final de la sesión. Funciona aunque la
+  voz de la app esté apagada. `paraOir()` convierte «2–3 series · 10–12 rep» en texto que se oye bien.
+- Foco: al repintar, vuelve al mismo botón (Pausar ↔ Reanudar) o al principal; al terminar, a «¿Cómo te ha
+  resultado?»; al cerrar, al botón que abrió el reproductor (o su equivalente si la pantalla se repintó).
+- `#player` es `role="dialog" aria-modal="true"` y la ✕ se llama «Salir de la rutina».
+- Se quita una `esIOS()` duplicada.
+
 **39. Tipografía unificada**
 - Los 29 tamaños de letra sueltos (de 10 a 64 px) pasan a 6 tokens en `:root`: `--fs-xs` 13 px (etiquetas,
   insignias, menú inferior, créditos), `--fs-sm` 14 px (datos secundarios y ayudas), `--fs-base` 16 px (texto,

@@ -735,7 +735,8 @@
 </nav>
 
 <!-- ===== REPRODUCTOR / TEMPORIZADOR ===== -->
-<div class="player" id="player"></div>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Rutina en curso"></div>
+<div id="pAviso" class="sr-only" role="status" aria-live="polite"></div>
 <div class="modal" id="planModal" onclick="if(event.target===this)cerrarModal()"></div>
 
 <div class="offline" id="avisoOffline" role="status" hidden>Sin conexión. Todo funciona, salvo el ranking del grupo, que se actualizará al volver la cobertura.</div>
@@ -1900,6 +1901,18 @@ let AC;
 function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.06;o.start();o.stop(AC.currentTime+.13);}catch(e){}if(navigator.vibrate)navigator.vibrate(120);}
 const fmt=s=>{const m=Math.floor(s/60),ss=s%60;return m+':'+String(ss).padStart(2,'0');};
 
+/* --- Avisos para lectores de pantalla (VoiceOver, TalkBack) ---
+   El reproductor se repinta entero, así que los avisos van a #pAviso, fuera de él. Se vacía y se rellena
+   para que se lea aunque el texto se repita. Funcionan aunque la voz de la app esté apagada. */
+let avisoT;
+function avisar(txt){const el=document.getElementById('pAviso');if(!el)return;clearTimeout(avisoT);el.textContent='';avisoT=setTimeout(()=>{el.textContent=txt;},80);}
+/* "2–3 series · 10–12 rep" -> "2 a 3 series, 10 a 12 repeticiones" (para oírlo, no para leerlo) */
+function paraOir(t){return String(t).replace(/<[^>]+>/g,'').replace(/\s*·\s*/g,', ').replace(/(\d)\s*[–-]\s*(\d)/g,'$1 a $2').replace(/\brep\b/g,'repeticiones').replace(/(\d)\s*s\b/g,'$1 segundos').replace(/(\d)\s*min\b/g,'$1 minutos').replace(/~/g,'unos ');}
+function segundosTxt(s){const m=Math.floor(s/60),r=s%60,mm=m?m+(m===1?' minuto':' minutos'):'',rr=r?r+(r===1?' segundo':' segundos'):'';return mm&&rr?mm+' y '+rr:(mm||rr||'0 segundos');}
+/* Tras repintar, el foco vuelve al mismo botón (p. ej. Pausar ↔ Reanudar) o, si no, al botón principal. */
+function enfocarPlayer(clave){const el=document.getElementById('player');if(!el.classList.contains('on'))return;const bs=[...el.querySelectorAll('button')];const b=(clave&&bs.find(x=>x.getAttribute('onclick')===clave))||el.querySelector('.bp');if(b)b.focus({preventScroll:true});}
+function claveFoco(){const a=document.activeElement;return a&&a.closest&&a.closest('#player')?a.getAttribute('onclick'):null;}
+
 /* --- Voz (anuncia cada ejercicio) --- */
 let voiceOn=localStorage.getItem('plenitud60_voz')!=='0';
 function hablar(txt){if(!voiceOn||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=.98;u.pitch=1;speechSynthesis.speak(u);}catch(e){}}
@@ -1916,7 +1929,7 @@ function pNota(){const st=RP.steps[RP.i];return st&&st.nota?`<div class="pnota">
 function pSaltarCal(){const k=RP.steps.findIndex(x=>x.fase!=='cal');if(k>0)irAPaso(k);}
 function btnSaltarCal(){const st=RP.steps[RP.i];return st&&st.fase==='cal'&&RP.steps.some(x=>x.fase&&x.fase!=='cal')?'<button onclick="pSaltarCal()">Ya he calentado</button>':'';}
 function toggleVoz(){voiceOn=!voiceOn;localStorage.setItem('plenitud60_voz',voiceOn?'1':'0');const b=document.getElementById('vozBtn');if(b){b.innerHTML=ico(voiceOn?'volume-2':'volume-x');b.setAttribute('aria-label',voiceOn?'Silenciar la voz':'Activar la voz');}if(voiceOn)anunciarActual();else if('speechSynthesis'in window)speechSynthesis.cancel();}
-function pHead(right){return `<div class="phead"><button class="x" onclick="pClose()">✕</button><div class="pbar"><i style="width:${Math.round(RP.i/RP.steps.length*100)}%"></i></div><button class="vz" id="vozBtn" onclick="toggleVoz()" title="Voz" aria-label="${voiceOn?'Silenciar la voz':'Activar la voz'}">${ico(voiceOn?'volume-2':'volume-x')}</button><span class="pstep">${right}</span></div>`;}
+function pHead(right){return `<div class="phead"><button class="x" onclick="pClose()" aria-label="Salir de la rutina">✕</button><div class="pbar"><i style="width:${Math.round(RP.i/RP.steps.length*100)}%"></i></div><button class="vz" id="vozBtn" onclick="toggleVoz()" title="Voz" aria-label="${voiceOn?'Silenciar la voz':'Activar la voz'}">${ico(voiceOn?'volume-2':'volume-x')}</button><span class="pstep">${right}</span></div>`;}
 
 /* Busca un ejercicio disponible que sustituya a `ej`: misma categoría, no excluido,
    y priorizando el que más músculos comparta con el original. */
@@ -1974,6 +1987,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 function arrancarPlayer(){
+  const ab=document.activeElement;RP.abridor=ab&&ab!==document.body?{el:ab,clave:ab.getAttribute('onclick')}:null;
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}
   document.getElementById('player').classList.add('on');
   pedirWakeLock();
@@ -1983,9 +1997,11 @@ function arrancarPlayer(){
 function irAPaso(i){
   clearInterval(RP.timer);RP.timer=null;
   RP.i=i;RP.paused=false;RP.phase='intro';RP.t=RP.steps[i].d;
-  pRenderIntro();
+  pRenderIntro();enfocarPlayer();
   guardarSesion();
   anunciarActual();
+  const st=RP.steps[i], fase=inicioDeFase()?FASES[st.fase]+'. ':'';
+  avisar(`${fase}Ejercicio ${i+1} de ${RP.steps.length}: ${st.ej.nombre}. ${paraOir(dosisPaso(st))}.`);
 }
 /* Vuelve al ejercicio anterior (por si te has saltado algo o quieres repetirlo). */
 function pAnterior(){ if(RP.i>0) irAPaso(RP.i-1); }
@@ -1996,31 +2012,33 @@ function pStart(){
   const lados=ladosDe(st.ej);
   if(esTiempo(st.ej)){RP.lado=0;RP.t=st.d;RP.timer=setInterval(pTick,1000);}
   else{RP.serie=1;RP.seriesTotal=seriesPaso(st);}
-  pRenderRun();
+  pRenderRun();enfocarPlayer();
   guardarSesion();
   hablar('Empieza. '+st.ej.nombre+(lados?'. '+lados[0]:''));
+  avisar('En marcha. '+(esTiempo(st.ej)?(lados?lados[0]+'. ':'')+'Tiempo: '+segundosTxt(RP.t)+'.':(RP.seriesTotal>1?'Serie 1 de '+RP.seriesTotal+'. ':'')+paraOir(repsPaso(st))+'.'));
 }
 /* Completa una serie del ejercicio de repeticiones; al terminar la última, pasa al siguiente. */
 function serieHecha(){
   beep();
   if(RP.serie>=RP.seriesTotal){pDone(true);return;}
   RP.serie++;
-  pRenderRun();guardarSesion();
+  pRenderRun();enfocarPlayer();guardarSesion();
   hablar(RP.serie>=RP.seriesTotal?'Última serie':'Serie '+RP.serie+' de '+RP.seriesTotal);
+  avisar((RP.serie>=RP.seriesTotal?'Última serie: ':'Serie ')+RP.serie+' de '+RP.seriesTotal+'.');
 }
 /* En ejercicios de tiempo por lados, cambia de lado; si era el último, pasa al siguiente ejercicio. */
 function avanzarTiempo(){
   const ej=RP.steps[RP.i].ej, lados=ladosDe(ej);
   if(lados && RP.lado<lados.length-1){
-    RP.lado++;RP.t=RP.steps[RP.i].d;RP.paused=false;beep();pRenderRun();guardarSesion();
-    hablar(lados[RP.lado]);
+    RP.lado++;RP.t=RP.steps[RP.i].d;RP.paused=false;beep();pRenderRun();enfocarPlayer();guardarSesion();
+    hablar(lados[RP.lado]);avisar(lados[RP.lado]+'. Tiempo: '+segundosTxt(RP.t)+'.');
   } else {
     // Al terminar un ejercicio de aguante, guardamos los segundos (récord personal).
     if(mideMarca(ej)){const r=addMarca(ej.id,RP.mv||objetivoMarca(ej));if(r)toast(r.esRecord?('¡Nuevo récord: '+r.v+' s!'):('Marca guardada: '+r.v+' s'));}
     pDone(true);
   }
 }
-function pTick(){if(RP.paused||RP.phase!=='run')return;RP.t--;if(RP.t<=0){avanzarTiempo();return;}pTime();if(RP.t<=3)hablar(String(RP.t));guardarSesion();}
+function pTick(){if(RP.paused||RP.phase!=='run')return;RP.t--;if(RP.t<=0){avanzarTiempo();return;}pTime();if(RP.t<=3)hablar(String(RP.t));if(RP.t===10&&RP.steps[RP.i].d>=20)avisar('Quedan 10 segundos.');guardarSesion();}
 function pTime(){const el=document.getElementById('pTime');if(el)el.textContent=fmt(Math.max(0,RP.t));}
 /* Termina el ejercicio actual (markDone=true lo registra) y pasa al siguiente. */
 function pDone(markDone){
@@ -2031,7 +2049,7 @@ function pDone(markDone){
   if(RP.i+1>=RP.steps.length){pFinish();return;}
   irAPaso(RP.i+1);
 }
-function pPause(){RP.paused=!RP.paused;pRenderRun();guardarSesion();}
+function pPause(){const k=claveFoco();RP.paused=!RP.paused;pRenderRun();enfocarPlayer(k);guardarSesion();avisar(RP.paused?'En pausa. Quedan '+segundosTxt(RP.t)+'.':'Seguimos.');}
 /* --- Registro de marca al terminar un ejercicio de repeticiones (opcional) --- */
 /* Bloque con el récord y un contador prerrellenado a lo último que hiciste. */
 function mStepper(ej){
@@ -2051,7 +2069,7 @@ function mStepper(ej){
     ${tiempo?'':'<button type="button" class="msin" onclick="finalizarReps(true)">seguir sin apuntar</button>'}
   </div>`;
 }
-function mAdj(d){RP.mv=Math.max(0,(RP.mv||0)+d*(RP.mstep||1));const el=document.getElementById('mVal');if(el)el.textContent=RP.mv;}
+function mAdj(d){RP.mv=Math.max(0,(RP.mv||0)+d*(RP.mstep||1));const el=document.getElementById('mVal');if(el)el.textContent=RP.mv;const ej=RP.steps[RP.i].ej,u=unidadMarca(ej);avisar(RP.mv+' '+(u==='s'?'segundos':u==='rep'?'repeticiones':u));}
 /* Guarda la marca mostrada (salvo que se pida saltarla) y pasa al siguiente ejercicio. */
 function finalizarReps(saltar){
   if(!saltar){
@@ -2145,6 +2163,8 @@ function pFinish(){
     ${btnSalud}
     <button class="bp" onclick="pClose();go('progreso')">Ver mi progreso</button>
     <div class="prow"><button onclick="pClose()">Cerrar</button></div></div>`;
+  avisar(`Sesión completada. Has realizado ${done.length} ejercicio${done.length!==1?'s':''}, unos ${minutos} minutos. ¡Buen trabajo!`);
+  const fb=el.querySelector('.valbtns button')||el.querySelector('.bp');if(fb)fb.focus({preventScroll:true});
 }
 /* ---- "¿Cómo te ha resultado?" al terminar una rutina ---- */
 let valoraAntes=null;
@@ -2229,7 +2249,14 @@ function reiniciarNiveles(){
 }
 function deshacerReinicio(){if(nivelesAntes!=null)localStorage.setItem(KEY_NIVELES,nivelesAntes);nivelesAntes=null;pintarRutinas();pintarProgresion('Niveles recuperados.');}
 
-function pClose(){clearInterval(RP.timer);soltarWakeLock();borrarSesion();document.getElementById('player').classList.remove('on');pintarRutinas();pintarGrid();}
+function pClose(){clearInterval(RP.timer);soltarWakeLock();borrarSesion();document.getElementById('player').classList.remove('on');document.getElementById('pAviso').textContent='';pintarRutinas();pintarGrid();devolverFoco(RP.abridor);}
+/* Al cerrar, el foco vuelve al botón que abrió el reproductor (o a su equivalente, si la pantalla se ha repintado). */
+function devolverFoco(ab){
+  let el=ab&&ab.el&&ab.el.isConnected?ab.el:null;
+  if(!el&&ab&&ab.clave)el=[...document.querySelectorAll('.pantalla.activa [onclick]')].find(x=>x.getAttribute('onclick')===ab.clave);
+  if(!el)el=document.querySelector('nav.tab button.on');
+  if(el)el.focus({preventScroll:true});
+}
 
 /* ==================== NAV ==================== */
 function mostrar(p){document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));document.getElementById('p-'+p).classList.add('activa');window.scrollTo(0,0);}
@@ -2353,7 +2380,6 @@ function resumenDatos(d){
 function datosActuales(){const d={};clavesCopia().forEach(k=>d[k]=localStorage.getItem(k));return d;}
 function txtEjDias(r){return r.ej?`${r.ej} ${r.ej===1?'ejercicio hecho':'ejercicios hechos'} en ${r.dias} ${r.dias===1?'día':'días'}`:'Sin ejercicios registrados';}
 function listaY(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
-function esIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function instalada(){return navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);}
 function pintarCopia(){
   const box=document.getElementById('copiaBox'); if(!box)return;
