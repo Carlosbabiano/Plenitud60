@@ -71,6 +71,20 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**42. Pendientes desde el primer día, accesibilidad y resumen de la semana**
+- **Fallo arreglado:** a quien estrenaba la app le salían como «pendientes» las rutinas de los días anteriores de esa
+  semana. Ahora `pendientesSemana()` ignora los días anteriores a `inicioUso()` (`plenitud60_inicio`: fecha del primer
+  registro o del primer uso).
+- **Accesibilidad:** etiquetas asociadas (`for`/`id`) en altura, peso, hora del recordatorio, peso de hoy y campos del
+  grupo; los chips de molestias y equipo son `role="group"` con su título. Altura (100–230 cm) y peso (30–250 kg) se
+  validan al salir del campo con el error debajo (detecta «1,68» y pide centímetros); no se guarda con errores.
+  Contraste AA: etiquetas Fuerza/Flexibilidad de los ejercicios y del historial usan `--*-ink`, y las letras del plan
+  semanal van sobre `--bg` con borde. Los avisos flotantes (`toast`) se anuncian también por `#pAviso`.
+- **Resumen de la semana** (`#resumenSemana`, de lunes a miércoles en Rutinas): días activos, ejercicios, minutos
+  apuntados y los 4 objetivos OMS con icono y texto (no solo color), más un mensaje según la semana anterior. La X lo
+  cierra hasta la semana siguiente (`plenitud60_resumen_visto`). No sale si se empezó a usar la app después de ese
+  lunes. Mientras se ve, no se muestra a la vez el recordatorio de copia.
+
 **41. Actividad fuera de la app, confirmaciones propias y limpieza**
 - **Apuntar actividad** (botón en Progreso y enlace bajo el plan semanal en Rutinas): caminar, bici, nadar, bailar
   (cardio), jardín o tareas de fuerza (fuerza), yoga o pilates (flexibilidad), taichí (equilibrio) u otra (cardio), con
@@ -757,6 +771,8 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_tema` | Apariencia elegida: "claro" u "oscuro" (si no existe, sigue el modo del móvil). |
 | `plenitud60_copia` | Fecha de la última copia de seguridad guardada (o de la copia recuperada). |
 | `plenitud60_copia_aviso` | Hasta cuándo está pospuesto el recordatorio de copia. |
+| `plenitud60_inicio` | Primer día de uso (AAAA-MM-DD); antes de él no hay rutinas «pendientes». |
+| `plenitud60_resumen_visto` | Lunes de la semana cuyo resumen se cerró. |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |
