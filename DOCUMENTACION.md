@@ -50,7 +50,7 @@ Se actualiza en cada cambio.
 2. **Ejercicios** — catálogo de ejercicios por categoría (Fuerza, Cardio, Equilibrio,
    Flexibilidad) con su ficha de detalle.
 3. **Progreso** — sesiones, racha, objetivos OMS, ranking de constancia del grupo,
-   logros, marcas, peso e historial.
+   test de forma física, logros, marcas, peso e historial.
 4. **Nutrición** — guía de dieta mediterránea (con notas para vegetarianos), tabla de frecuencias, día tipo y calculadora de proteína/IMC.
 5. **Perfil** — altura, peso, molestias/condiciones y recordatorios en el calendario.
 
@@ -70,6 +70,20 @@ Se actualiza en cada cambio.
 ## Registro de cambios
 
 ### 2026-12-08
+
+**44. Test de forma física**
+- Nuevo apartado en Progreso, **«Test de forma física»**, con cuatro pruebas del *Senior Fitness Test* (Rikli y Jones, 2013):
+  levantarse de la silla 30 s, flexión de brazo 30 s, levantarse-caminar-volver (2,4 m, cronómetro) y marcha en el sitio 2 min.
+- Pantalla propia (`p-test`) guiada: intro con aviso de seguridad, edad y sexo opcionales (se guardan en el perfil),
+  y una pantalla por prueba con material, pasos, cuenta atrás o cronómetro (pitidos, voz si está activada, avisos para
+  lector de pantalla, pantalla siempre encendida), campo del resultado validado al salir y «Saltar esta prueba».
+  Avisa «con cuidado» si el perfil tiene una condición que afecta a la prueba. Salir a medias pide confirmación.
+- Resultados comparados con lo habitual a tu edad y sexo (percentiles 25–75, `TEST_REF`): «Margen para mejorar»,
+  «En lo habitual» o «Por encima de lo habitual», con icono y texto. Muestra el cambio frente al test anterior.
+- El test se guarda en `plenitud60_test` (entra en la copia de seguridad) y se apunta en el historial como 15 min de fuerza.
+  Se puede borrar el último con confirmación. En Inicio aparece un aviso si han pasado más de 6 semanas (se pospone 7 días).
+- Perfil: nuevos campos opcionales **Edad** y **Sexo**. `guardarPerfil()` ya no pierde claves que no estén en el formulario.
+- Iconos nuevos: `i-gauge`, `i-timer`, `i-footprints` (Lucide 0.468.0).
 
 **43. Nutrición: de vegetariana a dieta mediterránea**
 - La sección pasa de una guía vegetariana a la **dieta mediterránea**, más fácil de seguir. Nueva introducción (aceite de oliva
@@ -771,7 +785,7 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | Clave | Contenido |
 |-------|-----------|
 | `plenitud60_historial` | Ejercicios realizados (con fecha). Incluye la actividad apuntada a mano (`libre:true`, `min`). |
-| `plenitud60_perfil` | Altura, peso, condiciones y equipo disponible. |
+| `plenitud60_perfil` | Altura, peso, edad, sexo, condiciones y equipo disponible. |
 | `plenitud60_plan` | Rutina asignada a cada día de la semana. |
 | `plenitud60_recuperados` | Días de esta semana ya recuperados. |
 | `plenitud60_sesion` | Sesión de ejercicio en curso (para reanudar si se cierra la app). |
@@ -785,6 +799,8 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 | `plenitud60_copia_aviso` | Hasta cuándo está pospuesto el recordatorio de copia. |
 | `plenitud60_inicio` | Primer día de uso (AAAA-MM-DD); antes de él no hay rutinas «pendientes». |
 | `plenitud60_resumen_visto` | Lunes de la semana cuyo resumen se cerró. |
+| `plenitud60_test` | Tests de forma física: `[{fecha,edad,sexo,r:{silla,brazo,tug,marcha}}]`. |
+| `plenitud60_test_aviso` | Hasta cuándo está pospuesto el aviso de repetir el test (ms). |
 | `plenitud60_voz` | Si la voz que anuncia los ejercicios está activada. |
 | `plenitud60_grupo` | Grupo del ranking: token secreto, clave personal, código, nombre del grupo, nombre y avatar. |
 | `plenitud60_cola_dias` | Fechas (AAAA-MM-DD) pendientes de subir al grupo (se vacía al sincronizar). |
