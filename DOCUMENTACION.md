@@ -71,6 +71,22 @@ Se actualiza en cada cambio.
 
 ### 2026-12-08
 
+**41. Actividad fuera de la app, confirmaciones propias y limpieza**
+- **Apuntar actividad** (botón en Progreso y enlace bajo el plan semanal en Rutinas): caminar, bici, nadar, bailar
+  (cardio), jardín o tareas de fuerza (fuerza), yoga o pilates (flexibilidad), taichí (equilibrio) u otra (cardio), con
+  minutos (5–300, validado al salir del campo) y hoy/ayer. Se guarda en `plenitud60_historial` como
+  `{id:'libre-…', nombre, cat, fecha, libre:true, min}`, así cuenta para objetivos, días seguidos, gráfica y logros.
+  **No cuenta para el ranking del grupo** (solo rutinas hechas en la app) **ni marca como hecho el día del plan**
+  (`diaHecho` ignora `libre`). El objetivo de cardio muestra los minutos apuntados en la semana. En «Actividad
+  reciente» cada una lleva «Quitar» con deshacer.
+- **Confirmaciones propias** con `<dialog>` (`confirmar({titulo,texto,si,no,peligro})` → Promise; foco atrapado, Esc
+  cancela; en acciones peligrosas el foco empieza en Cancelar). Sustituyen a `confirm()`/`alert()` en: borrar el
+  historial (ahora además con **deshacer**), descartar la sesión sin terminar, salir del grupo y la rutina sin
+  ejercicios disponibles (con botón «Revisar mi perfil»).
+- **Limpieza:** fuera las figuras SVG antiguas (`_figuraVieja`, `figuraHumana`, `POSES`, `drawBody`, la constante
+  `C`, la animación `.anim` y las propiedades `fig`/`anim` de los ejercicios): −25 KB. Si un ejercicio nuevo no
+  tuviera foto, `visual()` muestra el icono de su categoría (`.sinfoto`).
+
 **40. Reproductor accesible con lector de pantalla**
 - Región viva `#pAviso` (oculta a la vista, fuera de `#player` porque este se repinta entero) con `avisar(txt)`.
   Anuncia: cada ejercicio («Calentamiento. Ejercicio 1 de 11: Marcha en el sitio. 2 minutos.»), el arranque
@@ -728,7 +744,7 @@ o cinco cuentan igual). No se comparan cargas ni repeticiones («cada uno con su
 
 | Clave | Contenido |
 |-------|-----------|
-| `plenitud60_historial` | Ejercicios realizados (con fecha). |
+| `plenitud60_historial` | Ejercicios realizados (con fecha). Incluye la actividad apuntada a mano (`libre:true`, `min`). |
 | `plenitud60_perfil` | Altura, peso, condiciones y equipo disponible. |
 | `plenitud60_plan` | Rutina asignada a cada día de la semana. |
 | `plenitud60_recuperados` | Días de esta semana ya recuperados. |
