@@ -1018,7 +1018,14 @@ const MUSCULOS_EJ={
   hombros:['hombros','trapecio'],
   isquios:['isquiotibiales'],
   pantorrilla:['gemelos'],
-  tronco:['oblicuos','abdominales']
+  tronco:['oblicuos','abdominales'],
+  abduccion:['gluteos','abdominales'],
+  extrodilla:['cuadriceps'],
+  atras:['gluteos','isquiotibiales','gemelos','abdominales'],
+  lado:['gluteos','cuadriceps','abdominales'],
+  sobretalones:['tibial','abdominales'],
+  balanceo:['gluteos','gemelos','abdominales'],
+  ocho:['gluteos','cuadriceps','gemelos']
 };
 
 /* ==================== DATOS ==================== */
@@ -1083,6 +1090,12 @@ const EJERCICIOS=[
   {id:'halo',cat:'fuerza',nombre:'Halo con pesa rusa',dosis:'2 series · 8 círculos por lado',tiempo:40,contra:['hombro'],
     pasos:['De pie o sentado, sujeta la pesa boca abajo por los cuernos, delante de la cara.','Rodea la cabeza con la pesa despacio, pegada a ella, pasando por detrás de la nuca.','Vuelve al frente completando el círculo. Hombros relajados y tronco quieto.','Haz los círculos en un sentido y luego en el otro.'],
     tip:'Movilidad y fuerza de hombros a la vez. Usa la pesa más ligera que tengas.'},
+  {id:'abduccion',cat:'fuerza',nombre:'Abducción de cadera de pie',dosis:'2 series · 10 por pierna',tiempo:45,contra:['cadera'],
+    pasos:['De pie detrás de una silla, con las manos en el respaldo.','Con el cuerpo recto, separa una pierna hacia el lado, con la punta del pie mirando al frente.','Sube solo hasta donde puedas sin inclinar el tronco y baja despacio.','Haz las repeticiones y cambia de pierna.'],
+    tip:'Fortalece el glúteo lateral, que te sostiene al caminar y al subir escaleras.'},
+  {id:'extrodilla',cat:'fuerza',nombre:'Extensión de rodilla sentado',dosis:'2 series · 10 por pierna',tiempo:45,contra:[],
+    pasos:['Siéntate al fondo de una silla firme, con la espalda apoyada.','Estira una pierna despacio hasta dejarla recta, con la punta del pie hacia arriba.','Aguanta 2 segundos arriba y bájala despacio.','Haz las repeticiones y cambia de pierna. Más adelante puedes ponerte una tobillera con peso.'],
+    tip:'Fortalece el cuádriceps sin cargar la rodilla: buena alternativa a las sentadillas.'},
   {id:'caminar',cat:'cardio',nombre:'Caminar a paso ligero',dosis:'20–40 min',tiempo:300,contra:[],
     pasos:['Camina a un ritmo con el que puedas hablar pero no cantar.','Braza de forma natural y mira al frente.','Empieza y termina un par de minutos más suave.','Busca terreno llano y calzado cómodo.'],
     tip:'La actividad estrella para el corazón. Suma hacia 150 min/semana.'},
@@ -1107,6 +1120,21 @@ const EJERCICIOS=[
   {id:'puntillas',cat:'equilibrio',nombre:'Caminar de puntillas',dosis:'2 series · 10 pasos',tiempo:40,contra:['equilibrio'],
     pasos:['De pie, sube sobre las puntas de los pies.','Camina unos pasos manteniéndote elevado.','Ve despacio, con un apoyo cerca.','Alterna con caminar sobre los talones.'],
     tip:'Fortalece tobillos y entrena el control postural.'},
+  {id:'atras',cat:'equilibrio',nombre:'Caminar hacia atrás',dosis:'2 series · 10 pasos',tiempo:40,contra:['equilibrio'],
+    pasos:['Ponte de pie junto a una encimera larga o una pared, con una mano apoyada.','Camina hacia atrás 10 pasos, apoyando primero la punta y luego el talón.','Mantén la espalda recta y mira al frente, no a los pies.','Date la vuelta y repite. Cuando lo hagas con soltura, apóyate menos.'],
+    tip:'Entrena las reacciones que te evitan una caída al retroceder.'},
+  {id:'lado',cat:'equilibrio',nombre:'Caminar de lado',dosis:'2 series · 10 pasos por lado',tiempo:40,contra:['equilibrio'],
+    pasos:['De pie, de cara a una encimera o una pared, con las manos apoyadas si lo necesitas.','Da un paso largo hacia la derecha y junta el otro pie.','Da 10 pasos así, con las rodillas un poco flexionadas y la espalda recta.','Vuelve hacia la izquierda de la misma forma.'],
+    tip:'Fortalece la cadera por los lados, clave para no perder el equilibrio.'},
+  {id:'sobretalones',cat:'equilibrio',nombre:'Caminar sobre los talones',dosis:'2 series · 10 pasos',tiempo:40,contra:['equilibrio'],
+    pasos:['Ponte junto a una pared o una encimera para apoyarte si hace falta.','Levanta las puntas de los pies y apóyate solo en los talones.','Camina 10 pasos así, despacio y mirando al frente.','Baja las puntas, descansa y repite.'],
+    tip:'Fortalece las espinillas: levantarás mejor el pie y tropezarás menos.'},
+  {id:'balanceo',cat:'equilibrio',nombre:'Pasar el peso de un pie al otro',dosis:'2 series · 10 balanceos',tiempo:40,contra:[],
+    pasos:['De pie, con los pies separados al ancho de las caderas, cerca de una encimera.','Pasa el peso despacio al pie derecho hasta que el izquierdo quede ligero, sin levantarlo.','Vuelve al centro y pásalo al izquierdo.','Después hazlo adelante y atrás: hacia las puntas y hacia los talones, sin mover los pies.'],
+    tip:'La base del equilibrio: aprender a controlar tu centro de gravedad.'},
+  {id:'ocho',cat:'equilibrio',nombre:'Caminar en ocho',dosis:'2 series · 3 ochos',tiempo:60,contra:['equilibrio'],
+    pasos:['Pon dos sillas u objetos en el suelo, separados unos 2 metros.','Camina a paso normal rodeándolos, dibujando un ocho.','En las curvas, gira despacio con pasos cortos, mirando hacia donde vas.','Haz 3 ochos, descansa y repite en el otro sentido.'],
+    tip:'Entrena los giros, uno de los momentos con más riesgo de tropiezo.'},
   {id:'cuello',cat:'flexibilidad',nombre:'Estiramiento de cuello',dosis:'30 s por lado',tiempo:30,contra:[],
     pasos:['Sentado, espalda recta y hombros relajados.','Inclina la cabeza despacio hacia un hombro.','Nota un estiramiento suave en el lado del cuello.','Vuelve al centro y cambia de lado. No fuerces.'],
     tip:'Alivia la tensión de cuello y hombros.'},
@@ -1147,7 +1175,14 @@ const REPS_INFO={
   silla:{series:2,reps:'10 repeticiones'},
   puntillas:{series:2,reps:'10 pasos'},
   hombros:{series:1,reps:'10 círculos'},
-  tronco:{series:1,reps:'8 por lado'}
+  tronco:{series:1,reps:'8 por lado'},
+  abduccion:{series:2,reps:'10 por pierna'},
+  extrodilla:{series:2,reps:'10 por pierna'},
+  atras:{series:2,reps:'10 pasos'},
+  lado:{series:2,reps:'10 pasos por lado'},
+  sobretalones:{series:2,reps:'10 pasos'},
+  balanceo:{series:2,reps:'10 balanceos'},
+  ocho:{series:2,reps:'3 ochos'}
 };
 function seriesDe(ej){return (REPS_INFO[ej.id]&&REPS_INFO[ej.id].series)||1;}
 function repsDe(ej){return (REPS_INFO[ej.id]&&REPS_INFO[ej.id].reps)||ej.dosis;}
@@ -1197,6 +1232,8 @@ function unidadMarca(ej){
   const s=(REPS_INFO[ej.id]&&REPS_INFO[ej.id].reps)||'';
   if(/paso/i.test(s))return'pasos';
   if(/c[íi]rculo/i.test(s))return'círculos';
+  if(/ocho/i.test(s))return'ochos';
+  if(/balanceo/i.test(s))return'balanceos';
   return'rep';
 }
 /* Incremento del contador al pulsar +/−: de 5 en 5 los segundos, de 1 en 1 las rep. */
@@ -1235,7 +1272,7 @@ const ROUTINES=[
   {id:'cardio',icono:'heart-pulse',bg:'var(--cardio-l)',nombre:'Corazón activo',desc:'Cardio moderado para el corazón',
     pasos:[{id:'escaleras',d:90},{id:'marcha',d:120,nota:'A paso vivo: que puedas hablar, pero no cantar.'},{id:'talones',d:40},{id:'marcha',d:120,nota:'A paso vivo: que puedas hablar, pero no cantar.'}]},
   {id:'equilibrio',icono:'person-standing',bg:'var(--equil-l)',nombre:'Equilibrio y estabilidad',desc:'Prevención de caídas',
-    pasos:[{id:'unapierna',d:40},{id:'tandem',d:40},{id:'silla',d:45},{id:'puntillas',d:40},{id:'talones',d:40},{id:'unapierna',d:40}]},
+    pasos:[{id:'unapierna',d:40},{id:'tandem',d:40},{id:'lado',d:40},{id:'silla',d:45},{id:'puntillas',d:40},{id:'atras',d:40}]},
   {id:'movilidad',icono:'rotate-3d',bg:'var(--flex-l)',nombre:'Movilidad y estiramientos',desc:'Suelta el cuerpo, gana flexibilidad',
     cal:[{id:'marcha',d:120,nota:'Unos minutos de marcha suave para entrar en calor antes de estirar.'}],vc:false,
     pasos:[{id:'cuello',d:30},{id:'hombros',d:40},{id:'tronco',d:40},{id:'isquios',d:30},{id:'pantorrilla',d:30}]},
@@ -1498,8 +1535,8 @@ function volverDeDetalle(){
    qué hay que tener a mano y el botón para empezar. */
 let fichaRutinaId=null, fichaScroll=0;
 /* Lo que hace falta tener a mano además del equipo del perfil (EQUIPO_EJ). */
-const NECESITA_EJ={silla:['silla'],isquios:['silla'],talones:['apoyo'],unapierna:['apoyo'],pared:['pared'],pantorrilla:['pared'],tandem:['pared'],escaleras:['escalera']};
-const NECESITA_NOMBRE={silla:'Una silla firme, sin ruedas',apoyo:'Una silla o encimera donde apoyarte',pared:'Una pared libre',escalera:'Un tramo de escaleras con barandilla',pesas:'Pesas o botellas de agua llenas',banda:'Una banda elástica (o botellas de agua)',bici:'Una bicicleta',kettlebell:'Una pesa rusa (kettlebell) ligera'};
+const NECESITA_EJ={silla:['silla'],isquios:['silla'],talones:['apoyo'],unapierna:['apoyo'],pared:['pared'],pantorrilla:['pared'],tandem:['pared'],escaleras:['escalera'],abduccion:['silla'],extrodilla:['silla'],atras:['apoyo'],lado:['apoyo'],sobretalones:['pared'],balanceo:['apoyo'],ocho:['objetos']};
+const NECESITA_NOMBRE={silla:'Una silla firme, sin ruedas',apoyo:'Una silla o encimera donde apoyarte',pared:'Una pared libre',escalera:'Un tramo de escaleras con barandilla',objetos:'Dos sillas u objetos que rodear, a unos 2 metros',pesas:'Pesas o botellas de agua llenas',banda:'Una banda elástica (o botellas de agua)',bici:'Una bicicleta',kettlebell:'Una pesa rusa (kettlebell) ligera'};
 function materialDe(steps){
   const s=new Set();
   steps.forEach(st=>{(NECESITA_EJ[st.ej.id]||[]).forEach(k=>s.add(k));const eq=EQUIPO_EJ[st.ej.id];if(eq)s.add(eq[0]);});
@@ -2058,7 +2095,11 @@ function pHead(right){return `<div class="phead"><button class="x" onclick="pClo
 
 /* Busca un ejercicio disponible que sustituya a `ej`: misma categoría, no excluido,
    y priorizando el que más músculos comparta con el original. */
+/* Sustituto preferido si está disponible; si no, el de la misma categoría con más músculos en común. */
+const SUST_PREF={sentadilla:['extrodilla'],zancada:['extrodilla'],goblet:['extrodilla']};
 function buscarSustituto(ej,excluidos){
+  const pref=(SUST_PREF[ej.id]||[]).map(id=>EJERCICIOS.find(e=>e.id===id)).find(c=>c&&!excluidos.has(c.id)&&!noDisponible(c));
+  if(pref)return pref;
   const musOrig=new Set(MUSCULOS_EJ[ej.id]||[]);
   const solape=c=>{const m=MUSCULOS_EJ[c.id]||[];return m.filter(x=>musOrig.has(x)).length;};
   const cands=EJERCICIOS.filter(c=>c.cat===ej.cat && !excluidos.has(c.id) && !noDisponible(c));
