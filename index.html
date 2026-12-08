@@ -137,8 +137,8 @@
   .ex .h3{margin:0;font-size:var(--fs-base);font-weight:650;line-height:1.25;}
   .ex .meta{margin-top:3px;font-size:var(--fs-xs);color:var(--muted);}
   .ex .caution{margin-top:5px;font-size:var(--fs-xs);color:var(--cardio);font-weight:650;display:flex;gap:4px;align-items:center;}
-  .tag.fuerza{background:var(--fuerza-l);color:var(--fuerza);} .tag.cardio{background:var(--cardio-l);color:var(--cardio);}
-  .tag.equilibrio{background:var(--equil-l);color:var(--equil);} .tag.flexibilidad{background:var(--flex-l);color:var(--flex);}
+  .tag.fuerza{background:var(--fuerza-l);color:var(--fuerza-ink);} .tag.cardio{background:var(--cardio-l);color:var(--cardio);}
+  .tag.equilibrio{background:var(--equil-l);color:var(--equil);} .tag.flexibilidad{background:var(--flex-l);color:var(--flex-ink);}
   .thumb.fuerza{background:var(--fuerza-l);} .thumb.cardio{background:var(--cardio-l);}
   .thumb.equilibrio{background:var(--equil-l);} .thumb.flexibilidad{background:var(--flex-l);}
 
@@ -253,6 +253,27 @@
   .off-conf .fila{display:flex;gap:8px;margin-top:8px;}
   .off-conf .fila .btn{margin-top:0;padding:12px;}
   .btn.peligro{background:var(--cardio);}
+  .field .err{color:var(--danger);font-size:var(--fs-sm);margin-top:6px;}
+  .field .err:empty{display:none;}
+  .field input[aria-invalid=true]{border-color:var(--danger);}
+  .lbl-g{display:block;font-weight:650;font-size:var(--fs-sm);margin-bottom:6px;}
+  /* Resumen de la semana pasada (lunes a miércoles, en Rutinas) */
+  .resumen{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow-sm);}
+  .resumen .rs-top{display:flex;align-items:flex-start;gap:8px;}
+  .resumen h2{font-size:var(--fs-base);margin:0;flex:1;line-height:1.35;}
+  .resumen h2 small{display:block;font-weight:500;font-size:var(--fs-sm);color:var(--muted);}
+  .resumen .cerrar{background:none;border:none;color:var(--muted);width:44px;height:44px;margin:-10px -10px 0 0;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .resumen .cerrar .ico{width:20px;height:20px;}
+  .rs-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+  .rs-cifras div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center;}
+  .rs-cifras b{display:block;font-size:var(--fs-xl);color:var(--primary-d);line-height:1.1;}
+  .rs-cifras span{font-size:var(--fs-xs);color:var(--muted);}
+  .rs-obj{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;}
+  .rs-obj li{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);}
+  .rs-obj li .ico{width:18px;height:18px;flex:0 0 auto;}
+  .rs-obj li.ok .ico{color:var(--primary);}
+  .rs-obj li.no{color:var(--muted);}
+  .resumen p{margin:0;font-size:var(--fs-sm);color:var(--ink);}
   /* Diálogos propios (confirmar y apuntar actividad) */
   .dlg{border:none;border-radius:20px;background:var(--card);color:var(--ink);padding:24px 20px 20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:var(--shadow);}
   .dlg::backdrop{background:rgba(0,0,0,.5);}
@@ -355,7 +376,7 @@
   .hoy .hoy-ver{background:none;border:none;color:var(--on-brand);font:inherit;font-size:var(--fs-base);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:12px 4px 2px;cursor:pointer;display:block;margin:0 auto;}
   .pdia{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px;box-shadow:var(--shadow-sm);cursor:pointer;}
   .pdia.hoy-row{border-color:var(--primary);background:var(--primary-l);}
-  .pdia-badge{width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:var(--fs-sm);flex:0 0 auto;}
+  .pdia-badge{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:var(--fs-sm);flex:0 0 auto;}
   .pdia-badge.on{background:var(--primary);color:var(--on-primary);}
   .pdia-info{flex:1;min-width:0;}
   .pdia-dia{font-size:var(--fs-xs);color:var(--muted);font-weight:600;}
@@ -604,7 +625,7 @@
 </head>
 <body>
 <!-- Iconos: Lucide (https://lucide.dev), licencia ISC -->
-<svg id="iconos" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-bean" viewBox="0 0 24 24"><path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/></symbol><symbol id="i-biceps-flexed" viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-leafy-green" viewBox="0 0 24 24"><path d="M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.2 18.1 3.926 19.743 3.014 20.732 2 22"/><path d="M2 22 17 7"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 4V2"/><path d="M5 10v4a7.004 7.004 0 0 0 5.277 6.787c.412.104.802.292 1.102.592L12 22l.621-.621c.3-.3.69-.488 1.102-.592A7.003 7.003 0 0 0 19 14v-4"/><path d="M12 4C8 4 4.5 6 4 8c-.243.97-.919 1.952-2 3 1.31-.082 1.972-.29 3-1 .54.92.982 1.356 2 2 1.452-.647 1.954-1.098 2.5-2 .595.995 1.151 1.427 2.5 2 1.31-.621 1.862-1.058 2.5-2 .629.977 1.162 1.423 2.5 2 1.209-.548 1.68-.967 2-2 1.032.916 1.683 1.157 3 1-1.297-1.036-1.758-2.03-2-3-.5-2-4-4-8-4Z"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol></svg>
+<svg id="iconos" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-backpack" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-bean" viewBox="0 0 24 24"><path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/></symbol><symbol id="i-biceps-flexed" viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-leafy-green" viewBox="0 0 24 24"><path d="M2 22c1.25-.987 2.27-1.975 3.9-2.2a5.56 5.56 0 0 1 3.8 1.5 4 4 0 0 0 6.187-2.353 3.5 3.5 0 0 0 3.69-5.116A3.5 3.5 0 0 0 20.95 8 3.5 3.5 0 1 0 16 3.05a3.5 3.5 0 0 0-5.831 1.373 3.5 3.5 0 0 0-5.116 3.69 4 4 0 0 0-2.348 6.155C3.499 15.42 4.409 16.712 4.2 18.1 3.926 19.743 3.014 20.732 2 22"/><path d="M2 22 17 7"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 4V2"/><path d="M5 10v4a7.004 7.004 0 0 0 5.277 6.787c.412.104.802.292 1.102.592L12 22l.621-.621c.3-.3.69-.488 1.102-.592A7.003 7.003 0 0 0 19 14v-4"/><path d="M12 4C8 4 4.5 6 4 8c-.243.97-.919 1.952-2 3 1.31-.082 1.972-.29 3-1 .54.92.982 1.356 2 2 1.452-.647 1.954-1.098 2.5-2 .595.995 1.151 1.427 2.5 2 1.31-.621 1.862-1.058 2.5-2 .629.977 1.162 1.423 2.5 2 1.209-.548 1.68-.967 2-2 1.032.916 1.683 1.157 3 1-1.297-1.036-1.758-2.03-2-3-.5-2-4-4-8-4Z"/></symbol><symbol id="i-party-popper" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol><symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol></svg>
 
 <header>
   <div class="wrap">
@@ -623,6 +644,7 @@
   <div class="wrap">
     <p class="saludo" id="saludo">Fuerza, corazón, equilibrio y movilidad.</p>
     <div id="reanudarCard"></div>
+    <div id="resumenSemana"></div>
     <div id="avisoPerfil"></div>
     <div id="hoyCard"></div>
     <div id="pendientesCard"></div>
@@ -721,16 +743,16 @@
     <button class="back" onclick="go('rutinas')">‹ Volver</button>
     <h2 class="sec" style="margin-top:8px">Mi perfil</h2>
     <p style="color:var(--muted);font-size:var(--fs-sm);margin-top:-4px">Con estos datos personalizamos la calculadora de nutrición y evitamos en las rutinas los ejercicios que podrían no convenirte.</p>
-    <div class="field"><label>Altura (cm)</label><input id="inAltura" type="number" inputmode="numeric" placeholder="Ej. 168"></div>
-    <div class="field"><label>Peso (kg)</label><input id="inPeso" type="number" inputmode="numeric" placeholder="Ej. 72"></div>
+    <div class="field"><label for="inAltura">Altura (cm)</label><input id="inAltura" type="number" inputmode="numeric" min="100" max="230" placeholder="Ej. 168" aria-describedby="errAltura" onblur="validarCampoPerfil('altura')"><div class="err" id="errAltura" role="alert"></div></div>
+    <div class="field"><label for="inPeso">Peso (kg)</label><input id="inPeso" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="Ej. 72" aria-describedby="errPeso" onblur="validarCampoPerfil('peso')"><div class="err" id="errPeso" role="alert"></div></div>
     <div class="field">
-      <label>¿Tienes alguna de estas molestias o condiciones?</label>
-      <div class="conds" id="condsBox"></div>
+      <div class="lbl-g" id="lblConds">¿Tienes alguna de estas molestias o condiciones?</div>
+      <div class="conds" id="condsBox" role="group" aria-labelledby="lblConds"></div>
       <div class="hint">Marca las que correspondan. Adaptaremos las rutinas para no incluir ejercicios que puedan perjudicarte.</div>
     </div>
     <div class="field">
-      <label>¿Con qué equipo cuentas?</label>
-      <div class="conds" id="equipoBox"></div>
+      <div class="lbl-g" id="lblEquipo">¿Con qué equipo cuentas?</div>
+      <div class="conds" id="equipoBox" role="group" aria-labelledby="lblEquipo"></div>
       <div class="hint">Marca el equipo que <b>sí</b> tengas (quedan en verde con ✓). Lo que dejes <b>sin marcar</b> se quitará de las rutinas. Muchos ejercicios de fuerza se pueden hacer con <b>botellas de agua llenas</b>.</div>
     </div>
     <button class="btn" onclick="guardarPerfil()">Guardar perfil</button>
@@ -751,7 +773,7 @@
 
     <h2 class="sec" style="margin-top:26px">Recordatorio diario</h2>
     <p style="color:var(--muted);font-size:var(--fs-sm);margin-top:-4px">Elige una hora y añade recordatorios al calendario según tu plan semanal: cada día te avisará con la rutina que toca (ej. «Hoy: Fuerza y tono»). Te avisa aunque la app esté cerrada; los días de descanso no molestan.</p>
-    <div class="field"><label>Hora del recordatorio</label><input id="inHora" type="time" value="09:00"></div>
+    <div class="field"><label for="inHora">Hora del recordatorio</label><input id="inHora" type="time" value="09:00"></div>
     <button class="btn ghost" onclick="crearRecordatorio()"><svg class="ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg> Añadir a mi calendario</button>
 
     <p class="disc">Estos datos se guardan solo en tu teléfono. La adaptación es orientativa y no sustituye la valoración de un profesional sanitario.</p>
@@ -777,7 +799,7 @@
 <div class="modal" id="planModal" onclick="if(event.target===this)cerrarModal()"></div>
 
 <div class="offline" id="avisoOffline" role="status" hidden>Sin conexión. Todo funciona, salvo el ranking del grupo, que se actualizará al volver la cobertura.</div>
-<div class="toast" id="toast"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastTxt">Registrado</span></div>
+<div class="toast" id="toast" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastTxt"></span></div>
 
 <script>
 /* ==================== FIGURAS ==================== */
@@ -1203,10 +1225,19 @@ function getRecuperados(){try{const o=JSON.parse(localStorage.getItem(KEY_RECUP)
 function marcarRecuperado(i){try{const o=JSON.parse(localStorage.getItem(KEY_RECUP))||{};const k=semanaKey();const arr=o[k]||[];if(!arr.includes(i))arr.push(i);o[k]=arr;localStorage.setItem(KEY_RECUP,JSON.stringify({[k]:arr}));}catch(e){}}
 function estaRecuperado(i){return getRecuperados().includes(i);}
 /* Rutinas de días ya pasados esta semana que no se hicieron ni se han recuperado */
+/* Primer día de uso (AAAA-MM-DD): el del primer registro o, si no hay, el día en que se abrió la app por primera vez. */
+const KEY_INICIO='plenitud60_inicio';
+function inicioUso(){
+  let v=localStorage.getItem(KEY_INICIO);
+  const h=read(), primero=h.length?fechaISO(new Date(Math.min(...h.map(x=>new Date(x.fecha))))):null;
+  if(!v||(primero&&primero<v)){v=primero&&(!v||primero<v)?primero:(v||fechaISO(new Date()));localStorage.setItem(KEY_INICIO,v);}
+  return v;
+}
 function pendientesSemana(){
-  const plan=getPlan(), hi=idxHoy(), lista=[];
+  const plan=getPlan(), hi=idxHoy(), lista=[], ini=inicioUso();
   for(let i=0;i<hi;i++){
     if(plan[i]==='descanso') continue;
+    if(fechaISO(fechaDeDia(i))<ini) continue; // aún no usaba la app ese día
     if(diaHecho(i)||estaRecuperado(i)) continue;
     const info=rutInfo(plan[i]); if(info) lista.push({i,info});
   }
@@ -1222,6 +1253,7 @@ function pintarRutinas(){
       <div class="reanudar-btns"><button class="rean-go" onclick="reanudarSesion()">Reanudar</button><button class="rean-x" onclick="descartarSesion()">Descartar</button></div>
     </div>` : '';
 
+  pintarResumen();
   const perfil=getPerfil();
   const tieneP=perfil.peso||perfil.altura||(perfil.condiciones&&perfil.condiciones.length);
   document.getElementById('avisoPerfil').innerHTML=tieneP?avisoCopia():`<div class="aviso-perfil">${ico('user')}<div>Completa tu perfil para adaptar las rutinas a ti.</div><button onclick="go('perfil')">Completar</button></div>`;
@@ -1461,7 +1493,7 @@ function pintarProgreso(){
   const nombreDia=k=>{const d=new Date(k),hoy=hoyStr(),ay=new Date();ay.setDate(ay.getDate()-1);if(k===hoy)return'Hoy';if(k===ay.toDateString())return'Ayer';return d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});};
   cont.innerHTML=Object.keys(dias).map(k=>{
     const rows=dias[k].map(x=>{const hora=new Date(x.fecha).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-      return `<div class="row"><span>${esc(x.nombre)}${x.libre?` · ${x.min} min`:''}${x.libre?` <button type="button" class="quitar" onclick="quitarActividad('${x.fecha}')" aria-label="Quitar ${esc(x.nombre)} de ${x.min} minutos">Quitar</button>`:''}</span><span style="display:flex;gap:8px;align-items:center"><span class="ct" style="background:var(--${CVAR[x.cat]}-l);color:var(--${CVAR[x.cat]})">${CATS[x.cat].n}</span><span class="hora">${hora}</span></span></div>`;}).join('');
+      return `<div class="row"><span>${esc(x.nombre)}${x.libre?` · ${x.min} min`:''}${x.libre?` <button type="button" class="quitar" onclick="quitarActividad('${x.fecha}')" aria-label="Quitar ${esc(x.nombre)} de ${x.min} minutos">Quitar</button>`:''}</span><span style="display:flex;gap:8px;align-items:center"><span class="ct" style="background:var(--${CVAR[x.cat]}-l);color:var(--${CVAR[x.cat]}-ink,var(--${CVAR[x.cat]}))">${CATS[x.cat].n}</span><span class="hora">${hora}</span></span></div>`;}).join('');
     return `<div class="day"><h4>${nombreDia(k)}</h4>${rows}</div>`;
   }).join('')+`<button class="link-borrar" onclick="borrarTodo()">Borrar todo el historial</button>`;
 }
@@ -1555,13 +1587,13 @@ function formGrupo(m){
   const BTN={crear:'Crear grupo',unirme:'Unirme',recuperar:'Recuperar',editar:'Guardar',grupo:'Guardar'};
   let campos='';
   if(m==='grupo'){
-    campos=`<div class="field"><label>Nombre del grupo</label><input id="gGrupo" placeholder="Ej. Amigos del parque" maxlength="40" value="${esc(g.grupoNombre||'')}"><div class="hint">Lo verán todos los del grupo.</div></div>`;
+    campos=`<div class="field"><label for="gGrupo">Nombre del grupo</label><input id="gGrupo" placeholder="Ej. Amigos del parque" maxlength="40" value="${esc(g.grupoNombre||'')}"><div class="hint">Lo verán todos los del grupo.</div></div>`;
   }else if(m==='recuperar'){
-    campos=`<div class="field"><label>Tu clave personal</label><input id="gClave" placeholder="Ej. 387G6W" autocapitalize="characters" autocomplete="off" maxlength="8"><div class="hint">Son 6 letras y números. La verás al final de la tarjeta del grupo en tu otro móvil.</div></div>`;
+    campos=`<div class="field"><label for="gClave">Tu clave personal</label><input id="gClave" placeholder="Ej. 387G6W" autocapitalize="characters" autocomplete="off" maxlength="8"><div class="hint">Son 6 letras y números. La verás al final de la tarjeta del grupo en tu otro móvil.</div></div>`;
   }else{
-    if(m==='crear')campos+=`<div class="field"><label>Nombre del grupo</label><input id="gGrupo" placeholder="Ej. Amigos del parque" maxlength="40"></div>`;
-    if(m==='unirme')campos+=`<div class="field"><label>Código del grupo</label><input id="gCodigo" placeholder="Ej. 5LPVYW" autocapitalize="characters" autocomplete="off" maxlength="8"><div class="hint">Te lo pasa quien creó el grupo.</div></div>`;
-    campos+=`<div class="field"><label>Tu nombre</label><input id="gNombre" placeholder="Como te llaman tus amigos" maxlength="30" value="${esc(m==='editar'?g.nombre:'')}"></div>
+    if(m==='crear')campos+=`<div class="field"><label for="gGrupo">Nombre del grupo</label><input id="gGrupo" placeholder="Ej. Amigos del parque" maxlength="40"></div>`;
+    if(m==='unirme')campos+=`<div class="field"><label for="gCodigo">Código del grupo</label><input id="gCodigo" placeholder="Ej. 5LPVYW" autocapitalize="characters" autocomplete="off" maxlength="8"><div class="hint">Te lo pasa quien creó el grupo.</div></div>`;
+    campos+=`<div class="field"><label for="gNombre">Tu nombre</label><input id="gNombre" placeholder="Como te llaman tus amigos" maxlength="30" value="${esc(m==='editar'?g.nombre:'')}"></div>
       <div class="field"><label>Elige tu avatar</label>${avataresHTML(m==='editar'&&AVATARES.includes(g.avatar)?g.avatar:AVATARES[0])}</div>`;
   }
   return `<div class="grupo"><div class="grupo-tit">${TIT[m]}</div>${campos}
@@ -1654,7 +1686,7 @@ function graficaPeso(a){
 function pintarPeso(){
   const box=document.getElementById('pesoCard'); if(!box)return;
   const a=getPesos();
-  const input=`<div class="peso-add"><input id="inPesoHoy" type="number" inputmode="decimal" step="0.1" placeholder="Tu peso hoy (kg)"><button onclick="registrarPeso()">Apuntar</button></div>`;
+  const input=`<div class="peso-add"><label for="inPesoHoy" class="sr-only">Tu peso hoy, en kilos</label><input id="inPesoHoy" type="number" inputmode="decimal" step="0.1" placeholder="Tu peso hoy (kg)"><button onclick="registrarPeso()">Apuntar</button></div>`;
   if(!a.length){
     box.innerHTML=`<div class="peso"><div class="peso-vacio">Apunta tu peso de vez en cuando (por ejemplo, una vez por semana) y verás aquí tu evolución.</div>${input}</div>`;
     return;
@@ -1759,7 +1791,21 @@ function setTema(k){
   if(k==='auto'){localStorage.removeItem(KEY_TEMA);delete document.documentElement.dataset.tema;}
   else{localStorage.setItem(KEY_TEMA,k);document.documentElement.dataset.tema=k;}
 }
+/* Altura 100–230 cm y peso 30–250 kg; vacío es válido (son opcionales). Error junto al campo. */
+function validarCampoPerfil(c){
+  const id=c==='altura'?'inAltura':'inPeso', el=document.getElementById(id), err=document.getElementById(c==='altura'?'errAltura':'errPeso');
+  const t=el.value.trim().replace(',','.'), v=parseFloat(t);
+  let msg='';
+  if(t){
+    if(c==='altura'&&!(v>=100&&v<=230))msg=v>=1&&v<=2.3?'Escríbela en centímetros, por ejemplo 168.':'Revisa la altura: debe estar entre 100 y 230 cm.';
+    if(c==='peso'&&!(v>=30&&v<=250))msg='Revisa el peso: debe estar entre 30 y 250 kg.';
+  }
+  err.textContent=msg; el.setAttribute('aria-invalid',msg?'true':'false');
+  return !msg;
+}
 function guardarPerfil(){
+  const okA=validarCampoPerfil('altura'), okP=validarCampoPerfil('peso');
+  if(!okA||!okP){document.getElementById(okA?'inPeso':'inAltura').focus();return;}
   const condiciones=[...document.querySelectorAll('#condsBox .cond.on')].map(b=>b.dataset.k);
   const equipo=[...document.querySelectorAll('#equipoBox .equip.on')].map(b=>b.dataset.k);
   const p={altura:document.getElementById('inAltura').value.trim(),peso:document.getElementById('inPeso').value.trim(),condiciones,equipo};
@@ -2215,7 +2261,7 @@ function go(p){
   ['rutinas','entrenar','progreso','nutricion'].forEach(x=>document.getElementById('t-'+x).classList.toggle('on',x===p));
 }
 let toastT;
-function toast(txt){const t=document.getElementById('toast');document.getElementById('toastTxt').textContent=txt;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
+function toast(txt){const t=document.getElementById('toast');document.getElementById('toastTxt').textContent=txt;avisar(txt);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
 
 (function(){const h=new Date().getHours();let s='Fuerza, corazón, equilibrio y movilidad.';
   if(h<12)s='Buenos días. Empieza el día en movimiento.';else if(h<20)s='Buenas tardes. ¿Un rato de actividad?';else s='Buenas noches. Cierra el día con estiramientos.';
@@ -2299,6 +2345,41 @@ async function borrarVideos(){
   Object.assign(OFF,{confirmar:false,error:false});
   await pintarOffline();toast('Vídeos borrados del móvil');
 }
+
+/* ==================== RESUMEN DE LA SEMANA ====================
+   De lunes a miércoles, tarjeta en Rutinas con la semana anterior (lunes a domingo): días activos,
+   ejercicios, minutos apuntados y objetivos OMS cumplidos. Se cierra hasta la semana siguiente. */
+const KEY_RESUMEN='plenitud60_resumen_visto';
+const METAS_OMS=[{cat:'cardio',n:'Cardio',obj:5},{cat:'fuerza',n:'Fuerza',obj:2},{cat:'equilibrio',n:'Equilibrio',obj:3},{cat:'flexibilidad',n:'Flexibilidad',obj:2}];
+function datosSemana(lunes){
+  const ini=fechaISO(lunes), fin=new Date(lunes); fin.setDate(fin.getDate()+7); const finS=fechaISO(fin);
+  const e=read().filter(x=>{const d=fechaISO(new Date(x.fecha));return d>=ini&&d<finS;});
+  const metas=METAS_OMS.map(m=>({...m,dias:diasUnicos(e.filter(x=>x.cat===m.cat))}));
+  return {dias:diasUnicos(e),ej:e.filter(x=>!x.libre).length,min:e.filter(x=>x.libre).reduce((s,x)=>s+(x.min||0),0),metas,ok:metas.filter(m=>m.dias>=m.obj)};
+}
+function pintarResumen(){
+  const box=document.getElementById('resumenSemana'); if(!box)return;
+  const lunes=fechaDeDia(0); lunes.setDate(lunes.getDate()-7); lunes.setHours(0,0,0,0);
+  const clave=fechaISO(lunes);
+  if(idxHoy()>2||localStorage.getItem(KEY_RESUMEN)===clave||inicioUso()>clave){box.innerHTML='';return;}
+  const s=datosSemana(lunes), antes=new Date(lunes); antes.setDate(antes.getDate()-7);
+  const prev=inicioUso()<clave?datosSemana(antes):null; // ya usaba la app la semana anterior
+  const dom=new Date(lunes); dom.setDate(dom.getDate()+6);
+  const rango=lunes.getMonth()===dom.getMonth()?`del ${lunes.getDate()} al ${dom.getDate()} de ${dom.toLocaleDateString('es-ES',{month:'long'})}`:`del ${lunes.toLocaleDateString('es-ES',{day:'numeric',month:'long'})} al ${dom.toLocaleDateString('es-ES',{day:'numeric',month:'long'})}`;
+  let msg;
+  if(!s.dias) msg='La semana pasada no hubo actividad. Esta semana, con la rutina de hoy ya empiezas a sumar.';
+  else if(s.ok.length===4) msg='¡Cumpliste las cuatro recomendaciones de la OMS! Así se mantiene la fuerza y el equilibrio.';
+  else if(prev&&s.dias>prev.dias) msg=`${s.dias-prev.dias===1?'Un día':(s.dias-prev.dias)+' días'} más que la semana anterior. ¡Vas a mejor!`;
+  else if(prev&&s.dias===prev.dias) msg='Igual que la semana anterior: la constancia es lo que más cuenta.';
+  else msg=`Esta semana, intenta sumar ${s.ok.length<4?'lo que faltó: '+s.metas.filter(m=>m.dias<m.obj).map(m=>m.n.toLowerCase()).join(', '):'un día más'}.`;
+  box.innerHTML=`<section class="resumen" aria-labelledby="rsTit">
+    <div class="rs-top"><h2 id="rsTit">Tu semana pasada<small>${rango}</small></h2>
+      <button class="cerrar" onclick="cerrarResumen('${clave}')" aria-label="Cerrar el resumen hasta la próxima semana">${ico('x')}</button></div>
+    <div class="rs-cifras"><div><b>${s.dias}</b><span>${s.dias===1?'día activo':'días activos'}</span></div><div><b>${s.ej}</b><span>ejercicios</span></div><div><b>${s.min}</b><span>min apuntados</span></div></div>
+    <ul class="rs-obj" aria-label="Objetivos de la OMS">${s.metas.map(m=>`<li class="${m.dias>=m.obj?'ok':'no'}">${ico(m.dias>=m.obj?'circle-check':'circle')}${m.n}: ${m.dias} de ${m.obj} días${m.dias>=m.obj?' · cumplido':''}</li>`).join('')}</ul>
+    <p>${msg}</p></section>`;
+}
+function cerrarResumen(k){localStorage.setItem(KEY_RESUMEN,k);pintarResumen();const t=document.getElementById('saludo');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true});}}
 
 /* ==================== DIÁLOGOS ====================
    confirmar({titulo,texto,si,no,peligro}) -> Promise<boolean>. Usa <dialog> (foco atrapado, Esc cancela).
@@ -2493,6 +2574,7 @@ function copiaPendiente(){
 }
 function avisoCopia(){
   if(!copiaPendiente())return '';
+  const rs=document.getElementById('resumenSemana'); if(rs&&rs.innerHTML)return ''; // un aviso cada vez: el resumen va primero
   const ult=localStorage.getItem(KEY_COPIA);
   return `<div class="aviso-perfil aviso-copia">${ico('download')}<div>${ult?'Hace más de un mes que no guardas una copia de tus datos.':'Guarda una copia de tus datos por si cambias de móvil.'}</div><button onclick="guardarCopia()">Guardar copia</button><button class="cerrar" aria-label="Recordármelo dentro de un mes" title="Recordármelo dentro de un mes" onclick="posponerCopia()">${ico('x')}</button></div>`;
 }
