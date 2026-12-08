@@ -156,6 +156,26 @@
   .hoy-sub{font-size:13.5px;opacity:.9;margin-top:2px;}
   .hoy .btn{background:#fff;color:var(--primary-d);}
   .hoy .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);}
+  /* Progresión: valoración al terminar y ajustes en el perfil */
+  .valora{margin:16px auto 8px;max-width:440px;width:100%;text-align:center;}
+  .valora h3{font-size:18px;margin:0 0 4px;}
+  .valora>p{margin:0 0 12px;color:var(--muted);font-size:15px;}
+  .valbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .valbtns button{min-height:64px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;transition:border-color .15s ease-out,background .15s ease-out;}
+  .valbtns button small{font-weight:500;font-size:13px;color:var(--muted);}
+  @media (hover:hover){.valbtns button:hover{border-color:var(--primary);background:var(--primary-l);}}
+  .valres{background:var(--primary-l);border-radius:14px;padding:12px 16px;text-align:left;font-size:15px;color:var(--ink);line-height:1.45;}
+  .valres p{margin:4px 0;} .valres ul{margin:4px 0 8px;padding-left:20px;}
+  .deshacer{background:none;border:none;font:inherit;font-weight:700;color:var(--primary-d);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;min-height:44px;}
+  .badge.nivel{background:var(--primary-l);color:var(--primary-d);}
+  .prog-sw{display:flex;align-items:center;gap:12px;font-weight:650;font-size:16px;cursor:pointer;min-height:44px;}
+  .prog-sw input{width:22px;height:22px;accent-color:var(--primary);flex:0 0 auto;}
+  .prog-lista{list-style:none;margin:12px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  .prog-lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:15px;}
+  .prog-lista li+li{border-top:1px solid var(--line);}
+  .prog-lista li span:last-child{color:var(--muted);text-align:right;}
+  .prog-vacio{color:var(--muted);font-size:15px;margin:12px 0 0;}
+  .prog-msg{font-size:15px;color:var(--primary-d);margin-top:8px;min-height:1px;}
   /* Ficha de rutina */
   .rficha .rf-cab{display:flex;gap:16px;align-items:center;margin:8px 0 16px;}
   .rficha .rf-cab .ricon{width:56px;height:56px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;}
@@ -566,6 +586,9 @@
     <button class="btn" onclick="guardarPerfil()">Guardar perfil</button>
     <div class="guardado" id="guardadoMsg">✓ Perfil guardado</div>
 
+    <h2 class="sec" style="margin-top:26px">Progresión</h2>
+    <div id="progBox"></div>
+
     <h2 class="sec" style="margin-top:26px">Recordatorio diario</h2>
     <p style="color:var(--muted);font-size:14.5px;margin-top:-4px">Elige una hora y añade recordatorios al calendario según tu plan semanal: cada día te avisará con la rutina que toca (ej. «Hoy: Fuerza y tono»). Te avisa aunque la app esté cerrada; los días de descanso no molestan.</p>
     <div class="field"><label>Hora del recordatorio</label><input id="inHora" type="time" value="09:00"></div>
@@ -911,6 +934,31 @@ const REPS_INFO={
 function seriesDe(ej){return (REPS_INFO[ej.id]&&REPS_INFO[ej.id].series)||1;}
 function repsDe(ej){return (REPS_INFO[ej.id]&&REPS_INFO[ej.id].reps)||ej.dosis;}
 
+/* ---- Progresión por niveles ----
+   Cada ejercicio de fuerza, equilibrio o cardio tiene un nivel (de -1 a 4; 0 = dosis base).
+   Al terminar una rutina se pregunta "¿Cómo te ha resultado?": dos "Fácil" seguidos con un
+   ejercicio lo suben un nivel; un "Duro" lo baja; "Bien" lo deja igual (regla "2 por 2", ACSM).
+   Solo afecta a la parte principal: calentamiento, vuelta a la calma y estiramientos no cambian.
+   Por nivel: +2 repeticiones (y una serie más desde el nivel 3, hasta un máximo de 3) o más segundos (PROG_SEG). */
+const KEY_NIVELES='plenitud60_niveles', KEY_PROG='plenitud60_progresion', KEY_VALORA='plenitud60_valoraciones';
+const NIVEL_MIN=-1, NIVEL_MAX=4;
+const PROG_SEG={unapierna:10,granjero:10,marcha:30,escaleras:30,caminar:60,bici:60};
+function getNiveles(){try{const o=JSON.parse(localStorage.getItem(KEY_NIVELES));return(o&&typeof o==='object'&&!Array.isArray(o))?o:{};}catch(e){return{};}}
+function setNiveles(o){localStorage.setItem(KEY_NIVELES,JSON.stringify(o));}
+function progresionActiva(){return localStorage.getItem(KEY_PROG)!=='0';}
+function progresa(ej){return !!ej&&ej.cat!=='flexibilidad';}
+function nivelDe(ej){if(!progresionActiva()||!progresa(ej))return 0;return (getNiveles()[ej.id]||{}).n||0;}
+function nombreNivel(n){return n<0?'Nivel suave':(n===0?'Nivel inicial':'Nivel '+n);}
+function sumarNums(s,k){return String(s).replace(/\d+/g,x=>Math.max(1,+x+k));}
+function dConNivel(ej,d,n){return esTiempo(ej)&&n?Math.max(10,d+n*(PROG_SEG[ej.id]||10)):d;}
+function repsConNivel(ej,n){return n?sumarNums(repsDe(ej),2*n):repsDe(ej);}
+function seriesConNivel(ej,n){const s=seriesDe(ej);return n>=3?Math.max(s,Math.min(3,s+1)):s;} // como mucho 3 series
+function dosisReps(ej,n){const s=seriesConNivel(ej,n);return (s>1?s+' series · ':'')+repsConNivel(ej,n);}
+/* Nivel que se aplica a un paso de sesión (0 en calentamiento y vuelta a la calma). */
+function nivelPaso(st){return (st.fase==='cal'||st.fase==='vc')?0:nivelDe(st.ej);}
+function repsPaso(st){return repsConNivel(st.ej,nivelPaso(st));}
+function seriesPaso(st){return seriesConNivel(st.ej,nivelPaso(st));}
+
 /* Ejercicios de tiempo tipo "cardio": se cronometran pero no son una marca a superar
    (el temporizador cuenta una duración fija). Solo constancia, no récord. */
 const EJ_CARDIO_TIEMPO=new Set(['caminar','marcha','escaleras','bici']);
@@ -1075,7 +1123,7 @@ function setPlan(p){localStorage.setItem('plenitud60_plan',JSON.stringify(p));}
 function rutInfo(id){if(id==='descanso')return{id:'descanso',icono:'🌙',nombre:'Descanso',desc:'Día de recuperación',bg:'#eef1f0'};return ROUTINES.find(r=>r.id===id)||null;}
 function rutMins(r){
   const ps=pasosDe(r);
-  const seg=ps.reduce((s,p)=>{const ej=EJERCICIOS.find(e=>e.id===p.id);const l=ej&&esTiempo(ej)&&ladosDe(ej);return s+p.d*(l?l.length:1);},0);
+  const seg=ps.reduce((s,p)=>{const ej=EJERCICIOS.find(e=>e.id===p.id);const l=ej&&esTiempo(ej)&&ladosDe(ej);const d=ej&&p.fase==='main'?dConNivel(ej,p.d,nivelDe(ej)):p.d;return s+d*(l?l.length:1);},0);
   return Math.max(1,Math.round((seg+(ps.length-1)*15)/60));
 }
 function idxHoy(){return (new Date().getDay()+6)%7;}
@@ -1197,7 +1245,7 @@ function detalle(id,desde){
     <button class="back" onclick="volverDeDetalle()">‹ ${volverDetalle==='rutina'?'Volver a la rutina':'Volver'}</button>
     <div class="hero ${tieneFoto(ej)?'foto':''}" style="background:${tieneFoto(ej)?'#fff':`var(--${cv}-l)`}">${visual(ej,true,true)}</div>
     <h2>${ej.nombre}</h2>
-    <div class="badges"><span class="badge" style="background:var(--${cv}-l);color:var(--${cv})">${CATS[ej.cat].n}</span><span class="badge">🎯 ${ej.dosis}</span></div>
+    <div class="badges"><span class="badge" style="background:var(--${cv}-l);color:var(--${cv})">${CATS[ej.cat].n}</span><span class="badge">🎯 ${nivelDe(ej)&&!esTiempo(ej)?dosisReps(ej,nivelDe(ej)):ej.dosis}</span>${nivelDe(ej)?`<span class="badge nivel">Tu ${nombreNivel(nivelDe(ej)).toLowerCase()}${esTiempo(ej)?` (${nivelDe(ej)>0?'+':'−'}${Math.abs(nivelDe(ej))*(PROG_SEG[ej.id]||10)} s)`:''}</span>`:''}</div>
     ${conf.length?`<div class="warnbox"><span>⚠️</span><div><b>Con cuidado / no recomendado</b> por tu perfil (${conf.map(k=>NOMBRE_COND[k]).join(', ')}). Considera saltarlo o consultarlo con tu médico o fisioterapeuta.</div></div>`:''}
     ${faltaEq.length?`<div class="warnbox equipo"><span>🧰</span><div><b>Necesitas equipo</b> que no has marcado en tu perfil: ${faltaEq.map(k=>EQUIPO_NOMBRE[k]).join(' o ')}. Si lo consigues, márcalo en tu perfil y volverá a las rutinas.</div></div>`:''}
     ${(MUSCULOS_EJ[ej.id]||[]).length?`<div class="muscard"><div class="mtit">Músculos que trabajas</div><div class="musfig">${musculoSVG(MUSCULOS_EJ[ej.id])}</div><div class="muslegend">${MUSCULOS_EJ[ej.id].map(m=>`<span class="mchip">${MUSC_NOMBRE[m]}</span>`).join('')}</div><div class="muscredit">Ilustración muscular: T.&nbsp;Kebert &amp; umimeto.org · <a href="https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg" target="_blank" rel="noopener">Wikimedia</a> · CC&nbsp;BY-SA&nbsp;4.0 (adaptada: músculos resaltados por grupo)</div></div>`:''}
@@ -1229,9 +1277,13 @@ function materialDe(steps){
   if(s.has('silla'))s.delete('apoyo');
   return [...s];
 }
-function fmtSeg(s){if(s<60)return s+' s';const m=s/60;return (Number.isInteger(m)?m:m.toFixed(1).replace('.',','))+' min';}
+function fmtSeg(s){if(s<60||s%30)return s+' s';const m=s/60;return (Number.isInteger(m)?m:m.toFixed(1).replace('.',','))+' min';}
 function segPaso(st){const l=esTiempo(st.ej)&&ladosDe(st.ej);return st.d*(l?l.length:1);}
-function dosisPaso(st){if(!esTiempo(st.ej))return st.ej.dosis;return fmtSeg(st.d)+(ladosDe(st.ej)?' por lado':'');}
+function dosisPaso(st){
+  const n=nivelPaso(st), ej=st.ej;
+  const txt=esTiempo(ej)?fmtSeg(st.d)+(ladosDe(ej)?' por lado':''):(n?dosisReps(ej,n):ej.dosis);
+  return n?nombreNivel(n)+' · '+txt:txt;
+}
 function fichaRutina(id){
   const r=ROUTINES.find(x=>x.id===id); if(!r)return;
   fichaRutinaId=id;
@@ -1616,6 +1668,7 @@ function pintarPerfil(){
   const eqSel = (p.equipo==null) ? EQUIPOS.map(e=>e.k) : p.equipo;
   document.getElementById('equipoBox').innerHTML=EQUIPOS.map(e=>`<button class="equip ${eqSel.includes(e.k)?'on':''}" data-k="${e.k}" onclick="this.classList.toggle('on')">${e.n}</button>`).join('');
   document.getElementById('guardadoMsg').classList.remove('ver');
+  pintarProgresion();
 }
 function guardarPerfil(){
   const condiciones=[...document.querySelectorAll('#condsBox .cond.on')].map(b=>b.dataset.k);
@@ -1672,7 +1725,7 @@ function guardarSesion(){
   try{
     if(!RP.steps||!RP.steps.length)return;
     localStorage.setItem(KEY_SESION,JSON.stringify({
-      titulo:RP.titulo, pasos:RP.steps.map(p=>({id:p.ej.id,d:p.d,sustituyeA:p.sustituyeA||null,fase:p.fase||null,nota:p.nota||null})),
+      titulo:RP.titulo, pasos:RP.steps.map(p=>({id:p.ej.id,d:p.d,d0:p.d0||p.d,sustituyeA:p.sustituyeA||null,fase:p.fase||null,nota:p.nota||null})),
       i:RP.i, phase:RP.phase, t:RP.t, serie:RP.serie, seriesTotal:RP.seriesTotal,
       lado:RP.lado, doneIds:RP.doneIds, paused:RP.paused, rutina:!!RP.rutina, inicio:RP.inicio||null
     }));
@@ -1682,7 +1735,7 @@ function cargarSesion(){try{return JSON.parse(localStorage.getItem(KEY_SESION));
 function borrarSesion(){try{localStorage.removeItem(KEY_SESION);}catch(e){}}
 function reanudarSesion(){
   const s=cargarSesion(); if(!s||!s.pasos||!s.pasos.length)return;
-  const steps=s.pasos.map(p=>({ej:EJERCICIOS.find(e=>e.id===p.id),d:p.d,sustituyeA:p.sustituyeA||null,fase:p.fase||null,nota:p.nota||null})).filter(x=>x.ej);
+  const steps=s.pasos.map(p=>({ej:EJERCICIOS.find(e=>e.id===p.id),d:p.d,d0:p.d0||p.d,sustituyeA:p.sustituyeA||null,fase:p.fase||null,nota:p.nota||null})).filter(x=>x.ej);
   if(!steps.length){borrarSesion();pintarRutinas();return;}
   RP={steps, i:Math.min(s.i||0,steps.length-1), t:s.t||steps[0].d, timer:null, paused:!!s.paused,
       titulo:s.titulo||'Sesión', doneIds:s.doneIds||[], phase:s.phase==='run'?'run':'intro',
@@ -1738,7 +1791,8 @@ function construirPasos(rut){
       if(rep){sustituyeA=ej.nombre;ej=rep;usadosSust.add(rep.id);sustituidos++;}
       else{quitados++;return;}
     }
-    steps.push({ej,d:p.d,sustituyeA,fase:p.fase,nota:sustituyeA?null:(p.nota||null)});
+    const nv=p.fase==='main'?nivelDe(ej):0;
+    steps.push({ej,d:dConNivel(ej,p.d,nv),d0:p.d,sustituyeA,fase:p.fase,nota:sustituyeA?null:(p.nota||null)});
   });
   return {steps,quitados,sustituidos};
 }
@@ -1753,7 +1807,8 @@ function iniciarRutina(id){
 }
 function iniciarUno(id){
   const ej=EJERCICIOS.find(e=>e.id===id);
-  RP={steps:[{ej,d:ej.tiempo||40}],i:0,t:ej.tiempo||40,timer:null,paused:false,titulo:ej.nombre,doneIds:[],phase:'intro',rutina:false,inicio:Date.now()};
+  const d1=dConNivel(ej,ej.tiempo||40,nivelDe(ej));
+  RP={steps:[{ej,d:d1,d0:ej.tiempo||40}],i:0,t:d1,timer:null,paused:false,titulo:ej.nombre,doneIds:[],phase:'intro',rutina:false,inicio:Date.now()};
   arrancarPlayer();
 }
 /* ---- Mantener la pantalla encendida durante los ejercicios (Wake Lock) ----
@@ -1793,7 +1848,7 @@ function pStart(){
   clearInterval(RP.timer);RP.timer=null;
   const lados=ladosDe(st.ej);
   if(esTiempo(st.ej)){RP.lado=0;RP.t=st.d;RP.timer=setInterval(pTick,1000);}
-  else{RP.serie=1;RP.seriesTotal=seriesDe(st.ej);}
+  else{RP.serie=1;RP.seriesTotal=seriesPaso(st);}
   pRenderRun();
   guardarSesion();
   hablar('Empieza. '+st.ej.nombre+(lados?'. '+lados[0]:''));
@@ -1834,7 +1889,8 @@ function pPause(){RP.paused=!RP.paused;pRenderRun();guardarSesion();}
 /* Bloque con el récord y un contador prerrellenado a lo último que hiciste. */
 function mStepper(ej){
   const rec=recordDe(ej.id), u=unidadMarca(ej), tiempo=esTiempo(ej);
-  RP.mv=ultimaMarca(ej.id)||objetivoMarca(ej);
+  const st=RP.steps[RP.i], nv=st?nivelPaso(st):0;
+  RP.mv=nv?(esTiempo(ej)?st.d:Math.max(...(repsPaso(st).match(/\d+/g)||[10]).map(Number))):(ultimaMarca(ej.id)||objetivoMarca(ej));
   RP.mstep=pasoMarca(ej);
   const recTxt=rec?`<div class="mrec">🏆 Tu récord: <b>${rec}</b> ${u} — ¿lo superas hoy?</div>`:'';
   const lab=tiempo?'¿Cuántos segundos has aguantado?':'¿Cuántas has hecho?';
@@ -1871,7 +1927,7 @@ function pRenderIntro(){
       <h2>${ej.nombre}</h2>
       ${pNota()}
       ${st.sustituyeA?`<div class="psust">🔄 Sustituye a «${st.sustituyeA}» (no disponible con tu equipo)</div>`:''}
-      <div class="pdosis">🎯 ${ej.dosis}</div>
+      <div class="pdosis">🎯 ${dosisPaso(st)}</div>
       <ol class="psteps">${ej.pasos.map(p=>`<li>${p}</li>`).join('')}</ol>
       ${conf.length?`<div class="pwarn"><b>⚠️ Con cuidado</b> por tu perfil (${conf.map(k=>NOMBRE_COND[k]).join(', ')}).</div>`:''}
     </div>
@@ -1897,14 +1953,14 @@ function pRenderRun(){
   } else if(RP.seriesTotal>1){
     const ultima=RP.serie>=RP.seriesTotal;
     const dots=Array.from({length:RP.seriesTotal},(_,k)=>{const n=k+1,c=n<RP.serie?'on':(n===RP.serie?'now':'');return `<span class="pdot ${c}"></span>`;}).join('');
-    centro=`<div class="preps">${repsDe(ej)}</div>
+    centro=`<div class="preps">${repsPaso(RP.steps[RP.i])}</div>
       <div class="pserie">Serie <b>${RP.serie}</b> de ${RP.seriesTotal}</div>
       <div class="pdots">${dots}</div>
       ${ultima&&mideMarca(ej)?mStepper(ej):''}`;
     botones=`<button class="bp" onclick="${ultima?'finalizarReps(false)':'serieHecha()'}">${ultima?'Terminar ejercicio ✓':'Serie hecha ✓'}</button>
       <div class="prow">${atras}<button onclick="pDone(false)">Saltar ejercicio</button></div>`;
   } else {
-    centro=`<div class="preps">${repsDe(ej)}</div>
+    centro=`<div class="preps">${repsPaso(RP.steps[RP.i])}</div>
       ${mideMarca(ej)?mStepper(ej):''}`;
     botones=`<button class="bp" onclick="${mideMarca(ej)?'finalizarReps(false)':'pDone(true)'}">Hecho ✓</button>
       <div class="prow">${atras}<button onclick="pDone(false)">Saltar</button></div>`;
@@ -1937,11 +1993,95 @@ function pFinish(){
   el.innerHTML=`<div class="pbody" style="margin:auto;text-align:center">
     <div style="font-size:64px">🎉</div><h2 style="font-size:26px">¡Sesión completada!</h2>
     <p class="pguide" style="font-size:16px">Has realizado <b>${done.length}</b> ejercicio${done.length!==1?'s':''} · ~${minutos} min. ¡Buen trabajo!</p>
+    ${bloqueValoracion()}
     ${grupoMsg}
     ${btnSalud}
     <button class="bp" onclick="pClose();go('progreso')">Ver mi progreso</button>
     <div class="prow"><button onclick="pClose()">Cerrar</button></div></div>`;
 }
+/* ---- "¿Cómo te ha resultado?" al terminar una rutina ---- */
+let valoraAntes=null;
+function valorables(){
+  const vistos=new Set();
+  return RP.steps.filter(st=>(st.fase==='main'||!st.fase)&&progresa(st.ej)&&RP.doneIds.includes(st.ej.id)&&!vistos.has(st.ej.id)&&vistos.add(st.ej.id));
+}
+function bloqueValoracion(){
+  if(!RP.rutina||!progresionActiva()||!valorables().length)return '';
+  RP.valorables=valorables();
+  return `<div class="valora" id="valBox">${preguntaValoracion()}</div>`;
+}
+function preguntaValoracion(){
+  return `<h3 id="valTit">¿Cómo te ha resultado?</h3><p>Con tu respuesta ajustamos la próxima sesión.</p>
+    <div class="valbtns" role="group" aria-labelledby="valTit">
+      <button type="button" onclick="valorar('facil')">Fácil<small>Me ha sobrado</small></button>
+      <button type="button" onclick="valorar('bien')">Bien<small>Justo</small></button>
+      <button type="button" onclick="valorar('duro')">Duro<small>Me ha costado</small></button>
+    </div>`;
+}
+function valorar(r){
+  valoraAntes={niv:localStorage.getItem(KEY_NIVELES),val:localStorage.getItem(KEY_VALORA)};
+  const o=getNiveles(), subidas=[], bajadas=[], pendientes=[], tope=[], suelo=[];
+  RP.valorables.forEach(st=>{
+    const id=st.ej.id, x=o[id]||{n:0,f:0}, antes=x.n||0;
+    if(r==='facil'){x.f=(x.f||0)+1;if(x.f>=2){x.f=0;if(antes<NIVEL_MAX){x.n=antes+1;subidas.push([st,antes,x.n]);}else tope.push(st);}else pendientes.push(st);}
+    else if(r==='duro'){x.f=0;if(antes>NIVEL_MIN){x.n=antes-1;bajadas.push([st,antes,x.n]);}else suelo.push(st);}
+    else x.f=0;
+    o[id]=x;
+  });
+  setNiveles(o);
+  let log=[];try{log=JSON.parse(valoraAntes.val)||[];}catch(e){}
+  log.push({fecha:new Date().toISOString(),rutina:RP.titulo,r});if(log.length>200)log.splice(0,log.length-200);
+  localStorage.setItem(KEY_VALORA,JSON.stringify(log));
+  const linea=([st,a,b])=>{const ej=st.ej,d0=st.d0||st.d;const f=n=>esTiempo(ej)?fmtSeg(dConNivel(ej,d0,n))+(ladosDe(ej)?' por lado':''):dosisReps(ej,n);return `<li><b>${ej.nombre}:</b> ${cambioTxt(f(a),f(b))}</li>`;};
+  const nombres=a=>a.map(st=>st.ej.nombre).join(', ');
+  let html='';
+  if(r==='bien') html='<p><b>Perfecto, es el punto justo.</b> La próxima vez seguimos igual.</p>';
+  if(subidas.length) html+=`<p><b>¡Bien! La próxima vez subimos un poco:</b></p><ul>${subidas.map(linea).join('')}</ul>`;
+  if(pendientes.length) html+=`<p><b>${subidas.length?'El resto, apuntado.':'Apuntado.'}</b> Si la próxima vez también te resulta fácil, subimos un poco.</p>`;
+  if(tope.length) html+=`<p>${nombres(tope)}: ya estás en el nivel más alto. Mantenlo así.</p>`;
+  if(bajadas.length) html+=`<p><b>Hecho. La próxima vez bajamos un poco:</b></p><ul>${bajadas.map(linea).join('')}</ul>`;
+  if(suelo.length) html+=`<p>${nombres(suelo)}: ya estás en el nivel más suave. Descansa más entre series y, si algo te molesta, coméntalo con tu médico o fisioterapeuta.</p>`;
+  const box=document.getElementById('valBox');
+  box.innerHTML=`<div class="valres" role="status">${html}<button type="button" class="deshacer" onclick="deshacerValoracion()">Deshacer</button></div>`;
+}
+/* "3 series · 10–12 repeticiones" y "3 series · 12–14 repeticiones" → "3 series · 10–12 → 12–14 repeticiones" */
+function cambioTxt(a,b){
+  const A=a.split(' '),B=b.split(' ');let i=0,j=0;
+  while(i<A.length&&i<B.length&&A[i]===B[i])i++;
+  while(j<A.length-i&&j<B.length-i&&A[A.length-1-j]===B[B.length-1-j])j++;
+  const pre=A.slice(0,i).join(' '),suf=A.slice(A.length-j).join(' ');
+  return [pre,A.slice(i,A.length-j).join(' ')+' → '+B.slice(i,B.length-j).join(' '),suf].filter(Boolean).join(' ');
+}
+function deshacerValoracion(){
+  if(!valoraAntes)return;
+  valoraAntes.niv==null?localStorage.removeItem(KEY_NIVELES):localStorage.setItem(KEY_NIVELES,valoraAntes.niv);
+  valoraAntes.val==null?localStorage.removeItem(KEY_VALORA):localStorage.setItem(KEY_VALORA,valoraAntes.val);
+  valoraAntes=null;
+  const box=document.getElementById('valBox');box.innerHTML=preguntaValoracion();box.querySelector('button').focus();
+}
+
+/* ---- Perfil: interruptor y niveles actuales ---- */
+let nivelesAntes=null;
+function pintarProgresion(msg){
+  const on=progresionActiva(), o=getNiveles();
+  const lista=EJERCICIOS.filter(ej=>progresa(ej)&&(o[ej.id]||{}).n).map(ej=>{const n=o[ej.id].n;
+    const txt=esTiempo(ej)?`${n>0?'+':'−'}${Math.abs(n)*(PROG_SEG[ej.id]||10)} s`:dosisReps(ej,n);
+    return `<li><span>${ej.nombre}</span><span>${nombreNivel(n)} · ${txt}</span></li>`;}).join('');
+  document.getElementById('progBox').innerHTML=`
+    <label class="prog-sw"><input type="checkbox" id="inProg" ${on?'checked':''} onchange="setProgresion(this.checked)"><span>Ajustar la dificultad automáticamente</span></label>
+    <div class="hint">Al terminar cada rutina te preguntamos qué tal te ha ido. Si un ejercicio te resulta fácil dos veces seguidas, sube un poco; si te resulta duro, baja. El calentamiento y los estiramientos no cambian.</div>
+    ${lista?`<ul class="prog-lista">${lista}</ul>`:'<p class="prog-vacio">Todos tus ejercicios están en el nivel inicial.</p>'}
+    ${lista?'<button class="btn ghost" onclick="reiniciarNiveles()">Volver al nivel inicial</button>':''}
+    <div class="prog-msg" role="status">${msg||''}</div>`;
+}
+function setProgresion(on){localStorage.setItem(KEY_PROG,on?'1':'0');pintarRutinas();pintarProgresion(on?'Activado: la dificultad se ajustará con tus respuestas.':'Desactivado: todos los ejercicios vuelven a la dosis base. Tus niveles se guardan por si lo activas otra vez.');}
+function reiniciarNiveles(){
+  nivelesAntes=localStorage.getItem(KEY_NIVELES);
+  localStorage.removeItem(KEY_NIVELES);pintarRutinas();
+  pintarProgresion('Todos los ejercicios vuelven al nivel inicial. <button type="button" class="deshacer" onclick="deshacerReinicio()">Deshacer</button>');
+}
+function deshacerReinicio(){if(nivelesAntes!=null)localStorage.setItem(KEY_NIVELES,nivelesAntes);nivelesAntes=null;pintarRutinas();pintarProgresion('Niveles recuperados.');}
+
 function pClose(){clearInterval(RP.timer);soltarWakeLock();borrarSesion();document.getElementById('player').classList.remove('on');pintarRutinas();pintarGrid();}
 
 /* ==================== NAV ==================== */
