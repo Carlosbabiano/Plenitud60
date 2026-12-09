@@ -70,6 +70,26 @@ Se actualiza en cada cambio.
 
 ## Registro de cambios
 
+### 2026-12-09
+
+**50. Fotos de los siete ejercicios nuevos, gratis con Google Flow (Nano Banana)**
+Los siete ejercicios del punto 48 ya tienen foto del mismo hombre (`foto-abduccion.jpg`, `foto-extrodilla.jpg`,
+`foto-atras.jpg`, `foto-lado.jpg`, `foto-sobretalones.jpg`, `foto-balanceo.jpg`, `foto-ocho.jpg`), añadidas a `FOTOS`.
+- **Cómo:** en Flow, el cuadro de creación en modo **Imagen** con **Nano Banana 2.1** cuesta **0 puntos** (se comprobó
+  con la cuenta sin puntos: «La generación consumirá 0 puntos» y generó igual). Se usan como «ingredientes» (botón +
+  → Subidas) `foto-unapierna.jpg` para la cara y la ropa y `foto-silla.jpg` para la silla, y un prompt en inglés que
+  pide al mismo hombre, mismo fondo blanco, cuerpo entero con aire sobre la cabeza, la postura concreta y «lips closed».
+  Las de pies y piernas, de perfil y con la mano en la silla (lección de los talones). Salen a 768×1366 (9:16);
+  descarga con el botón de la tarjeta → **1K (tamaño original)** a `Descargas`, y se reducen a 425×762 (~24 KB) con
+  PowerShell como las demás.
+- **A la primera:** abducción (pierna recta al lado, tronco vertical, mano en la silla), extensión de rodilla (sentado al
+  fondo, pierna horizontal con la punta arriba), caminar de lado (paso largo, rodillas algo flexionadas), caminar hacia
+  atrás (perfil, mano en la silla) y caminar en ocho (dos sillas, gira mirando hacia donde va).
+- **Repetidas una vez:** pasar el peso (la primera parecía quieto; la segunda pide «el tronco encima del pie derecho,
+  cadera fuera» y se nota algo más: el gesto es sutil por naturaleza) y caminar sobre los talones (la primera apoyaba las
+  puntas; la segunda pide «solo el talón en el suelo, la punta de la zapatilla al techo» y sale bien).
+- Kling queda con 11 créditos sin tocar. Siguiente paso: los vídeos de estos siete con Flow (Veo Lite, 50 puntos/día).
+
 ### 2026-12-08
 
 **49. Vídeos gratis con Google Flow: estiramiento de piernas y apoyo a una pierna**
