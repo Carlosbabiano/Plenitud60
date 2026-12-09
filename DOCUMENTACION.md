@@ -72,19 +72,14 @@ Se actualiza en cada cambio.
 
 ### 2026-12-09
 
-**51. Vídeos de abducción y caminar hacia atrás con Flow (primera tanda de los siete)**
-Añadidos a `VIDEOS` `video-abduccion.mp4` y `video-atras.mp4` (Veo 3.1 Lite, 720p, 8 s, sin audio, bucle completo sin
-`ini`/`fin`). Con los 50 puntos del día salieron cinco clips, todos con la foto del ejercicio como fotograma de inicio
-y de fin y el prompt habitual («Lips sealed…», dos repeticiones en 8 s, cámara fija):
-- **Aprobados:** abducción (baja y sube la pierna recta al lado, mano en la silla, boca cerrada en los 20 fotogramas) y
-  caminar hacia atrás (de perfil, pasos en el sitio junto a la silla, mano en el respaldo, mirada al frente).
-- **Rechazados (se repiten mañana con prompts más explícitos):** extensión de rodilla (la pierna apenas baja, no llega
-  al suelo), caminar de lado (se queda en la postura abierta balanceándose, no da pasos; probar desde una foto con los
-  pies juntos) y caminar sobre los talones (anda normal con las puntas en el suelo; el único clip que trajo pista de
-  audio, por eso se descartó sin más).
-- **Pendientes:** balanceo y ocho (no hubo puntos hoy) más los tres rechazados; después puntillas, hombros, tronco,
-  tandem, caminar, escaleras y bici.
-- Revisión con la hoja de fotogramas servida por Node (`hoja.html`, 20 fotogramas, modos cuerpo, cara y pies).
+**51. Primera tanda de vídeos de los siete con Flow: rechazada entera**
+Con los 50 puntos del día salieron cinco clips (abducción, extensión de rodilla, caminar de lado, hacia atrás y sobre
+los talones), todos con la foto del ejercicio como fotograma de inicio y de fin. Ninguno vale: Carlos vio que el hombre
+habla en todos (la revisión con 20 fotogramas no lo detectó) y el movimiento no es el del ejercicio: Veo Lite «vibra»
+en la postura de la foto en vez de ejecutarla (la pierna de abducción se queda en el aire, en atrás arrastra los pies,
+en lado no da pasos, en sobretalones anda normal y en extensión de rodilla la pierna no baja). Dos se llegaron a subir al
+PR 37, cerrado sin fusionar. Siguiente intento: partir de una foto en postura neutra (de pie, pies juntos, mano en la
+silla) con la foto del ejercicio como fotograma final, una sola repetición lenta, y revisar la boca con más fotogramas.
 
 **50. Fotos de los siete ejercicios nuevos, gratis con Google Flow (Nano Banana)**
 Los siete ejercicios del punto 48 ya tienen foto del mismo hombre (`foto-abduccion.jpg`, `foto-extrodilla.jpg`,
